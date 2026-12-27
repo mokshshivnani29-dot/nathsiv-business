@@ -187,6 +187,7 @@ dialog::backdrop{background:rgba(42,37,31,.35);backdrop-filter:blur(2px)}
 .tabsx button{flex:none;min-height:44px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-weight:700;color:var(--ink2);cursor:pointer}
 .tabsx button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .nock .ck{display:none}
+.pc .sw{position:absolute;top:12px;left:50px;width:32px;height:32px;border-radius:50%;background:var(--bronze2);color:#fff;border:2px solid #fff;font-weight:800;cursor:pointer;z-index:2}
 </style>
 </head>
 <body>
@@ -214,7 +215,7 @@ dialog::backdrop{background:rgba(42,37,31,.35);backdrop-filter:blur(2px)}
    Lee los pedidos y clientes de la app Pedidos de esta misma plataforma (pedidos.html),
    los completa con los del repositorio privado y guarda sus propios datos (fichas ampliadas, faltas).
    ===================================================================== */
-const BM_VER='2.0.0';
+const BM_VER='2.1.0';
 const PKEY='nbm_pedidos_v1',SKEY='nbm_sync_v1',KKEY='nbm_panel_v1';
 const $=id=>document.getElementById(id);
 const qsa=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -287,7 +288,7 @@ async function bigPhoto(p,code){
 /* ============================ DATOS ============================ */
 let PD={orders:[],clients:[],cfg:{}},REMOTE=new Map(),K=null;
 function readLocal(){try{PD=JSON.parse(localStorage.getItem(PKEY)||'null')||{orders:[],clients:[],cfg:{}}}catch(e){PD={orders:[],clients:[],cfg:{}}}PD.orders=PD.orders||[];PD.clients=PD.clients||[];PD.cfg=PD.cfg||{}}
-function readK(){try{K=JSON.parse(localStorage.getItem(KKEY)||'null')}catch(e){K=null}K=Object.assign({cli:{},faltas:{},hist:{},newcli:{},act:[],at:0},K||{});['cli','faltas','hist','newcli'].forEach(k=>{if(!K[k]||typeof K[k]!=='object')K[k]={}});if(!Array.isArray(K.act))K.act=[]}
+function readK(){try{K=JSON.parse(localStorage.getItem(KKEY)||'null')}catch(e){K=null}K=Object.assign({cli:{},faltas:{},hist:{},newcli:{},hver:{},act:[],at:0},K||{});['cli','faltas','hist','newcli','hver'].forEach(k=>{if(!K[k]||typeof K[k]!=='object')K[k]={}});if(!Array.isArray(K.act))K.act=[]}
 function saveK(mode){K.at=Date.now();K.dirty=1;try{localStorage.setItem(KKEY,JSON.stringify(K))}catch(e){toast('No hay espacio para guardar',{bad:1});return}
   if(!syOn()){if(mode!=='quiet')toast('✓ Guardado en este iPad');return}
   clearTimeout(kT);kT=setTimeout(async()=>{const ok=await pushK();if(mode!=='quiet')toast(ok?'✓ Guardado en la base de datos':'Guardado en el iPad · se subirá al volver la conexión',{bad:!ok})},mode==='quiet'?2500:300)}
@@ -336,7 +337,8 @@ function syUI(){const e=$('sync');e.className='sync '+(syState.st==='saved'?'sav
 let kSha=null,kT=null;
 function kSchedule(){if(!syOn())return;clearTimeout(kT);kT=setTimeout(pushK,3000)}
 function mergeK(a,b){ // por elemento: gana el más reciente
-  const out={cli:{},newcli:{},faltas:{},hist:{},act:[],at:Math.max(a.at||0,b.at||0)};
+  const out={cli:{},newcli:{},faltas:{},hist:{},hver:{},act:[],at:Math.max(a.at||0,b.at||0)};
+  for(const id of new Set([...Object.keys(a.hver||{}),...Object.keys(b.hver||{})])){const sn=new Set();out.hver[id]=[...((a.hver||{})[id]||[]),...((b.hver||{})[id]||[])].filter(e=>e&&!sn.has(e.at+'|'+e.why)&&sn.add(e.at+'|'+e.why)).sort((p,q)=>p.at-q.at).slice(-40)}
   const one=(x,y)=>!x?y:!y?x:((x.at||0)>=(y.at||0)?x:y);
   for(const k of ['cli','newcli'])for(const id of new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})]))out[k][id]=one((a[k]||{})[id],(b[k]||{})[id]);
   for(const k of ['faltas','hist'])for(const id of new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})])){const x=(a[k]||{})[id]||{},y=(b[k]||{})[id]||{},o={};for(const j of new Set([...Object.keys(x),...Object.keys(y)]))o[j]=one(x[j],y[j]);out[k][id]=o}
@@ -363,7 +365,7 @@ async function syncRemote(manual){
     const kc=await pullK();
     if(K.dirty)await pushK();
     syState={st:'saved',msg:'✓ Guardado '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}),at:Date.now()};syUI();
-    if(n||kc){rebuild();render()}
+    if(n||kc){rebuild();recordVersions();render()}
     if(manual)toast('Datos al día ✔');
   }catch(e){syState={st:'err',msg:'Sin sincronizar'};syUI();if(manual)toast('No se pudo sincronizar: '+e.message,{bad:1})}
 }
@@ -654,13 +656,13 @@ function bindHT(B,v,H){qsa('[data-add]',B).forEach(b=>b.onclick=()=>{const h=H.f
 /* ---------- HISTÓRICO FOTOGRÁFICO (rejilla, selección → pedido, importar, editar) ---------- */
 const SEL=new Map();
 const SRCL={pdf:'PDF',foto:'FOTO',manual:'AÑADIDO'};
-function pcard(h,stats=true,opt={}){const p=h.p;return `<div class="card pc${SEL.has(h.key)?' sel':''}" data-key="${esc(h.key)}">${opt.edit&&h.src!=='pedido'||opt.edit?`<button class="rm" data-rm="${esc(h.key)}" aria-label="Quitar">×</button>`:'<span class="ck"></span>'}${p?`<span class="nb">Nº ${p.num}</span>`:''}<div class="img"><img alt="" src="${BLANK}" data-n="${p?p.num:''}" data-c="${esc(h.code)}"></div>
+function pcard(h,stats=true,opt={}){const p=h.p;return `<div class="card pc${SEL.has(h.key)?' sel':''}" data-key="${esc(h.key)}">${opt.edit?`<button class="rm" data-rm="${esc(h.key)}" aria-label="Quitar">×</button><button class="sw" data-sw="${esc(h.key)}" aria-label="Cambiar">⇄</button>`:'<span class="ck"></span>'}${p?`<span class="nb">Nº ${p.num}</span>`:''}<div class="img"><img alt="" src="${BLANK}" data-n="${p?p.num:''}" data-c="${esc(h.code)}"></div>
   ${stats&&h.src&&h.src!=='pedido'?`<span class="src">${SRCL[h.src]||''}</span>`:''}${opt.add?`<button class="add" data-add1="${esc(h.key)}" aria-label="Añadir">+</button>`:''}
   <div class="c1">${esc(h.code)}</div><div class="c2">${esc(descOf(p))}</div>
   <div class="c3"><span class="pr">${h.lastPr!=null?eur(h.lastPr):h.price!=null?eur(h.price):'—'}</span>${stats?`<span>${h.times?h.times+'× · ':''}${fdate(h.last)}</span>`:`<span>${esc(brandOf(p))}</span>`}</div>${stats&&h.cols&&h.cols.size?`<div class="small muted">${esc([...h.cols].join(', '))}</div>`:''}</div>`}
 let SELV=null;
 function bindSel(root,v,H){
-  if(!root)return;SELV=v;qsa('.pc',root).forEach(e=>e.onclick=ev=>{if(ev.target.closest('[data-rm],[data-add1]'))return;const k=e.dataset.key;if(SEL.has(k))SEL.delete(k);else SEL.set(k,H.find(h=>h.key===k));e.classList.toggle('sel',SEL.has(k));selBar()});selBar();
+  if(!root)return;SELV=v;qsa('.pc',root).forEach(e=>e.onclick=ev=>{if(ev.target.closest('[data-rm],[data-add1],[data-sw]'))return;const k=e.dataset.key;if(SEL.has(k))SEL.delete(k);else SEL.set(k,H.find(h=>h.key===k));e.classList.toggle('sel',SEL.has(k));selBar()});selBar();
 }
 function selBar(){
   let b=$('selbar');if(!SEL.size){if(b)b.remove();return}
@@ -677,17 +679,18 @@ function histGrid(B,v,opt={}){
   const H=histOf(v);
   B.innerHTML=`<div class="row" style="margin-bottom:12px"><input class="in" id="hq" placeholder="Buscar en el histórico" value="${esc(HF.q)}" style="flex:1;min-width:200px">
   <div class="seg" id="hs">${[['last','Recientes'],['times','Más comprados'],['num','Nº catálogo']].map(([k,t])=>`<button data-s="${k}" class="${HF.sort===k?'on':''}">${t}</button>`).join('')}</div></div>
-  ${opt.visit?'':`<div class="row" style="margin-bottom:14px"><button class="btn" id="hAdd">${ICON.plus}Añadir productos</button><button class="btn" id="hImp">${ICON.upload}Importar PDF o fotos</button><button class="btn${HF.edit?' br':''}" id="hEd">${ICON.edit}${HF.edit?'Terminar edición':'Editar'}</button><div class="sp"></div><button class="btn br" id="hPdf">${ICON.doc}PDF y WhatsApp</button></div>`}
-  <p class="small muted" style="margin:-4px 0 12px">${HF.edit?'Toca × para quitar un producto del histórico.':'Toca los productos para seleccionarlos y añádelos a un pedido con su cantidad y color.'}</p>
+  ${opt.visit?'':`<div class="row" style="margin-bottom:14px"><button class="btn" id="hAdd">${ICON.plus}Añadir productos</button><button class="btn" id="hImp">${ICON.upload}Importar PDF o fotos</button><button class="btn${HF.edit?' br':''}" id="hEd">${ICON.edit}${HF.edit?'Terminar edición':'Corregir'}</button><button class="btn" id="hVer">Versiones (${(K.hver[v.id]||[]).length})</button><div class="sp"></div><button class="btn br" id="hPdf">${ICON.doc}PDF y WhatsApp</button></div>`}
+  <p class="small muted" style="margin:-4px 0 12px">${HF.edit?'Toca × para quitar un producto o ⇄ para cambiarlo por otro del catálogo.':'Toca los productos para seleccionarlos y añádelos a un pedido con su cantidad y color.'}</p>
   <div class="ph" id="hg"></div>`;
   const draw=()=>{const t=norm(HF.q);let L=histOf(v).filter(h=>!t||norm([h.code,descOf(h.p),brandOf(h.p),catOf(h.p),h.p&&h.p.num].join(' ')).includes(t));
     L=L.sort(HF.sort==='times'?(a,b)=>b.times-a.times||b.q-a.q:HF.sort==='num'?(a,b)=>(a.n||1e9)-(b.n||1e9):(a,b)=>b.last-a.last);
     $('hg').innerHTML=L.map(h=>pcard(h,true,{edit:HF.edit&&!opt.visit,add:!!opt.visit})).join('')||`<div class="empty"><b>Histórico vacío</b>${opt.visit?'Este cliente aún no tiene productos.':'Se llena solo con los pedidos guardados, o añade productos e importa un PDF o fotos.'}</div>`;fillThumbs($('hg'));
     bindSel($('hg'),v,L);
-    qsa('[data-rm]',$('hg')).forEach(b=>b.onclick=()=>{const k=b.dataset.rm,h=L.find(x=>x.key===k);const M=K.hist[v.id]=K.hist[v.id]||{};M[k]={n:h.n,code:h.code,del:1,at:Date.now()};saveK('quiet');draw()});
+    qsa('[data-rm]',$('hg')).forEach(b=>b.onclick=()=>{const k=b.dataset.rm,h=L.find(x=>x.key===k);const M=K.hist[v.id]=K.hist[v.id]||{};M[k]={n:h.n,code:h.code,del:1,at:Date.now()};setWhy(v.id,'Corregido: quitado '+h.code);saveK('quiet');rebuild();recordVersions();draw()});
+    qsa('[data-sw]',$('hg')).forEach(b=>b.onclick=()=>replaceProduct(v,L.find(x=>x.key===b.dataset.sw)));
     qsa('[data-add1]',$('hg')).forEach(b=>b.onclick=()=>{const h=L.find(x=>x.key===b.dataset.add1);qtyDialog([h],v,l=>addToVisit(l),{noTarget:true,ok:'Añadir a la visita',title:'Añadir a la visita'})})};
   $('hq').oninput=e=>{HF.q=e.target.value;draw()};qsa('#hs button').forEach(b=>b.onclick=()=>{HF.sort=b.dataset.s;qsa('#hs button').forEach(x=>x.classList.toggle('on',x===b));draw()});
-  if($('hAdd')){$('hAdd').onclick=()=>pickProducts(v);$('hImp').onclick=()=>importDialog(v);$('hEd').onclick=()=>{HF.edit=!HF.edit;histGrid(B,v,opt);if(!HF.edit)toast('✓ Histórico guardado')};$('hPdf').onclick=()=>histPdfDialog(v)}
+  if($('hAdd')){$('hAdd').onclick=()=>pickProducts(v);$('hImp').onclick=()=>importDialog(v);$('hEd').onclick=()=>{HF.edit=!HF.edit;histGrid(B,v,opt);if(!HF.edit)toast('✓ Histórico guardado')};$('hPdf').onclick=()=>histPdfDialog(v);$('hVer').onclick=()=>versionsDialog(v)}
   draw();
 }
 function pickProducts(v){
@@ -697,7 +700,7 @@ function pickProducts(v){
   const draw=()=>{const P=searchProducts($('ppq').value,30);$('ppr').innerHTML=P.map(p=>`<label class="prow" style="cursor:pointer"><div class="th"><img alt="" src="${BLANK}" data-n="${p.num}" data-c="${esc(p.code)}"></div><div style="flex:1;min-width:0"><div class="t1">${esc(p.code)} <span class="pill">Nº ${p.num}</span></div><div class="small muted">${esc(descOf(p))}</div></div><input type="checkbox" data-p="${p.num}" ${picked.has(p.num)?'checked':''} style="width:26px;height:26px"></label>`).join('')||'<div class="empty small">Escribe para buscar en el catálogo.</div>';
     fillThumbs($('ppr'));qsa('[data-p]',$('ppr')).forEach(i=>i.onchange=()=>{const p=BY.get(+i.dataset.p);if(i.checked)picked.set(p.num,p);else picked.delete(p.num);$('ppn').textContent=picked.size?picked.size+' seleccionados':''})};
   let tm;$('ppq').oninput=()=>{clearTimeout(tm);tm=setTimeout(draw,120)};draw();setTimeout(()=>$('ppq').focus(),60);
-  $('ppOk').onclick=()=>{if(!picked.size){toast('Elige algún producto',{bad:1});return}const n=histAdd(v,[...picked.values()],'manual');logAct(`Histórico actualizado · ${v.name} (+${n})`,'#/cliente/'+v.id+'/historico');saveK();d.close();render()};
+  $('ppOk').onclick=()=>{if(!picked.size){toast('Elige algún producto',{bad:1});return}const n=histAdd(v,[...picked.values()],'manual');setWhy(v.id,`Añadidos a mano: ${n}`);rebuild();recordVersions();logAct(`Histórico actualizado · ${v.name} (+${n})`,'#/cliente/'+v.id+'/historico');saveK();d.close();render()};
 }
 
 /* ---------- IMPORTAR HISTÓRICOS (PDF o fotos) ---------- */
@@ -710,30 +713,25 @@ function ocrWorker(){if(!ocrP)ocrP=(async()=>{if(!window.Tesseract)await loadScr
 /* encuentra productos del catálogo en un texto: referencias completas (también partidas por espacios o guiones) */
 function matchText(txt){
   const found=new Map(),toks=String(txt).toUpperCase().split(/[\s,;|()\[\]{}<>"'«»€$]+/).filter(Boolean);
-  for(let i=0;i<toks.length;i++){for(let k=1;k<=3&&i+k<=toks.length;k++){const f=flat(toks.slice(i,i+k).join(''));if(f.length<4||!/[A-Z]/.test(f)||!/\d/.test(f))continue;const p=BYCODE.get(f);if(p){const code=[p.code,...(p.var||[]).map(x=>x[0])].find(c=>flat(c)===f)||p.code;found.set(p.num+'|'+code,{p,code});break}}}
+  for(let i=0;i<toks.length;i++){for(let k=1;k<=3&&i+k<=toks.length;k++){const raw=toks.slice(i,i+k).join(''),f=flat(raw);if(f.length<4||!/[A-Z]/.test(f))continue;if(!/\d/.test(f)&&!(/[-\/.]/.test(raw)&&f.length>=6))continue;const p=BYCODE.get(f);if(p){const code=[p.code,...(p.var||[]).map(x=>x[0])].find(c=>flat(c)===f)||p.code;found.set(p.num+'|'+code,{p,code});break}}}
   return [...found.values()];
 }
 function importDialog(v){
-  const d=dialog(`<div class="dh"><h3>Importar histórico · ${esc(v.name)}</h3><button class="btn sm ghost" data-close>Cerrar</button></div><div class="db" id="imB">
-  <p style="margin-top:0">Sube un histórico anterior en <b>PDF</b> o <b>fotos</b> (de un histórico, un pedido o un albarán). La app busca las referencias del catálogo y te deja revisar antes de añadirlas.</p>
-  <label class="drop" style="display:block;cursor:pointer">${ICON.upload}<div style="font-weight:700;color:var(--ink);margin-top:6px">Elegir PDF o fotos</div><div class="small">Puedes elegir varios archivos a la vez</div><input type="file" id="imF" accept="application/pdf,image/*" multiple hidden></label>
+  const d=dialog(`<div class="dh"><h3>Importar al histórico · ${esc(v.name)}</h3><button class="btn sm ghost" data-close>Cerrar</button></div><div class="db" id="imB">
+  <p style="margin-top:0">Sube un histórico anterior o un listado de compras en <b>PDF</b>, <b>Excel</b> o <b>fotos</b>. La app busca las referencias del catálogo y te deja revisarlas antes de añadirlas.</p>
+  <label class="drop" style="display:block;cursor:pointer">${ICON.upload}<div style="font-weight:700;color:var(--ink);margin-top:6px">Elegir archivos</div><div class="small">PDF, Excel (.xlsx, .csv) o fotos · varios a la vez</div><input type="file" id="imF" accept="application/pdf,.xlsx,.xls,.csv,image/*" multiple hidden></label>
   <div id="imS" class="small muted" style="margin-top:12px"></div><div class="prog" id="imPg" hidden><i></i></div></div><div class="df" id="imFt"></div>`);
-  $('imF').onchange=async e=>{const files=[...e.target.files];if(!files.length)return;const all=new Map();let txtLen=0;$('imPg').hidden=false;const pg=$('imPg').firstElementChild;
+  $('imF').onchange=async e=>{const files=[...e.target.files];if(!files.length)return;const all=new Map();$('imPg').hidden=false;const pg=$('imPg').firstElementChild;let srcs=new Set();
     try{for(let fi=0;fi<files.length;fi++){const f=files[fi];$('imS').textContent=`Leyendo ${f.name} (${fi+1}/${files.length})…`;
-      if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){const lib=await pdfjs();const doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;
-        for(let i=1;i<=doc.numPages;i++){const pgx=await doc.getPage(i);const tc=await pgx.getTextContent();const t=tc.items.map(it=>it.str).join(' ');txtLen+=t.trim().length;matchText(t).forEach(x=>all.set(x.p.num+'|'+x.code,{...x,src:'pdf'}));pg.style.width=((fi+i/doc.numPages)/files.length*100)+'%'}
-        if(!txtLen){$('imS').textContent='El PDF no tiene texto (es una imagen): leyendo con reconocimiento de texto…';for(let i=1;i<=doc.numPages;i++){const pgx=await doc.getPage(i);const vp=pgx.getViewport({scale:2.2});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pgx.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;const w=await ocrWorker();const r=await w.recognize(c);matchText(r.data.text).forEach(x=>all.set(x.p.num+'|'+x.code,{...x,src:'pdf'}));c.width=c.height=0}}}
-      else{const w=await ocrWorker();OCRPROG=m=>{if(m.status==='recognizing text')pg.style.width=((fi+m.progress)/files.length*100)+'%'};$('imS').textContent=`Leyendo foto ${fi+1} de ${files.length} (puede tardar unos segundos)…`;
-        const r=await w.recognize(f);matchText(r.data.text).forEach(x=>all.set(x.p.num+'|'+x.code,{...x,src:'foto'}))}}
-    }catch(x){$('imS').textContent='No se pudo leer: '+(x.message||x);return}
-    finally{OCRPROG=null;pg.style.width='100%'}
+      const r=await readListFile(f,x=>pg.style.width=((fi+x)/files.length*100)+'%');srcs.add(r.src);r.found.forEach(x=>all.set(x.p.num+'|'+x.code,{...x,src:r.src==='excel'?'manual':r.src}));pg.style.width=((fi+1)/files.length*100)+'%'}}
+    catch(x){$('imS').textContent='No se pudo leer: '+(x.message||x);return}
     const L=[...all.values()],cur=new Set(histOf(v).map(h=>h.key));
-    if(!L.length){$('imS').innerHTML='<b style="color:var(--bad)">No se ha encontrado ninguna referencia del catálogo.</b> Prueba con una foto más nítida o añade los productos a mano.';$('imPg').hidden=true;return}
+    if(!L.length){$('imS').innerHTML='<b style="color:var(--bad)">No se ha encontrado ninguna referencia del catálogo.</b> Prueba con otro archivo o añade los productos a mano.';$('imPg').hidden=true;return}
     $('imB').innerHTML=`<p style="margin-top:0"><b>${L.length}</b> productos encontrados. Desmarca los que no quieras añadir.</p><div class="card list">${L.map((x,i)=>{const ya=cur.has(x.p.num+'|'+x.code);return `<label class="prow" style="cursor:pointer"><div class="th"><img alt="" src="${BLANK}" data-n="${x.p.num}" data-c="${esc(x.code)}"></div><div style="flex:1;min-width:0"><div class="t1">${esc(x.code)} <span class="pill">Nº ${x.p.num}</span>${ya?' <span class="pill" style="background:var(--okBg);color:var(--ok)">Ya está</span>':''}</div><div class="small muted">${esc(descOf(x.p))}</div></div><input type="checkbox" data-i="${i}" ${ya?'':'checked'} style="width:26px;height:26px"></label>`}).join('')}</div>`;
     fillThumbs($('imB'));$('imFt').innerHTML='<button class="btn br" id="imOk">Añadir al histórico</button>';
     $('imOk').onclick=()=>{const sel=qsa('[data-i]',$('imB')).filter(i=>i.checked).map(i=>L[+i.dataset.i]);if(!sel.length){d.close();return}
       const M=K.hist[v.id]=K.hist[v.id]||{};const at=Date.now();let n=0;sel.forEach(x=>{const k=x.p.num+'|'+x.code;if(!M[k]||M[k].del){M[k]={n:x.p.num,code:x.code,src:x.src,at};n++}});
-      logAct(`Histórico importado · ${v.name} (+${n})`,'#/cliente/'+v.id+'/historico');saveK();d.close();render()};
+      setWhy(v.id,`Importado: ${files.map(f=>f.name).join(', ').slice(0,80)} (+${n})`);logAct(`Histórico importado · ${v.name} (+${n})`,'#/cliente/'+v.id+'/historico');saveK();rebuild();recordVersions();d.close();render()};
   };
 }
 
@@ -744,7 +742,7 @@ function histPdfDialog(v){
   <div class="db"><div class="seg" id="hpm" style="margin-bottom:14px"><button data-m="all" class="on">Completo</button><button data-m="dates">Por fechas</button><button data-m="orders">Por pedidos</button></div>
   <div id="hpDates" hidden class="row" style="margin-bottom:12px"><label class="f" style="flex:1">Desde<input class="in" type="date" id="hpF"></label><label class="f" style="flex:1">Hasta<input class="in" type="date" id="hpT" value="${iso(Date.now())}"></label></div>
   <div id="hpOrders" hidden class="card list" style="max-height:280px;overflow:auto;margin-bottom:12px">${os.map(o=>`<label class="it" style="cursor:pointer"><input type="checkbox" value="${o.id}" checked style="width:22px;height:22px"><div class="m"><div class="t1">${esc(o.num)}</div><div class="t2">${fdate(o.updated)} · ${o.lines.length} art. · ${eur(orderTotal(o))}</div></div></label>`).join('')}</div>
-  <label class="row small" style="margin:4px 0"><input type="checkbox" id="hpPr" checked style="width:20px;height:20px"> Mostrar precios (el pactado si lo hay)</label>
+  <label class="row small" style="margin:4px 0"><input type="checkbox" id="hpPr" checked style="width:20px;height:20px"> Mostrar el precio de venta</label>
   <p class="small muted" id="hpN"></p></div>
   <div class="df"><button class="btn" id="hpDl">Descargar</button><button class="btn br" id="hpShare">${ICON.wa||''}Enviar por WhatsApp</button></div>`);
   let mode='all';
@@ -764,33 +762,143 @@ function histPdfDialog(v){
   $('hpDl').onclick=()=>go(false);$('hpShare').onclick=()=>go(true);
 }
 
-async function buildHistPdf(v,H,opt){
-  const {jsPDF}=window.jspdf;const d=new jsPDF({unit:'mm',format:'a4',compress:true});
-  const BR=[124,82,41],BR3=[199,154,100],INK=[42,37,31],MU=[139,127,111],LN=[230,220,203];
-  const title=`HISTÓRICO DE COMPRAS`,sub=opt.mode==='dates'?`Del ${opt.from?fdate(Date.parse(opt.from)):'inicio'} al ${opt.to?fdate(Date.parse(opt.to)):'hoy'}`:opt.mode==='orders'?'Pedidos seleccionados':'Histórico completo';
-  const head=()=>{d.setFillColor(246,241,231);d.rect(0,0,210,30,'F');d.setFillColor(...BR);d.rect(0,30,210,0.8,'F');
-    d.setFont('times','bold');d.setFontSize(15);d.setTextColor(...INK);d.text('NATHSIV TRADE S.L.',14,13);
-    d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(...BR);d.text(title+' · '+sub.toUpperCase(),14,19);
-    d.setFont('helvetica','bold');d.setFontSize(11.5);d.setTextColor(...INK);d.text(d.splitTextToSize(v.name,110)[0],196,13,{align:'right'});
-    d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(...MU);d.text(`${H.length} productos · ${fdate(Date.now())}`,196,19,{align:'right'})};
-  const COLS=3,ROWS=4,X0=14,Y0=38,CW=(182-8)/COLS,CH=(272-Y0)/ROWS;
-  const sorted=H.slice().sort((a,b)=>(a.n||1e9)-(b.n||1e9));
-  for(let i=0;i<sorted.length;i++){
-    if(i%(COLS*ROWS)===0){if(i)d.addPage();head()}
-    const h=sorted[i],k=i%(COLS*ROWS),cx=X0+(k%COLS)*(CW+4),cy=Y0+Math.floor(k/COLS)*CH;
-    d.setDrawColor(...LN);d.setLineWidth(0.3);d.roundedRect(cx,cy,CW,CH-4,2.5,2.5,'S');
-    const ph=await bigPhoto(h.p,h.code);const bw=CW-8,bh=CH-4-30;
-    if(ph){const r=Math.min(bw/ph.w,bh/ph.h),w=ph.w*r,hh=ph.h*r;d.addImage(ph.u,'JPEG',cx+4+(bw-w)/2,cy+3+(bh-hh)/2,w,hh,undefined,'FAST')}
-    let y=cy+bh+7;
-    if(h.p){d.setFillColor(...BR);d.roundedRect(cx+4,y-4,15,5.4,1.2,1.2,'F');d.setFont('helvetica','bold');d.setFontSize(7.5);d.setTextColor(255);d.text('Nº '+h.p.num,cx+11.5,y-0.2,{align:'center'})}
-    d.setFont('helvetica','bold');d.setFontSize(9.5);d.setTextColor(...INK);d.text(d.splitTextToSize(h.code,CW-26)[0],cx+(h.p?21:4),y);
-    y+=4.6;d.setFont('helvetica','normal');d.setFontSize(7.6);d.setTextColor(...MU);d.text(d.splitTextToSize(descOf(h.p)||'',CW-8).slice(0,2),cx+4,y,{lineHeightFactor:1.15});
-    y=cy+CH-4-4;d.setFontSize(7.2);d.setTextColor(...MU);d.text(`${h.times} ${h.times>1?'veces':'vez'} · última ${fdate(h.last)}`,cx+4,y);
-    if(opt.prices){const pr=h.lastPr!=null?h.lastPr:h.price;if(pr!=null){d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor(...(h.lastPr!=null?[162,59,44]:BR));d.text(eur(pr),cx+CW-4,y,{align:'right'})}}
+
+/* ============================ HISTÓRICO: PDF con el formato del catálogo ============================
+   Foto con nº de catálogo en naranja | Modelo y logotipo de marca | Descripción (resaltados del catálogo) | Referencia y CAJA en verde | Precio de venta en azul */
+const logoC=new Map();
+function trimWhite(c){const x=c.getContext('2d'),{width:w,height:h}=c,d=x.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;
+  for(let y=0;y<h;y++)for(let i=0;i<w;i++){const o=(y*w+i)*4;if(d[o+3]>20&&(d[o]<235||d[o+1]<235||d[o+2]<235)){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}}
+  if(x1<0)return null;const o=document.createElement('canvas');o.width=x1-x0+3;o.height=y1-y0+3;const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,o.width,o.height);ox.drawImage(c,x0-1,y0-1,o.width,o.height,0,0,o.width,o.height);return o}
+async function logoImg(p){
+  if(!p||p.lg==null||!CAT.L)return null;const id=p.lg;if(logoC.has(id))return logoC.get(id);
+  const pr=(async()=>{const path=CAT.L[Math.floor(id/100)];if(!path)return null;const im=await sheet(path),k=id%100;const c=document.createElement('canvas');c.width=240;c.height=90;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,240,90);x.drawImage(im,(k%10)*240,Math.floor(k/10)*90,240,90,0,0,240,90);const t=trimWhite(c);return t?{u:t.toDataURL('image/jpeg',.92),w:t.width,h:t.height}:null})();
+  pr.catch(()=>logoC.delete(id));logoC.set(id,pr);return pr}
+async function buildHistPdf(v,H,opt={}){
+  const {jsPDF}=window.jspdf;const d=new jsPDF({unit:'pt',format:'a4',compress:true});
+  const items=H.slice().sort((a,b)=>(a.n||1e9)-(b.n||1e9));
+  d.setProperties({title:'HISTORICO '+v.name,author:'NATHSIV TRADE S.L.',subject:'Histórico de compras',creator:'Nathsiv Business '+BM_VER});
+  const L=20,R=575,C=[20,207,311,436,519,575],TOP=30,HB=62,RH=108,PER=7,PW=595.28;
+  const HDR=[21,40,98],LINE=[0,0,0],ORANGE=[226,113,38],BLUE=[47,84,150],GREEN=[96,226,96],YEL=[255,255,0],RED=[230,0,0];
+  const pages=Math.max(1,Math.ceil(items.length/PER)),center=(t,x0,x1,y)=>d.text(t,(x0+x1)/2,y,{align:'center'});
+  const fit=(t,max,size,style)=>{d.setFont('helvetica',style||'normal');let z=size;d.setFontSize(z);while(z>6.5&&d.getTextWidth(t)>max){z-=.5;d.setFontSize(z)}return z};
+  const sub=opt.mode==='dates'?`Del ${opt.from?fdate(Date.parse(opt.from)):'inicio'} al ${opt.to?fdate(Date.parse(opt.to)):'hoy'}`:opt.mode==='orders'?'Pedidos seleccionados':opt.ver||'';
+  for(let pg=0;pg<pages;pg++){
+    if(pg)d.addPage();
+    d.setTextColor(0);d.setFont('helvetica','bold');d.setFontSize(12);d.text(v.name.toUpperCase(),L,22);
+    d.setFont('helvetica','normal');d.setFontSize(8.5);d.setTextColor(90);d.text(`Histórico de compras${sub?' · '+sub:''} · ${fdate(Date.now())} · ${items.length} artículos`,R,22,{align:'right'});
+    d.setFillColor(...HDR);d.rect(L,TOP,R-L,HB-TOP,'F');
+    d.setFont('helvetica','bold');d.setFontSize(14);d.setTextColor(...YEL);center('HISTORICO COMPRAS',C[0],C[1],TOP+21);
+    d.setTextColor(255);d.setFontSize(11.5);center('CODIGO',C[1],C[2],TOP+20);center('DESCRIPCION',C[2],C[3],TOP+20);center('REFERENCIA',C[3],C[4],TOP+20);center('PRECIO',C[4],C[5],TOP+20);
+    for(let r=0;r<PER;r++){const it=items[pg*PER+r];if(!it)break;const y=HB+r*RH,p=it.p;
+      if(opt.onp)opt.onp((pg*PER+r)/items.length);
+      d.setDrawColor(...LINE);d.setLineWidth(.9);d.rect(L,y,R-L,RH);C.slice(1,5).forEach(x=>d.line(x,y,x,y+RH));
+      // foto + nº de catálogo (el mismo que en Pedidos)
+      const ph=await bigPhoto(p,it.code);
+      if(ph){const bw=C[1]-C[0]-14,bh=RH-12,k=Math.min(bw/ph.w,bh/ph.h),w=ph.w*k,h=ph.h*k;d.addImage(ph.u,'JPEG',C[0]+7+(bw-w)/2,y+6+(bh-h)/2,w,h,'P'+(p?p.num:it.code)+'|'+it.code,'NONE')}
+      if(p){const t='Nº '+p.num;d.setFont('helvetica','bold');d.setFontSize(11.5);const nw=d.getTextWidth(t)+10;d.setFillColor(...ORANGE);d.roundedRect(C[0]+5,y+5,nw,17,4,4,'F');d.setTextColor(255);d.text(t,C[0]+5+nw/2,y+17.2,{align:'center'})}
+      // modelo y logotipo
+      const cw=C[2]-C[1]-10;d.setTextColor(0);let cl=[it.code];d.setFont('helvetica','bold');d.setFontSize(14.5);
+      let csz=14.5;while(csz>11.5&&d.getTextWidth(it.code)>cw){csz-=.5;d.setFontSize(csz)}
+      if(d.getTextWidth(it.code)>cw){const hs=[...it.code.matchAll(/-/g)].map(x=>x.index).reverse();for(const h of hs){const a=it.code.slice(0,h+1),b=it.code.slice(h+1);if(b&&d.getTextWidth(a)<=cw){cl=[a,b];break}}}
+      let cy=y+24;cl.forEach(t=>{fit(t,cw,cl.length>1?14.5:csz,'bold');center(t,C[1],C[2],cy);cy+=16});
+      const lg=await logoImg(p);
+      if(lg){const bw=cw-6,bh=Math.min(36,y+RH-cy-6),k=Math.min(bw/lg.w,bh/lg.h),w=lg.w*k,h=lg.h*k;d.addImage(lg.u,'JPEG',(C[1]+C[2])/2-w/2,cy-2+(bh-h)/2,w,h,'L'+p.lg,'NONE')}
+      else if(p&&p.brand){d.setTextColor(...RED);fit(p.brand.toUpperCase(),cw,15,'bold');center(p.brand.toUpperCase(),C[1],C[2],cy+14)}
+      // descripción con los resaltados del catálogo (cada bloque en su línea)
+      const dw=C[3]-C[2]-4,segs=p&&p.dh&&p.dh.length?p.dh:[[it.desc||descOf(p)||'',0,0]];let ds=12,lines;
+      do{d.setFont('helvetica','normal');d.setFontSize(ds);lines=[];segs.forEach(([t,h,rr])=>d.splitTextToSize(String(t),dw-(h?4:0)).forEach(x=>lines.push([x,h,rr])));if(lines.length*ds*1.16<=RH-10)break;ds-=.5}while(ds>7);
+      let ty=y+(RH-lines.length*ds*1.16)/2+ds*.86;
+      lines.forEach(([t,h,rr])=>{const w=d.getTextWidth(t);if(h){d.setFillColor(...YEL);d.rect((C[2]+C[3])/2-w/2-2,ty-ds*.84,w+4,ds*1.08,'F')}d.setTextColor(...(rr||h?RED:[0,0,0]));center(t,C[2],C[3],ty);ty+=ds*1.16});
+      // referencia y CAJA
+      const ew=C[4]-C[3]-8;d.setTextColor(0);
+      if(p&&p.ean){fit(String(p.ean),ew,13.5,'normal');center(String(p.ean),C[3],C[4],y+26)}
+      const caja=p&&p.caja;if(caja){const ks=fit(caja,ew-6,13,'bold'),w=d.getTextWidth(caja)+8;d.setFillColor(...GREEN);d.rect((C[3]+C[4])/2-w/2,y+RH-30,w,ks+6,'F');d.setTextColor(0);center(caja,C[3],C[4],y+RH-30+ks*1.02)}
+      // precio de venta actual
+      const pr=priceOf(p,it.code);if(opt.prices!==false&&pr!=null){const t=pr.toFixed(2);d.setTextColor(...BLUE);fit(t,C[5]-C[4]-6,20,'bold');center(t,C[4],C[5],y+30)}
+    }
+    d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(120);d.text(`NATHSIV TRADE S.L. · ${v.name.toUpperCase()} · ${pg+1} / ${pages}`,PW/2,834,{align:'center'});
   }
-  const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(7.5);d.setTextColor(...MU);d.text(`NATHSIV TRADE S.L. · Histórico de ${v.name}`,14,290);d.text(`Página ${i} de ${n}`,196,290,{align:'right'})}
   const slug=norm(v.name).replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40)||'CLIENTE';
   return{blob:d.output('blob'),name:`HISTORICO_${slug}_${iso(Date.now())}.pdf`};
+}
+
+/* ============================ VERSIONES DEL HISTÓRICO ============================
+   Se guarda solo lo que cambia en cada versión (añadidos y quitados), con fecha y motivo. */
+const HWHY={};
+function setWhy(cid,why){HWHY[cid]=why}
+function verKeys(list,upto){const s=new Set();(list||[]).slice(0,upto+1).forEach(e=>{(e.add||[]).forEach(k=>s.add(k));(e.rem||[]).forEach(k=>s.delete(k))});return s}
+function recordVersions(){
+  let changed=false;K.hver=K.hver||{};
+  CLI.forEach(c=>{const H=histOf(c);const list=K.hver[c.id]||[];if(!H.length&&!list.length)return;
+    const cur=new Set(H.map(h=>h.key)),prev=verKeys(list,list.length-1);
+    const add=[...cur].filter(k=>!prev.has(k)),rem=[...prev].filter(k=>!cur.has(k));if(!add.length&&!rem.length)return;
+    let why=HWHY[c.id];
+    if(!why){if(!list.length)why='Histórico creado';else{const last=list.at(-1).at||0,os=c.sales.filter(o=>(o.updated||0)>last&&o.lines.some(l=>add.includes(l.n+'|'+l.code)));why=os.length?`Pedido ${os.map(o=>o.num).join(', ')}: ${add.length} modelo${add.length>1?'s':''} nuevo${add.length>1?'s':''}`:'Actualizado'}}
+    delete HWHY[c.id];list.push({at:Date.now(),why,add,rem,n:cur.size});K.hver[c.id]=list.slice(-40);changed=true});
+  if(changed)saveK('quiet');
+}
+function versionItems(v,keys){const H=new Map(histOf(v).map(h=>[h.key,h]));return [...keys].map(k=>{if(H.has(k))return H.get(k);const [n,code]=k.split('|');const p=BY.get(+n);return p?{key:k,n:+n,code,p,times:0,q:0,cols:new Set(),last:0,lastPr:null,price:priceOf(p,code),src:'version'}:null}).filter(Boolean)}
+function versionsDialog(v){
+  const list=K.hver[v.id]||[];
+  const d=dialog(`<div class="dh"><h3>Versiones del histórico · ${esc(v.name)}</h3><button class="btn sm ghost" data-close>Cerrar</button></div><div class="db"><p class="small muted" style="margin-top:0">Cada cambio queda guardado: los pedidos solo añaden modelos nuevos y nunca borran los anteriores.</p><div class="card list">${list.map((e,i)=>({e,i})).reverse().map(({e,i})=>`<div class="it" style="flex-wrap:wrap"><div class="m" style="min-width:200px"><div class="t1">${esc(e.why)}${i===list.length-1?' <span class="pill" style="background:var(--okBg);color:var(--ok)">ACTUAL</span>':''}</div><div class="t2">${fdate(e.at)} ${new Date(e.at).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})} · ${e.n} productos${e.add&&e.add.length?' · +'+e.add.length:''}${e.rem&&e.rem.length?' · −'+e.rem.length:''}</div></div>
+    <div class="row"><button class="btn sm" data-pdf="${i}">PDF</button>${i<list.length-1?`<button class="btn sm" data-rs="${i}">Recuperar</button>`:''}</div></div>`).join('')||'<div class="empty small">Aún no hay versiones.</div>'}</div></div>`);
+  qsa('[data-pdf]',d).forEach(b=>b.onclick=async()=>{const i=+b.dataset.pdf,e=list[i],items=versionItems(v,verKeys(list,i));b.disabled=true;b.textContent='Generando…';
+    try{const r=await buildHistPdf(v,items,{ver:'Versión del '+fdate(e.at)});await shareBlob(r.blob,r.name.replace('.pdf',`_v${i+1}.pdf`),true)}catch(x){toast('No se pudo generar: '+(x.message||x),{bad:1})}finally{b.disabled=false;b.textContent='PDF'}});
+  qsa('[data-rs]',d).forEach(b=>b.onclick=()=>{const i=+b.dataset.rs,T=verKeys(list,i),C=new Set(histOf(v).map(h=>h.key));
+    if(!confirm(`¿Recuperar la versión del ${fdate(list[i].at)} (${T.size} productos)? La actual se queda guardada en Versiones.`))return;
+    const M=K.hist[v.id]=K.hist[v.id]||{},at=Date.now();C.forEach(k=>{if(!T.has(k)){const [n,code]=k.split('|');M[k]={n:+n,code,del:1,at}}});T.forEach(k=>{if(!C.has(k)){const [n,code]=k.split('|');M[k]={n:+n,code,src:'manual',at}}});
+    setWhy(v.id,'Recuperada la versión del '+fdate(list[i].at));saveK();rebuild();recordVersions();d.close();render()});
+}
+
+/* ============================ IMPORTAR HISTÓRICOS ANTIGUOS (varios PDF, cada uno con su cliente) ============================ */
+async function pdfText(f){const lib=await pdfjs();const doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;let all='';const pages=[];
+  for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);const tc=await pg.getTextContent();const t=tc.items.map(x=>x.str).join(' ');pages.push(t);all+=t+'\n'}return{all,pages,doc}}
+function guessClient(text,fname){
+  const cand=[];const m=[...String(text).matchAll(/([A-ZÁÉÍÓÚÑ0-9][A-ZÁÉÍÓÚÑ0-9 .,&'\/-]{2,60}?)\s*·\s*\d+\s*\/\s*\d+/g)].map(x=>x[1].replace(/^NATHSIV TRADE S\.L\.\s*·\s*/,'').trim());cand.push(...m);
+  const fn=String(fname||'').replace(/\.[a-z0-9]{2,4}$/i,'').replace(/^HISTORICO[_ -]*/i,'').replace(/[_-]\d{4}-\d{2}-\d{2}.*$/,'').replace(/[_]+/g,' ').trim();if(fn)cand.push(fn);
+  for(const c of cand){const f=flat(c);if(f.length<3)continue;const hit=CLI.find(x=>flat(x.name)===f)||CLI.find(x=>flat(x.name).includes(f)||f.includes(flat(x.name))&&flat(x.name).length>=4);if(hit)return{cli:hit,name:c}}
+  return{cli:null,name:(cand[0]||'').toUpperCase()};
+}
+async function readListFile(f,onprog){ // devuelve {found:[{p,code}], text}
+  const nm=f.name.toLowerCase();
+  if(f.type==='application/pdf'||nm.endsWith('.pdf')){const {all,doc}=await pdfText(f);let found=matchText(all);
+    if(!all.trim()){for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);const vp=pg.getViewport({scale:2.2});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;const w=await ocrWorker();const r=await w.recognize(c);found=found.concat(matchText(r.data.text));c.width=c.height=0;onprog&&onprog(i/doc.numPages)}}
+    return{found,text:all,src:'pdf'}}
+  if(/\.(xlsx|xls|csv|ods)$/.test(nm)){if(!window.XLSX)await loadScript('vendor/xlsx.full.min.js');const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const t=wb.SheetNames.map(n=>XLSX.utils.sheet_to_csv(wb.Sheets[n],{FS:' ; '})).join('\n');return{found:matchText(t),text:t,src:'excel'}}
+  const w=await ocrWorker();OCRPROG=m=>{if(m.status==='recognizing text'&&onprog)onprog(m.progress)};try{const r=await w.recognize(f);return{found:matchText(r.data.text),text:r.data.text,src:'foto'}}finally{OCRPROG=null}
+}
+function bulkImportDialog(){
+  const d=dialog(`<div class="dh"><h3>Importar históricos antiguos</h3><button class="btn sm ghost" data-close>Cerrar</button></div><div class="db" id="biB">
+  <p style="margin-top:0">Elige los PDF de los históricos que ya tenéis hechos (puedes elegir muchos a la vez). La app lee cada uno, reconoce el cliente y sus productos, y los guarda en su ficha. A partir de ahí se actualizan solos con cada pedido.</p>
+  <label class="drop" style="display:block;cursor:pointer">${ICON.upload}<div style="font-weight:700;color:var(--ink);margin-top:6px">Elegir PDF de históricos</div><div class="small">También Excel o fotos de listados de compras</div><input type="file" id="biF" accept="application/pdf,.xlsx,.xls,.csv,image/*" multiple hidden></label>
+  <div id="biS" class="small muted" style="margin-top:12px"></div><div class="prog" id="biPg" hidden><i></i></div></div><div class="df" id="biFt"></div>`);
+  $('biF').onchange=async e=>{const files=[...e.target.files];if(!files.length)return;const R=[];$('biPg').hidden=false;const pg=$('biPg').firstElementChild;
+    for(let i=0;i<files.length;i++){const f=files[i];$('biS').textContent=`Leyendo ${f.name} (${i+1} de ${files.length})…`;
+      try{const r=await readListFile(f,x=>pg.style.width=((i+x)/files.length*100)+'%');const uniq=new Map();r.found.forEach(x=>uniq.set(x.p.num+'|'+x.code,x));const g=guessClient(r.text,f.name);R.push({f,found:[...uniq.values()],src:r.src,g})}
+      catch(x){R.push({f,err:x.message||String(x),found:[],g:{cli:null,name:''}})}
+      pg.style.width=((i+1)/files.length*100)+'%'}
+    $('biB').innerHTML=`<p style="margin-top:0">Revisa el cliente de cada archivo. Si no existe, se crea con ese nombre.</p><div class="card list">${R.map((r,i)=>`<div class="it" style="flex-wrap:wrap;align-items:flex-start"><span class="dtype dt-hi">${r.src==='excel'?'XLS':r.src==='foto'?'FOTO':'PDF'}</span><div class="m" style="min-width:220px"><div class="t1">${esc(r.f.name)}</div><div class="t2">${r.err?'<span style="color:var(--bad)">No se pudo leer: '+esc(r.err)+'</span>':`<b style="color:var(--ink)">${r.found.length}</b> productos del catálogo encontrados`}</div>
+      <select class="in" data-i="${i}" style="margin-top:8px;min-height:44px"${r.found.length?'':' disabled'}><option value="">— Elige el cliente —</option>${r.g.name&&!r.g.cli?`<option value="NEW:${esc(r.g.name)}" selected>➕ Cliente nuevo: ${esc(r.g.name)}</option>`:''}${CLI.map(c=>`<option value="${esc(c.id)}"${r.g.cli&&r.g.cli.id===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}<option value="NEWASK">➕ Otro cliente nuevo…</option></select></div></div>`).join('')}</div>`;
+    $('biFt').innerHTML='<button class="btn br" id="biOk">Guardar históricos</button>';
+    qsa('select[data-i]',$('biB')).forEach(s=>s.onchange=()=>{if(s.value==='NEWASK'){const n=prompt('Nombre del cliente nuevo');if(n&&n.trim()){const o=document.createElement('option');o.value='NEW:'+n.trim().toUpperCase();o.textContent='➕ Cliente nuevo: '+n.trim().toUpperCase();s.insertBefore(o,s.options[1]);s.value=o.value}else s.value=''}});
+    $('biOk').onclick=async()=>{let nc=0,np=0;const miss=[];
+      for(const s of qsa('select[data-i]',$('biB'))){const r=R[+s.dataset.i];if(!r.found.length)continue;if(!s.value){miss.push(r.f.name);continue}
+        let cid=s.value;if(cid.startsWith('NEW:')){const name=cid.slice(4);const ex=CLI.find(c=>flat(c.name)===flat(name));if(ex)cid=ex.id;else{cid='X:'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);K.newcli[cid]={name,at:Date.now()};rebuild()}}
+        const v=CMAP.get(cid);if(!v)continue;const M=K.hist[cid]=K.hist[cid]||{},at=Date.now();let n=0;r.found.forEach(x=>{const k=x.p.num+'|'+x.code;if(!M[k]||M[k].del){M[k]={n:x.p.num,code:x.code,src:r.src==='excel'?'manual':r.src,at};n++}});
+        setWhy(cid,`Importado ${r.f.name} (${r.found.length} productos)`);nc++;np+=n;logAct(`Histórico importado · ${v.name} (+${n})`,'#/cliente/'+cid+'/historico');
+        if(r.src==='pdf')try{await saveDoc({id:'h'+Date.now().toString(36)+nc,type:'hi',cid,cli:v.name,name:r.f.name,at,n:r.found.length,orig:1},r.f)}catch(x){}}
+      if(miss.length&&!confirm(`${miss.length} archivo(s) sin cliente no se guardarán: ${miss.join(', ')}. ¿Continuar?`))return;
+      saveK();rebuild();recordVersions();d.close();render();toast(`✓ ${nc} histórico${nc===1?'':'s'} guardado${nc===1?'':'s'} (${np} productos)`)};
+  };
+}
+function replaceProduct(v,h){
+  pickOne(`Cambiar ${h.code} por…`,p=>{const M=K.hist[v.id]=K.hist[v.id]||{},at=Date.now();M[h.key]={n:h.n,code:h.code,del:1,at};const k=p.num+'|'+p.code;M[k]={n:p.num,code:p.code,src:'manual',at:at+1};setWhy(v.id,`Corregido: ${h.code} → ${p.code}`);saveK();rebuild();recordVersions();render()});
+}
+function pickOne(title,done){
+  const d=dialog(`<div class="dh"><h3>${esc(title)}</h3><button class="btn sm ghost" data-close>Cancelar</button></div><div class="db"><input class="in" id="poq" placeholder="Modelo, nº de catálogo, marca o descripción" autocomplete="off" style="min-height:52px;font-size:17px"><div class="card list" id="por" style="margin-top:12px"></div></div>`);
+  const draw=()=>{const P=searchProducts($('poq').value,30);$('por').innerHTML=P.map(p=>`<div class="prow" data-p="${p.num}"><div class="th"><img alt="" src="${BLANK}" data-n="${p.num}" data-c="${esc(p.code)}"></div><div style="flex:1;min-width:0"><div class="t1">${esc(p.code)} <span class="pill">Nº ${p.num}</span></div><div class="small muted">${esc(descOf(p))}</div></div></div>`).join('')||'<div class="empty small">Escribe para buscar.</div>';fillThumbs($('por'));
+    qsa('[data-p]',$('por')).forEach(e=>e.onclick=()=>{d.close();done(BY.get(+e.dataset.p))})};
+  let tm;$('poq').oninput=()=>{clearTimeout(tm);tm=setTimeout(draw,120)};draw();setTimeout(()=>$('poq').focus(),60);
 }
 
 
@@ -868,7 +976,7 @@ function vEstad(M){
 /* ---------- HISTÓRICOS ---------- */
 let HQ='';
 function vHistoricos(M){
-  M.innerHTML=`<div class="head"><div><h1>Históricos fotográficos</h1><p class="sub" style="margin:0">Se actualizan solos con cada pedido guardado. También puedes crearlos o completarlos con PDF y fotos.</p></div><div class="sp"></div><button class="btn br" id="hcNew" style="min-height:50px">${ICON.plus}Crear histórico</button></div>
+  M.innerHTML=`<div class="head"><div><h1>Históricos fotográficos</h1><p class="sub" style="margin:0">Se actualizan solos con cada pedido guardado. También puedes crearlos o completarlos con PDF y fotos.</p></div><div class="sp"></div><button class="btn" id="hcImp" style="min-height:50px">${ICON.upload}Importar históricos antiguos</button><button class="btn br" id="hcNew" style="min-height:50px">${ICON.plus}Crear histórico</button></div>
   <input class="in" id="hcq" placeholder="Buscar cliente" value="${esc(HQ)}" style="margin-bottom:14px;min-height:52px;font-size:17px"><div class="card list" id="hcl"></div>`;
   const draw=()=>{const t=flat(HQ);const L=CLI.map(c=>({c,n:histOf(c).length})).filter(x=>x.n&&(!t||flat(x.c.name).includes(t))).sort((a,b)=>(b.c.last||0)-(a.c.last||0));
     $('hcl').innerHTML=L.map(({c,n})=>`<div class="it" style="flex-wrap:wrap"><div class="m" style="min-width:200px"><div class="t1">${esc(c.name)}</div><div class="t2">${n} productos · ${c.sales.length} pedidos${c.last?' · última compra '+fdate(c.last):''}</div></div><div class="row"><button class="btn sm" data-v="${esc(c.id)}">Ver y pedir</button><button class="btn sm" data-i="${esc(c.id)}">Importar</button><button class="btn sm br" data-p="${esc(c.id)}">PDF</button></div></div>`).join('')||'<div class="empty"><b>Aún no hay históricos</b>Pulsa «Crear histórico» o confirma pedidos.</div>';
@@ -876,6 +984,7 @@ function vHistoricos(M){
     qsa('[data-i]',$('hcl')).forEach(b=>b.onclick=()=>importDialog(CMAP.get(b.dataset.i)));
     qsa('[data-p]',$('hcl')).forEach(b=>b.onclick=()=>histPdfDialog(CMAP.get(b.dataset.p)))};
   $('hcq').oninput=e=>{HQ=e.target.value;draw()};draw();
+  $('hcImp').onclick=bulkImportDialog;
   $('hcNew').onclick=()=>pickClient('¿Para qué cliente?',c=>{location.hash='#/cliente/'+encodeURIComponent(c.id)+'/historico';setTimeout(()=>importOrAdd(c),300)});
 }
 function importOrAdd(v){const d=dialog(`<div class="dh"><h3>Histórico de ${esc(v.name)}</h3><button class="btn sm ghost" data-close>Cerrar</button></div><div class="db"><div class="grid" style="gap:12px">
@@ -1023,16 +1132,16 @@ function vAjustes(M){
   readLocal();readK();readSY();readUI();syUI();
   $('main').innerHTML='<div class="empty">Cargando…</div>';
   try{await loadCat()}catch(e){$('main').innerHTML='<div class="empty"><b>No se pudo cargar el catálogo</b>Revisa la conexión y vuelve a abrir.</div>';return}
-  rebuild();render();
+  rebuild();recordVersions();render();
   $('bSearch').onclick=()=>openSearch('');$('bMore').onclick=moreMenu;
   syncRemote();setInterval(()=>{if(!document.hidden)syncRemote()},60000);
   addEventListener('online',()=>{syncRemote();if(K.dirty)pushK()});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){readLocal();readK();rebuild();render();syncRemote()}});
-  addEventListener('storage',e=>{if(e.key===PKEY||e.key===KKEY){readLocal();readK();rebuild();render()}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){readLocal();readK();rebuild();recordVersions();render();syncRemote()}});
+  addEventListener('storage',e=>{if(e.key===PKEY||e.key===KKEY){readLocal();readK();rebuild();if(e.key===PKEY)recordVersions();render()}});
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 })();
-window.__BM={PD:()=>PD,K:()=>K,UI:()=>UI,CLI:()=>CLI,ORD:()=>ORD,histOf,buildHistPdf,reorder,matchText,searchProducts};
+window.__BM={versionsDialog,recordVersions,verKeys,guessClient,PD:()=>PD,K:()=>K,UI:()=>UI,CLI:()=>CLI,ORD:()=>ORD,histOf,buildHistPdf,reorder,matchText,searchProducts};
 
 </script>
 </body>

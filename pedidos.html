@@ -1004,7 +1004,7 @@ window.__P=[{"num":1,"code":"LR03TOPK20","codes":["LR03TOPK20"],"var":[],"desc":
    ===================================================================== */
 'use strict';
 (()=>{
-const APP_VER='BM-2.1.0';
+const APP_VER='BM-2.2.0';
 const STATUSES=['Borrador','Pendiente','Enviado','Recibido','Preparado'];
 
 /* ============================ 1. UTILIDADES ============================ */
@@ -2434,7 +2434,7 @@ window.__BMHIST=async(o,box)=>{
   const pl=(n,a,b)=>n===1?a:b;
   let job=null,res=null;const api=await bmApi();
   const pdf=()=>{if(!job)job=api.histPdfFor(r.cid).then(x=>res=x);return job};
-  const draw=()=>{const title=r.created?'✓ Histórico creado correctamente':r.added?`✓ Histórico actualizado correctamente · ${r.added} ${pl(r.added,'artículo nuevo añadido','artículos nuevos añadidos')}`:'✓ Histórico al día · no hay artículos nuevos';
+  const draw=()=>{const rm=r.removed||0;const title=r.created?'✓ Histórico creado correctamente':(r.added||rm)?`✓ Histórico actualizado correctamente · ${r.added} ${pl(r.added,'artículo nuevo añadido','artículos nuevos añadidos')}${rm?` · ${rm} ${pl(rm,'eliminado','eliminados')} (ya no ${pl(rm,'está','están')} en el catálogo)`:''}`:'✓ Histórico al día · no hay artículos nuevos';
     const sub=`${esc(r.name)} · ${r.total} ${pl(r.total,'artículo','artículos')} en el histórico${r.created?'':' · versión anterior guardada'}${r.merged?' · unido con el histórico importado de '+esc(r.merged):''}`;
     box.innerHTML=`<div class="savedok bmh"><div style="flex:1;min-width:200px"><b>${title}</b><small>${sub}</small></div>
     ${r.similar&&r.similar.length?`<div class="bmsim">¿Es el mismo cliente que ${r.similar.map(c=>`<b>${esc(c.name)}</b> (histórico importado, ${c.n} artículos)`).join(' o ')}? Si lo es, se unen los dos históricos sin duplicar nada.<div class="row" style="gap:6px;margin-top:8px">${r.similar.map(c=>`<button class="btn sm" data-mg="${esc(c.id)}">Sí, es ${esc(c.name)}</button>`).join('')}<button class="btn sm ghost" id="bhNo">No</button></div></div>`:''}

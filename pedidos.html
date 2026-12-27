@@ -387,6 +387,11 @@ dialog::backdrop{background:rgba(9,15,35,.55);backdrop-filter:blur(2px)}
 .bmpanel{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:7px 14px;border-radius:999px;background:linear-gradient(180deg,#A8743F,#7C5229);color:#fff;font-weight:600;font-size:13px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 8px rgba(124,82,41,.3)}
 .bmpanel::before{content:'‹';font-size:18px;line-height:1;margin-top:-2px}
 .bmsearch{display:inline-grid;place-items:center;width:36px;height:36px;margin-left:8px;border-radius:50%;background:rgba(255,255,255,.14);color:inherit;text-decoration:none}
+.bmh{flex-direction:column;align-items:stretch}.bmh.wait{display:flex;gap:10px;align-items:center;background:#F3F6FA;border:1px solid #D5DEEA;color:#3A4A60;border-radius:12px;padding:11px 14px;margin:0 0 12px;font-weight:600}
+.bmhb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bmhb .btn{min-height:46px;justify-content:center}.bmhb .btn.wa{background:#25A35A;border-color:#25A35A;color:#fff}.bmhb svg{width:18px;height:18px}
+.bmst{font-weight:500;color:#2F6B40;word-break:break-all}.bmsim{background:#fff;border:1px solid #9ED1AA;border-radius:10px;padding:10px 12px;color:#1F3A27;font-size:14px}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid #9DB0C8;border-top-color:#1F3F6E;animation:bmsp 1s linear infinite;flex:none}@keyframes bmsp{to{transform:rotate(360deg)}}
+@media(max-width:420px){.bmhb{grid-template-columns:1fr 1fr}.bmhb .btn.wa{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -999,7 +1004,7 @@ window.__P=[{"num":1,"code":"LR03TOPK20","codes":["LR03TOPK20"],"var":[],"desc":
    ===================================================================== */
 'use strict';
 (()=>{
-const APP_VER='BM-2.0.0';
+const APP_VER='BM-2.1.0';
 const STATUSES=['Borrador','Pendiente','Enviado','Recibido','Preparado'];
 
 /* ============================ 1. UTILIDADES ============================ */
@@ -2033,7 +2038,7 @@ function docOptions(o,opt={}){
   const refresh=()=>{if(!$('dSt'))return;$('dSt').textContent=o.status;$('dSt').className='pill '+o.status;qsa('#dStSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===o.status)));if($('dSync'))$('dSync').innerHTML=syncText(o)};
   const home=()=>{
     const SV=opt.saved;
-    $('dBody').innerHTML=`${SV?(SV.ok?`<div class="savedok"><div style="flex:1;min-width:200px"><b>✓ Pedido guardado correctamente</b><small>${SV.local?'En este dispositivo. Activa la sincronización en Ajustes para guardarlo también en la base de datos central.':'En la base de datos central · disponible en todos tus dispositivos.'}</small></div>${window.__BMLINK?window.__BMLINK(o):''}</div>`:`<div class="savefail"><b>⚠ Pedido pendiente de guardar en la base de datos central</b>${esc(SV.msg||'')} Está guardado en este dispositivo y se subirá solo al volver la conexión.</div>`):''}<div class="small muted" style="margin:0 0 10px">${esc(D.cliente)} · ${esc(D.date)} · ${D.rows.length} artículos. Elige qué documento quieres:</div>
+    $('dBody').innerHTML=`${SV?(SV.ok?`<div class="savedok"><div style="flex:1;min-width:200px"><b>✓ Pedido guardado correctamente</b><small>${SV.local?'En este dispositivo. Activa la sincronización en Ajustes para guardarlo también en la base de datos central.':'En la base de datos central · disponible en todos tus dispositivos.'}</small></div>${window.__BMLINK?window.__BMLINK(o):''}</div>`:`<div class="savefail"><b>⚠ Pedido pendiente de guardar en la base de datos central</b>${esc(SV.msg||'')} Está guardado en este dispositivo y se subirá solo al volver la conexión.</div>`):''}${SV?'<div id="bmHist"></div>':''}<div class="small muted" style="margin:0 0 10px">${esc(D.cliente)} · ${esc(D.date)} · ${D.rows.length} artículos. Elige qué documento quieres:</div>
     <div class="docopts">
       <button class="dopt of" id="oOf"><span class="di">${DOCICO.of}</span><span><b>PDF Oficina</b><small>Todos los precios · los pactados, en rojo · uso interno</small></span><span class="dtag pr">USO INTERNO</span></button>
       <button class="dopt cl" id="oCl"><span class="di">${DOCICO.cl}</span><span><b>PDF Cliente</b><small>${SP?'Para el cliente · solo el precio pactado de los artículos modificados':'Para entregar al cliente · sin precios'}</small></span><span class="dtag np">${SP?'PRECIOS PACTADOS':'SIN PRECIOS'}</span></button>
@@ -2083,7 +2088,7 @@ function docOptions(o,opt={}){
     if(shareP)shareP.then(r=>{if(r==='fail'||r==='unsupported'){download(blob,name);help()}});
     else if(!noauto)help();
   };
-  home();if(opt.open&&F[opt.open])pdfStep(opt.open,true);
+  home();if(opt.saved&&window.__BMHIST)window.__BMHIST(o,$('bmHist'));if(opt.open&&F[opt.open])pdfStep(opt.open,true);
 }
 $('bFin').onclick=$('bFin2').onclick=()=>openDocs();
 function syncText(o){
@@ -2415,6 +2420,34 @@ function bmRoute(){
   }catch(e){toast('No se pudo abrir: '+(e.message||e),{bad:1})}
 }
 addEventListener('hashchange',bmRoute);setTimeout(bmRoute,300);
+
+/* ---------- histórico fotográfico automático al finalizar el pedido ---------- */
+let BMF=null;
+function bmApi(){if(BMF&&BMF.isConnected&&BMF.contentWindow&&BMF.contentWindow.__BMAPI&&BMF.contentWindow.__BMAPI.ready)return Promise.resolve(BMF.contentWindow.__BMAPI);
+  return new Promise((ok,ko)=>{if(!BMF||!BMF.isConnected){BMF=document.createElement('iframe');BMF.src='./index.html?embed=1&t='+Date.now();BMF.setAttribute('aria-hidden','true');BMF.tabIndex=-1;BMF.style.cssText='position:fixed;width:1px;height:1px;left:-9999px;top:0;border:0;opacity:0;pointer-events:none';document.body.appendChild(BMF)}
+    const t0=Date.now();const w=()=>{const a=BMF.contentWindow&&BMF.contentWindow.__BMAPI;if(a&&a.ready)return ok(a);if(Date.now()-t0>45000)return ko(new Error('El panel no responde'));setTimeout(w,200)};w()})}
+window.__BMHIST=async(o,box)=>{
+  if(!box||!o||o.status==='Borrador'||o.deleted)return;
+  box.innerHTML='<div class="bmh wait"><span class="spin"></span>Actualizando el histórico fotográfico del cliente…</div>';
+  let r;try{const api=await bmApi();r=api.histAfterOrder(o.id)}catch(e){if(box.isConnected)box.innerHTML=`<div class="savefail"><b>No se ha podido actualizar el histórico ahora</b>Se actualizará solo al abrir el panel. ${esc(e.message||'')}</div>`;return}
+  if(!box.isConnected)return;if(!r){box.innerHTML='';return}
+  const pl=(n,a,b)=>n===1?a:b;
+  let job=null,res=null;const api=await bmApi();
+  const pdf=()=>{if(!job)job=api.histPdfFor(r.cid).then(x=>res=x);return job};
+  const draw=()=>{const title=r.created?'✓ Histórico creado correctamente':r.added?`✓ Histórico actualizado correctamente · ${r.added} ${pl(r.added,'artículo nuevo añadido','artículos nuevos añadidos')}`:'✓ Histórico al día · no hay artículos nuevos';
+    const sub=`${esc(r.name)} · ${r.total} ${pl(r.total,'artículo','artículos')} en el histórico${r.created?'':' · versión anterior guardada'}${r.merged?' · unido con el histórico importado de '+esc(r.merged):''}`;
+    box.innerHTML=`<div class="savedok bmh"><div style="flex:1;min-width:200px"><b>${title}</b><small>${sub}</small></div>
+    ${r.similar&&r.similar.length?`<div class="bmsim">¿Es el mismo cliente que ${r.similar.map(c=>`<b>${esc(c.name)}</b> (histórico importado, ${c.n} artículos)`).join(' o ')}? Si lo es, se unen los dos históricos sin duplicar nada.<div class="row" style="gap:6px;margin-top:8px">${r.similar.map(c=>`<button class="btn sm" data-mg="${esc(c.id)}">Sí, es ${esc(c.name)}</button>`).join('')}<button class="btn sm ghost" id="bhNo">No</button></div></div>`:''}
+    <div class="bmhb"><button class="btn" id="bhV">${ICON.eye||''}Ver</button><button class="btn" id="bhD">${ICON.dl||''}Descargar</button><button class="btn wa" id="bhW">${ICON.wa}WhatsApp</button></div><small class="bmst" id="bhS">Preparando el PDF…</small></div>`;
+    const st=t=>{const e=$('bhS');if(e)e.textContent=t};
+    pdf().then(x=>st(x.name)).catch(e=>st('No se pudo preparar el PDF: '+(e.message||e)));
+    const need=async()=>{if(res)return res;st('Preparando el PDF…');return await pdf()};
+    $('bhV').onclick=async()=>{const x=await need();const u=URL.createObjectURL(x.blob);const w=window.open(u,'_blank');if(!w)download(x.blob,x.name)};
+    $('bhD').onclick=async()=>{const x=await need();download(x.blob,x.name)};
+    $('bhW').onclick=async()=>{const x=await need();const f=new File([x.blob],x.name,{type:'application/pdf'});const k=await shareFiles([f],`Histórico fotográfico · ${r.name}`);if(k==='fail'||k==='unsupported'){download(x.blob,x.name);toast('PDF descargado: adjúntalo en WhatsApp')}};
+    qsa('[data-mg]',box).forEach(b=>b.onclick=()=>{const m=api.mergeInto(b.dataset.mg,r.cid,o.id);const nm=(r.similar.find(c=>c.id===b.dataset.mg)||{}).name||'';r.similar=[];if(m){Object.assign(r,m,{similar:[],merged:nm});r.created=false;job=null;res=null;toast('✓ Históricos unidos · '+m.total+' artículos')}draw()});
+    if($('bhNo'))$('bhNo').onclick=()=>{r.similar=[];draw()};};
+  draw()};
 window.__BMLINK=o=>o.cust&&o.cust.id?`<div class="row" style="gap:6px"><a class="btn sm" href="./#/cliente/${encodeURIComponent(o.cust.id)}">Ficha del cliente</a><a class="btn sm" href="./#/cliente/${encodeURIComponent(o.cust.id)}/historico">Histórico fotográfico</a></div>`:'';
 setTimeout(()=>{if(window.__IMPORTED){const m=window.__IMPORTED;toast(`Importados ${m.orders} pedidos y ${m.clients} clientes de la app Pedidos (la app antigua no se ha tocado)`,{ms:6000})}},1500);setTimeout(()=>syncNow(),1200);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

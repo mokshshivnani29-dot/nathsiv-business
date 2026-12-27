@@ -203,6 +203,57 @@ dialog::backdrop{background:rgba(42,37,31,.35);backdrop-filter:blur(2px)}
 .hmodes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}@media(max-width:900px){.hmodes{grid-template-columns:repeat(2,1fr)}}
 .hmode{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:20px;border:1px solid var(--line);background:var(--paper);box-shadow:var(--sh);cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:150px}.hmode .ic{width:48px;height:48px;border-radius:14px;background:var(--bronzeBg);color:var(--bronze2);display:grid;place-items:center}.hmode .ic svg{width:26px;height:26px}.hmode b{font:600 19px/1.15 var(--serif)}.hmode span{font-size:13.5px;color:var(--muted);line-height:1.3}.hmode .on{color:var(--ok);font-weight:700}
 .pc .x{position:absolute;left:10px;bottom:74px;font-size:10.5px;font-weight:800;background:#7a6a55;color:#fff;border-radius:6px;padding:2px 6px}
+
+/* ===================== iPhone ===================== */
+.btabs{display:none}
+.dfr{display:flex;gap:8px;align-items:center}.dfr label{display:flex;align-items:center;gap:6px}.dfr small{font-size:12px;color:var(--muted);font-weight:700}
+@media (max-width:700px){
+  html,body{font-size:16px}
+  .top{gap:10px;padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));flex-wrap:nowrap}
+  .top .tabs,.top .sync{display:none!important}
+  .brand{gap:9px;min-width:0;flex:1}.brand .mark{width:36px;height:36px;font-size:19px;border-radius:11px}.brand .b1{font-size:15px;letter-spacing:1.6px}.brand .b2{font-size:9.5px;letter-spacing:2.2px}
+  .top .icob{width:42px;height:42px;flex:none}
+  .btabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:35;background:rgba(251,248,242,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px max(6px,env(safe-area-inset-bottom))}
+  .btabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;text-decoration:none;color:var(--muted);font-size:10.5px;font-weight:700;letter-spacing:.1px;-webkit-tap-highlight-color:transparent}
+  .btabs a svg{width:25px;height:25px}
+  .btabs a.on{color:var(--bronze2)}
+  main{padding:14px 14px calc(96px + env(safe-area-inset-bottom))}
+  h1{font-size:26px!important}
+  .sub{font-size:14.5px}
+  .head{margin-bottom:12px;gap:10px}
+  .head>.sp{display:none}
+  .head .btn{flex:1 1 auto}
+  .card.pad,.pad{padding:14px}
+  .g2,.g3{grid-template-columns:1fr}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .big4{gap:12px!important}
+  .bigt{min-height:136px;padding:16px;gap:12px;border-radius:20px}.bigt .ic{width:50px;height:50px;border-radius:15px}.bigt .ic svg{width:27px;height:27px}.bigt .t{font-size:20px}
+  input.in,select.in,textarea.in,.in{font-size:16px!important}
+  .ph{grid-template-columns:repeat(2,1fr);gap:10px}
+  .pc{padding:8px}.pc .c1{font-size:13.5px}.pc .c2{font-size:12px}
+  .it{gap:10px}.it .row{flex-wrap:wrap}
+  .list .it>.row{width:100%;justify-content:flex-start}
+  .list .it>.row .btn{flex:1 1 auto}
+  .tabsx{margin-left:-14px;margin-right:-14px;padding:0 14px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  .selbar,.vcart{bottom:calc(76px + env(safe-area-inset-bottom));left:10px;right:10px;transform:none;max-width:none;width:auto}
+  .vcart{padding:8px 8px 8px 14px;gap:8px;flex-wrap:wrap}.vcart b{font-size:15px}
+  dialog{width:100%!important;max-width:100%!important;max-height:94vh;margin:auto 0 0;border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+  dialog .dh{padding:14px 16px}dialog .db{padding:14px 16px}dialog .df{padding:12px 16px;flex-wrap:wrap}dialog .df .btn{flex:1 1 auto;min-height:50px}
+  .hmodes{grid-template-columns:1fr 1fr;gap:10px}.hmode{min-height:0;padding:14px;gap:6px}.hmode b{font-size:17px}.hmode span{font-size:12.5px}.hmode .ic{width:40px;height:40px}
+  .gstats b{font-size:22px}.gstats button{padding:10px 12px}
+  .gnote{font-size:13.5px;flex-direction:column;align-items:stretch}.gnote .btn{flex:1 1 auto;width:100%}
+  .grow-it{flex-wrap:wrap}.grow-it .th{width:64px;height:64px}
+  .gups{grid-template-columns:1fr}.gup{min-height:120px}
+  .gph{width:120px;height:88px}
+  .visit{padding:16px!important;border-radius:20px}.visit h1{font-size:22px!important}
+  table{font-size:13px}
+  .tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chart span i{display:none}.chart span{font-size:10.5px}.chart em{font-size:9.5px}
+  .dfr{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.dfr .in{width:100%!important;min-width:0}.dfr small{display:block;font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:0 0 3px 4px}
+  .ph .pc .add{width:38px;height:38px;font-size:23px;right:13px;bottom:auto;top:calc(((100vw - 38px) / 2 - 16px) * .875 - 34px)}
+}
+@media (max-width:380px){.btabs a{font-size:9.5px}.brand .b2{display:none}}
 </style>
 </head>
 <body>
@@ -220,6 +271,13 @@ dialog::backdrop{background:rgba(42,37,31,.35);backdrop-filter:blur(2px)}
   <button class="icob" id="bMore" aria-label="Más"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
   <div class="sync" id="sync"><i></i><span>Este dispositivo</span></div>
 </header>
+<nav class="btabs" id="btabs">
+  <a href="#/" data-r="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>Inicio</a>
+  <a href="#/clientes" data-r="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .6 3.2 2.3 3.6 5.2"/></svg>Clientes</a>
+  <a href="pedidos.html" class="bnew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="6"/><path d="M12 8v8M8 12h8"/></svg>Pedido</a>
+  <a href="#/historicos" data-r="historicos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></svg>Históricos</a>
+  <a href="#/catalogo" data-r="catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13.5c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5Z"/><path d="M12 6.5V20"/></svg>Catálogos</a>
+</nav>
 <main id="main"></main>
 <script src="jspdf.umd.min.js" defer></script>
 <script>
@@ -230,7 +288,7 @@ dialog::backdrop{background:rgba(42,37,31,.35);backdrop-filter:blur(2px)}
    Lee los pedidos y clientes de la app Pedidos de esta misma plataforma (pedidos.html),
    los completa con los del repositorio privado y guarda sus propios datos (fichas ampliadas, faltas).
    ===================================================================== */
-const BM_VER='2.2.0';
+const BM_VER='2.3.0';
 const PKEY='nbm_pedidos_v1',SKEY='nbm_sync_v1',KKEY='nbm_panel_v1';
 const $=id=>document.getElementById(id);
 const qsa=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -326,10 +384,21 @@ function rebuild(){
     let v=o.cust.id&&CMAP.get(o.cust.id);if(!v)v=byName.get(flat(o.cust.name));
     if(!v){const id=o.cust.id||('N:'+flat(o.cust.name));v={id,c:{id,name:(o.cust.name||'').toUpperCase()},name:(o.cust.name||'').toUpperCase(),orders:[]};CMAP.set(id,v);byName.set(flat(v.name),v)}
     v.orders.push(o)});
-  Object.entries(K.newcli||{}).forEach(([id,c])=>{if(c&&!byName.has(flat(c.name))){const v={id,c:{id,name:c.name,pob:c.pob,tel:c.tel},name:c.name,orders:[]};CMAP.set(id,v);byName.set(flat(c.name),v)}});
+  let mv=false;
+  Object.entries(K.newcli||{}).forEach(([id,c])=>{if(!c)return;const to=c.merged?CMAP.get(c.merged):byName.get(flat(c.name));
+    if(to&&to.id!==id){if(moveHist(id,to.id,c.name))mv=true;return}
+    if(!byName.has(flat(c.name))&&!c.merged){const v={id,c:{id,name:c.name,pob:c.pob,tel:c.tel},name:c.name,orders:[]};CMAP.set(id,v);byName.set(flat(c.name),v)}});
+  if(mv)setTimeout(()=>{saveK('quiet');recordVersions()},0);
   CMAP.forEach(v=>{v.orders.sort((a,b)=>(b.updated||0)-(a.updated||0));const s=v.orders.filter(isSale);v.sales=s;v.total=s.reduce((a,o)=>a+orderTotal(o),0);v.last=s.length?Math.max(...s.map(o=>o.updated||o.created)):0;v.first=s.length?Math.min(...s.map(o=>o.created||o.updated)):0});
   CLI=[...CMAP.values()].sort((a,b)=>(b.last||0)-(a.last||0)||a.name.localeCompare(b.name));
 }
+
+/* une el histórico de una ficha (p. ej. importada) con la del cliente que tiene los pedidos, sin duplicar ni borrar */
+function moveHist(from,to,name){const F=(K.hist||{})[from];let moved=false;
+  if(F&&Object.keys(F).length){const T=K.hist[to]=K.hist[to]||{};Object.entries(F).forEach(([k,e])=>{const t=T[k];if(!t||(e&&(e.at||0)>(t.at||0)))T[k]=e});delete K.hist[from];
+    const hv=(K.hver||{})[from];if(hv&&hv.length&&!(K.hver[to]||[]).length)K.hver[to]=hv;if(K.hver)delete K.hver[from];HWHY[to]='Unido el histórico importado'+(name?' de '+name:'');moved=true}
+  if(K.newcli&&K.newcli[from]&&K.newcli[from].merged!==to){K.newcli[from]={...K.newcli[from],merged:to,at:Date.now()};moved=true}
+  return moved}
 
 /* ============================ SINCRONIZACIÓN (repositorio privado) ============================ */
 const SYREPO='mokshshivnani29-dot/nathsiv-business-datos';
@@ -372,6 +441,7 @@ function mergeK(a,b){ // por elemento: gana el más reciente
   const one=(x,y)=>!x?y:!y?x:((x.at||0)>=(y.at||0)?x:y);
   for(const k of ['cli','newcli'])for(const id of new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})]))out[k][id]=one((a[k]||{})[id],(b[k]||{})[id]);
   for(const k of ['faltas','hist'])for(const id of new Set([...Object.keys(a[k]||{}),...Object.keys(b[k]||{})])){const x=(a[k]||{})[id]||{},y=(b[k]||{})[id]||{},o={};for(const j of new Set([...Object.keys(x),...Object.keys(y)]))o[j]=one(x[j],y[j]);out[k][id]=o}
+  Object.entries(out.newcli).forEach(([id,c])=>{const to=c&&c.merged;if(!to||!out.hist[id])return;const T=out.hist[to]=out.hist[to]||{};Object.entries(out.hist[id]).forEach(([j,e])=>{T[j]=one(T[j],e)});delete out.hist[id];delete out.hver[id]});
   const seen=new Set();out.act=[...(a.act||[]),...(b.act||[])].filter(e=>e&&!seen.has(e.at+e.t)&&seen.add(e.at+e.t)).sort((p,q)=>q.at-p.at).slice(0,60);
   return out;
 }
@@ -435,7 +505,7 @@ function render(){
   const h=location.hash.replace(/^#\/?/,'');ROUTE=h?h.split('/').map(decodeURIComponent):['inicio'];
   const r=ROUTE[0];
   if(r==='buscar'){history.replaceState(null,'',location.pathname+'#/');openSearch(ROUTE[1]||'');ROUTE=['inicio']}
-  qsa('#tabs a[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===ROUTE[0]||(ROUTE[0]==='cliente'&&a.dataset.r==='clientes')||(ROUTE[0]==='visita'&&a.dataset.r==='clientes')||(ROUTE[0]==='generar'&&a.dataset.r==='historicos')));
+  qsa('#tabs a[data-r],#btabs a[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===ROUTE[0]||(ROUTE[0]==='cliente'&&a.dataset.r==='clientes')||(ROUTE[0]==='visita'&&a.dataset.r==='clientes')||(ROUTE[0]==='generar'&&a.dataset.r==='historicos')));
   const f={inicio:vInicio,clientes:vClientes,cliente:vCliente,visita:vVisita,historicos:vHistoricos,generar:vGenerar,catalogo:vCatalogo,documentos:vDocumentos,pendientes:vPendientes,estadisticas:vEstad,ajustes:vAjustes}[ROUTE[0]]||vInicio;
   const M=$('main');M.innerHTML='';f(M);fillThumbs(M);vcartBar();
 }
@@ -483,7 +553,7 @@ function quickDialog(){
 function moreMenu(){
   const it=(href,ic,t,ext)=>`<a class="it click" href="${href}"${ext?' target="_blank" rel="noopener"':''} style="text-decoration:none;color:inherit"><span>${ICON[ic]}</span><div class="m t1">${t}</div><span class="muted">›</span></a>`;
   const d=dialog(`<div class="dh"><h3>Más</h3><button class="btn sm ghost" data-close>Cerrar</button></div><div class="db"><div class="card list menu">
-  ${it('pedidos.html#historial','ped','Historial de pedidos')}${it('pedidos.html#prep','prep','Preparación')}${it('#/pendientes','pen','Pendientes de servir')}${it('#/estadisticas','est','Estadísticas')}${it('pedidos.html#papelera','trash','Papelera')}${it('../gestor-de-catalogos/','cat','Gestor de Catálogos (editar catálogos)',true)}${it('#/ajustes','cfg','Ajustes y copias de seguridad')}</div></div>`);
+  ${it('#/documentos','doc','Documentos')}${it('pedidos.html#historial','ped','Historial de pedidos')}${it('pedidos.html#prep','prep','Preparación')}${it('#/pendientes','pen','Pendientes de servir')}${it('#/estadisticas','est','Estadísticas')}${it('pedidos.html#papelera','trash','Papelera')}${it('../gestor-de-catalogos/','cat','Gestor de Catálogos (editar catálogos)',true)}${it('#/ajustes','cfg','Ajustes y copias de seguridad')}</div></div>`);
   qsa('a',d).forEach(a=>a.addEventListener('click',()=>d.close()));
 }
 
@@ -875,8 +945,8 @@ function recordVersions(){
   CLI.forEach(c=>{const H=histOf(c);const list=K.hver[c.id]||[];if(!H.length&&!list.length)return;
     const cur=new Set(H.map(h=>h.key)),prev=verKeys(list,list.length-1);
     const add=[...cur].filter(k=>!prev.has(k)),rem=[...prev].filter(k=>!cur.has(k));if(!add.length&&!rem.length)return;
-    let why=HWHY[c.id];
-    if(!why){if(!list.length)why='Histórico creado';else{const last=list.at(-1).at||0,os=c.sales.filter(o=>(o.updated||0)>last&&o.lines.some(l=>add.includes(l.n+'|'+l.code)));why=os.length?`Pedido ${os.map(o=>o.num).join(', ')}: ${add.length} modelo${add.length>1?'s':''} nuevo${add.length>1?'s':''}`:'Actualizado'}}
+    let why=HWHY[c.id];const last=list.length?list.at(-1).at||0:0,os=list.length?c.sales.filter(o=>(o.updated||0)>last&&o.lines.some(l=>add.includes(l.n+'|'+l.code))):[];const pw=os.length?`Pedido ${os.map(o=>o.num).join(', ')}: ${add.length} modelo${add.length>1?'s':''} nuevo${add.length>1?'s':''}`:'';
+    if(!why)why=!list.length?'Histórico creado':pw||'Actualizado';else if(pw&&!/^Pedido /.test(why))why+=' · '+pw;
     delete HWHY[c.id];list.push({at:Date.now(),why,add,rem,n:cur.size});K.hver[c.id]=list.slice(-40);changed=true});
   if(changed)saveK('quiet');
 }
@@ -1011,7 +1081,7 @@ function vEstad(M){
   <div class="row" style="margin-bottom:16px"><div class="seg" id="ep">${[['mes','Este mes'],['prev','Mes anterior'],['ano','Este año'],['12m','12 meses'],['todo','Todo'],['custom','Fechas']].map(([k,t])=>`<button data-p="${k}" class="${EP===k?'on':''}">${t}</button>`).join('')}</div>
   ${EP==='custom'?`<input class="in" type="date" id="eF" value="${EF}" style="width:auto"><input class="in" type="date" id="eT" value="${ET}" style="width:auto">`:''}</div>
   <div class="grid g4" style="margin-bottom:16px"><div class="card kpi"><div class="l">Ventas</div><div class="v">${eur(tot)}</div><div class="s">con IVA ${eur(tot*1.21)}</div></div><div class="card kpi"><div class="l">Pedidos</div><div class="v">${int(S.length)}</div></div><div class="card kpi"><div class="l">Unidades</div><div class="v">${int(uds)}</div></div><div class="card kpi"><div class="l">Ticket medio</div><div class="v">${S.length?eur(tot/S.length):'—'}</div><div class="s">${byC.size} clientes</div></div></div>
-  ${months.length>1?`<div class="card pad" style="margin-bottom:16px"><h3>Ventas por mes</h3><div class="chart">${months.map((k,i)=>`<div class="c" title="${eur(mv[i])}"><em>${mv[i]?Math.round(mv[i]).toLocaleString('es-ES'):''}</em><b style="height:${mv[i]/mmax*150}px"></b><span>${MES[+k.slice(5)-1]} ${k.slice(2,4)}</span></div>`).join('')}</div></div>`:''}
+  ${months.length>1?`<div class="card pad" style="margin-bottom:16px"><h3>Ventas por mes</h3><div class="chart">${months.map((k,i)=>`<div class="c" title="${eur(mv[i])}"><em>${mv[i]?Math.round(mv[i]).toLocaleString('es-ES'):''}</em><b style="height:${mv[i]/mmax*150}px"></b><span>${MES[+k.slice(5)-1]}<i> ${k.slice(2,4)}</i></span></div>`).join('')}</div></div>`:''}
   <div class="grid g2"><div class="card"><div class="pad" style="padding-bottom:0"><h3>Por cliente</h3></div>${tbl(top(byC),'Cliente',['Pedidos','n'])}</div>
   <div class="card"><div class="pad" style="padding-bottom:0"><h3>Por producto</h3></div>${tbl(top(byP),'Modelo',['Uds','q'])}</div>
   <div class="card"><div class="pad" style="padding-bottom:0"><h3>Por marca</h3></div>${tbl(top(byB),'Marca',['Uds','q'])}</div>
@@ -1512,7 +1582,7 @@ const DTYPES={of:['PDF Oficina','OF','dt-of','oficina'],cl:['PDF Cliente','CL','
 let DF={q:'',t:'',from:'',to:''};
 function vDocumentos(M){
   M.innerHTML=`<div class="head"><div><h1>Documentos</h1><p class="sub" style="margin:0">PDF de pedidos, albaranes, históricos y catálogos. Toca uno para descargarlo o enviarlo por WhatsApp.</p></div></div>
-  <div class="row" style="margin-bottom:10px"><input class="in" id="dq" placeholder="Buscar cliente o nº de pedido" value="${esc(DF.q)}" style="flex:1;min-width:200px"><input class="in" type="date" id="dfF" value="${DF.from}" style="width:auto"><input class="in" type="date" id="dfT" value="${DF.to}" style="width:auto"></div>
+  <div class="row" style="margin-bottom:10px"><input class="in" id="dq" placeholder="Buscar cliente o nº de pedido" value="${esc(DF.q)}" style="flex:1;min-width:200px"><span class="dfr"><label><small>Desde</small><input class="in" type="date" id="dfF" value="${DF.from}" style="width:auto"></label><label><small>Hasta</small><input class="in" type="date" id="dfT" value="${DF.to}" style="width:auto"></label></span></div>
   <div class="tabsx" id="dts"><button data-t="" class="${!DF.t?'on':''}">Todos</button>${Object.entries(DTYPES).map(([k,v])=>`<button data-t="${k}" class="${DF.t===k?'on':''}">${v[0]}</button>`).join('')}</div><div id="dlist"></div>`;
   qsa('#dts button').forEach(b=>b.onclick=()=>{DF.t=b.dataset.t;qsa('#dts button').forEach(x=>x.classList.toggle('on',x===b));docList($('dlist'),{})});
   $('dq').oninput=e=>{DF.q=e.target.value;docList($('dlist'),{})};$('dfF').onchange=e=>{DF.from=e.target.value;docList($('dlist'),{})};$('dfT').onchange=e=>{DF.to=e.target.value;docList($('dlist'),{})};
@@ -1611,11 +1681,12 @@ function vAjustes(M){
 }
 
 /* ============================ ARRANQUE ============================ */
+const EMBED=/[?&]embed=1/.test(location.search);
 (async()=>{
   readLocal();readK();readSY();readUI();syUI();
   $('main').innerHTML='<div class="empty">Cargando…</div>';
   try{await loadCat()}catch(e){$('main').innerHTML='<div class="empty"><b>No se pudo cargar el catálogo</b>Revisa la conexión y vuelve a abrir.</div>';return}
-  rebuild();recordVersions();render();
+  rebuild();recordVersions();if(EMBED){window.__BMAPI.ready=true;syncRemote();return}render();
   $('bSearch').onclick=()=>openSearch('');$('bMore').onclick=moreMenu;
   syncRemote();setInterval(()=>{if(!document.hidden)syncRemote()},60000);
   addEventListener('online',()=>{syncRemote();if(K.dirty)pushK()});
@@ -1624,6 +1695,20 @@ function vAjustes(M){
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 })();
+/* ---------- histórico automático al finalizar un pedido (lo llama Pedidos) ---------- */
+function histAfterOrder(oid){readLocal();readK();rebuild();
+  const v=CLI.find(c=>c.orders.some(o=>o.id===oid));if(!v)return null;const o=v.orders.find(o=>o.id===oid);if(!o||!isSale(o))return null;
+  const S=new Set();v.sales.forEach(x=>{if(x.id!==oid)x.lines.forEach(l=>S.add(l.n+'|'+l.code))});Object.entries((K.hist||{})[v.id]||{}).forEach(([k,e])=>{if(e&&!e.del)S.add(k)});
+  const after=histOf(v);const added=after.filter(h=>!S.has(h.key)).length;const created=after.length>0&&added===after.length;
+  if(added){HWHY[v.id]=created?`Histórico creado con el pedido ${o.num} (${after.length} artículos)`:`Pedido ${o.num}: ${added} modelo${added>1?'s':''} nuevo${added>1?'s':''}`}
+  recordVersions();
+  let similar=[];if(created){const f=flat(v.name);similar=CLI.filter(c=>c.id!==v.id&&!c.orders.length&&histOf(c).length&&(()=>{const g=flat(c.name);return g.length>=4&&f.length>=4&&(g.includes(f)||f.includes(g))})()).slice(0,3).map(c=>({id:c.id,name:c.name,n:histOf(c).length}))}
+  return{cid:v.id,name:v.name,num:o.num,created,added,total:after.length,similar}}
+function mergeInto(from,to,oid){const v=CMAP.get(from),t=CMAP.get(to);if(!v||!t)return null;moveHist(from,to,v.name);if(K.newcli&&!K.newcli[from])K.newcli[from]={name:v.name,merged:to,at:Date.now()};saveK('quiet');rebuild();recordVersions();
+  const r=oid?histAfterOrder(oid):null;return r?{...r,similar:[]}:{total:histOf(CMAP.get(to)).length}}
+async function histPdfFor(cid){const v=CMAP.get(cid);if(!v)throw new Error('Cliente no encontrado');const H=histOf(v);const r=await buildHistPdf(v,H,{});
+  try{await saveDoc({id:'h'+Date.now().toString(36),type:'hi',cid:v.id,cli:v.name,name:r.name,at:Date.now(),n:H.length},r.blob)}catch(e){}return r}
+window.__BMAPI={ready:false,histAfterOrder,histPdfFor,mergeInto};
 window.__BM={getPhoto,PHM,phQ,GEN,versionsDialog,recordVersions,verKeys,guessClient,PD:()=>PD,K:()=>K,UI:()=>UI,CLI:()=>CLI,ORD:()=>ORD,histOf,buildHistPdf,reorder,matchText,searchProducts};
 
 </script>

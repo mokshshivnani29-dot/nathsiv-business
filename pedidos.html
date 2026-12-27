@@ -386,6 +386,7 @@ dialog::backdrop{background:rgba(9,15,35,.55);backdrop-filter:blur(2px)}
 
 .bmpanel{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:7px 14px;border-radius:999px;background:linear-gradient(180deg,#A8743F,#7C5229);color:#fff;font-weight:600;font-size:13px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 8px rgba(124,82,41,.3)}
 .bmpanel::before{content:'‹';font-size:18px;line-height:1;margin-top:-2px}
+.bmsearch{display:inline-grid;place-items:center;width:36px;height:36px;margin-left:8px;border-radius:50%;background:rgba(255,255,255,.14);color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
@@ -401,7 +402,7 @@ dialog::backdrop{background:rgba(9,15,35,.55);backdrop-filter:blur(2px)}
     </nav>
     <button class="net" id="net" title="Estado de conexión"><i></i><span id="netl">En línea</span></button>
     <span class="om" aria-hidden="true">ॐ</span>
-    <a href="./" class="bmpanel" title="Volver al panel">Panel</a>
+    <a href="./#/buscar" class="bmsearch" title="Buscar" aria-label="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></a><a href="./" class="bmpanel" title="Volver al panel">Panel</a>
   </div>
 </header>
 
@@ -998,7 +999,7 @@ window.__P=[{"num":1,"code":"LR03TOPK20","codes":["LR03TOPK20"],"var":[],"desc":
    ===================================================================== */
 'use strict';
 (()=>{
-const APP_VER='BM-1.2.0';
+const APP_VER='BM-2.0.0';
 const STATUSES=['Borrador','Pendiente','Enviado','Recibido','Preparado'];
 
 /* ============================ 1. UTILIDADES ============================ */
@@ -2055,17 +2056,17 @@ function docOptions(o,opt={}){
       if(s==='Recibido'&&!(o.sync&&o.sync.state==='ok')&&!(await confirmBox('Marcar como Recibido','La oficina no ha confirmado la recepción a través del servidor. ¿Marcarlo igualmente porque te lo han confirmado?',{ok:'Sí, me lo han confirmado'})))return;
       setStatus(o,s,'cambio manual');refresh()});
   };
-  const pdfStep=k=>{
+  const pdfStep=(k,noauto)=>{
     let blob;try{blob=mk(k)}catch(e){console.error(e);toast('No se pudo crear el PDF',{bad:1});return}
     const name=F[k],OF=k==='oficina'||k==='oficina_iva',AL=k==='albaran',file=toFile(blob,name,PDFT);
     const LBL=k==='oficina_iva'?'PDF Oficina CON IVA':k==='oficina'?'PDF Oficina':AL?'Albarán':'PDF Cliente',CLS=OF?'of':'cl',TAG=`<div class="dtag ${OF?'pr':'np'}" style="margin:4px 0">${OF?(k==='oficina_iva'?'PRECIO NETO CON IVA · USO INTERNO':'CON PRECIOS · USO INTERNO'):AL?'ALBARÁN · CON PRECIOS E IVA':(SP?'PRECIOS PACTADOS · PARA EL CLIENTE':'SIN PRECIOS · PARA EL CLIENTE')}</div>`;
     const can=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}));
-    let shareP=null;if(can)shareP=shareFiles([file],`Pedido ${D.num} · ${D.cliente}`);else download(blob,name);
+    let shareP=null;if(!noauto){if(can)shareP=shareFiles([file],`Pedido ${D.num} · ${D.cliente}`);else download(blob,name)}
     $('dBody').innerHTML=`<button class="btn sm ghost" id="pBack">${DOCICO.back}Volver a las opciones</button>
-    <div class="dstep ${CLS}"><span class="di">${k==='cliente'?DOCICO.cl:DOCICO.of}</span><div><b style="display:block">${LBL}${can?'':' descargado'}</b>${TAG}<div class="small muted" style="overflow-wrap:anywhere">${esc(name)}</div></div></div>
+    <div class="dstep ${CLS}"><span class="di">${k==='cliente'?DOCICO.cl:DOCICO.of}</span><div><b style="display:block">${LBL}${can||noauto?'':' descargado'}</b>${TAG}<div class="small muted" style="overflow-wrap:anywhere">${esc(name)}</div></div></div>
     ${OF?'<div class="small" style="color:#8a6516;margin:10px 0 0">⚠ Este documento lleva precios. No lo envíes al cliente: para él usa «PDF Cliente».</div>':''}
     <div class="docbtns" style="margin-top:12px">
-      <button class="btn ${OF?'pri':'gold'}" id="pWa">${ICON.wa}${can?'Compartir otra vez':'Enviar por WhatsApp'}</button>
+      <button class="btn ${OF?'pri':'gold'}" id="pWa">${ICON.wa}${can&&!noauto?'Compartir otra vez':'Enviar por WhatsApp'}</button>
       <button class="btn" id="pDl">${ICON.dl}Descargar</button>
       <button class="btn" id="pOpen">${ICON.eye}Abrir PDF</button>
     </div>
@@ -2080,9 +2081,9 @@ function docOptions(o,opt={}){
       if(r==='fail'||r==='unsupported'){download(blob,name);help()}
     };
     if(shareP)shareP.then(r=>{if(r==='fail'||r==='unsupported'){download(blob,name);help()}});
-    else help();
+    else if(!noauto)help();
   };
-  home();
+  home();if(opt.open&&F[opt.open])pdfStep(opt.open,true);
 }
 $('bFin').onclick=$('bFin2').onclick=()=>openDocs();
 function syncText(o){
@@ -2397,11 +2398,19 @@ function bmRoute(){
   const h=decodeURIComponent(location.hash.slice(1));if(!h)return;history.replaceState(null,'',location.pathname);
   const [k,v]=[h.split('=')[0],h.slice(h.indexOf('=')+1)];
   try{
-    if(k==='nuevo'){const j=JSON.parse(v);const n=newOrderObj(DB,{id:j.cid||'',name:(j.name||'').toUpperCase()});
-      (j.lines||[]).forEach(l=>{const p=BY.get(+l.n);if(!p)return;const nl={n:p.num,code:l.code||p.code,surt:!!l.surt,q:Math.max(1,+l.q||1)};if(l.col)nl.col=l.col;if(l.pr!=null&&isFinite(l.pr)){const op=priceOf(p,nl.code);if(op==null||Math.abs(op-l.pr)>0.001)nl.pr=+l.pr}n.lines.push(nl)});
-      n.log.push({at:Date.now(),t:j.why||'Creado desde el panel'});DB.orders.push(n);DB.cur=n.id;persist(true);go('pedido');renderOrder();toast(`Pedido nuevo con ${n.lines.length} artículo${n.lines.length===1?'':'s'}`)}
-    else if(k==='doc'){const o=DB.orders.find(o=>o.id===v);if(o){go('historial');histDocs(o)}else toast('No se encuentra el pedido en este dispositivo',{bad:1})}
+    const mkLine=l=>{const p=BY.get(+l.n);if(!p)return null;const nl={n:p.num,code:l.code||p.code,surt:!!l.surt,q:Math.max(1,+l.q||1)};if(l.col)nl.col=l.col;if(l.pr!=null&&isFinite(l.pr)){const op=priceOf(p,nl.code);if(op==null||Math.abs(op-l.pr)>0.001)nl.pr=+l.pr}return nl};
+    const merge=(o,lines)=>{let n=0;(lines||[]).forEach(l=>{const nl=mkLine(l);if(!nl)return;const ex=o.lines.find(x=>x.n===nl.n&&x.code===nl.code&&(x.col||'')===(nl.col||'')&&!!x.surt===!!nl.surt);if(ex){ex.q+=nl.q;if(nl.pr!=null)ex.pr=nl.pr}else o.lines.push(nl);n++});return n};
+    if(k==='nuevo'){const j=JSON.parse(v||'{}');
+      const c0=cur();if(!(j.lines||[]).length&&!j.name&&c0&&c0.status==='Borrador'&&!c0.lines.length&&!(c0.cust.name||'').trim()){go('pedido');renderOrder();return}
+      const cc=j.cid?DB.clients.find(c=>c.id===j.cid):(j.name?findClient(j.name):null);
+      const n=newOrderObj(DB,cc?{id:cc.id,name:cc.name}:{id:'',name:(j.name||'').toUpperCase()});merge(n,j.lines);
+      n.log.push({at:Date.now(),t:j.why||'Creado desde el panel'});DB.orders.push(n);DB.cur=n.id;persist(true);go('pedido');renderOrder();if(n.lines.length)toast(`Pedido nuevo con ${n.lines.length} artículo${n.lines.length===1?'':'s'}`)}
+    else if(k==='anadir'){const j=JSON.parse(v);let o=DB.orders.find(x=>x.id===j.oid);
+      if(!o||o.deleted||o.status!=='Borrador'){location.hash='nuevo='+encodeURIComponent(JSON.stringify({lines:j.lines,why:j.why}));return}
+      const n=merge(o,j.lines);o.updated=Date.now();o.log.push({at:o.updated,t:(j.why||'Añadido desde el panel')+` (${n})`});DB.cur=o.id;persist(true);go('pedido');renderOrder();toast(`Añadido${n===1?'':'s'} ${n} artículo${n===1?'':'s'} al pedido en curso`)}
+    else if(k==='doc'){const [id,dk]=v.split('|');const o=DB.orders.find(o=>o.id===id);if(o){go('historial');docOptions(o,dk?{open:dk}:{})}else toast('No se encuentra el pedido en este dispositivo',{bad:1})}
     else if(k==='open'){const o=DB.orders.find(o=>o.id===v);if(o)openOrder(o.id);else toast('No se encuentra el pedido en este dispositivo',{bad:1})}
+    else if(k==='papelera'){go('historial');setTimeout(()=>$('bTrash')&&$('bTrash').click(),150)}
     else if(k==='prep')go('oficina');else if(k==='historial')go('historial');else if(k==='clientes')go('clientes');else if(k==='ajustes')go('ajustes');
   }catch(e){toast('No se pudo abrir: '+(e.message||e),{bad:1})}
 }

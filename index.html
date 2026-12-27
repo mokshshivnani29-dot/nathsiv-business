@@ -188,6 +188,21 @@ dialog::backdrop{background:rgba(42,37,31,.35);backdrop-filter:blur(2px)}
 .tabsx button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .nock .ck{display:none}
 .pc .sw{position:absolute;top:12px;left:50px;width:32px;height:32px;border-radius:50%;background:var(--bronze2);color:#fff;border:2px solid #fff;font-weight:800;cursor:pointer;z-index:2}
+.gsteps{display:flex;gap:6px;align-items:center;margin:0 0 16px;flex-wrap:wrap}.gsteps span{font-size:13px;font-weight:700;padding:6px 13px;border-radius:999px;background:var(--bronzeBg);color:var(--muted)}.gsteps span.on{background:var(--bronze2);color:#fff}.gsteps i{color:var(--muted);font-style:normal}
+.gups{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}@media(max-width:640px){.gups{grid-template-columns:1fr}}
+.gup{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:170px;cursor:pointer}.gup svg{width:34px;height:34px;color:var(--bronze2)}.gup b{font-size:18px;color:var(--ink)}.gup.has{border-style:solid;border-color:var(--bronze2);background:var(--paper)}.gfn{font-size:13.5px;font-weight:700;color:var(--bronze2);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gnote{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:var(--bronzeBg);color:var(--ink);font-size:14.5px;margin:10px 0}.gnote.ok{background:var(--okBg);color:var(--ok)}.gnote.warn{background:#fdf1dc;color:#8a5a12}.gnote.bad{background:#fbe3df;color:var(--bad)}
+.gstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 6px}@media(max-width:700px){.gstats{grid-template-columns:repeat(2,1fr)}}
+.gstats button{border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:12px 14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;font:inherit;color:var(--ink)}.gstats b{font:700 26px/1.1 var(--serif)}.gstats span{font-size:13px;color:var(--muted)}.gstats .g b{color:var(--ok)}.gstats .w b{color:#b7791f}.gstats button.on{border-color:var(--bronze2);box-shadow:0 0 0 2px var(--bronzeBg)}
+.gdup{margin:8px 0;font-size:14px}.gdup summary{cursor:pointer;font-weight:700;color:var(--bronze2)}.gdup div{padding:3px 0;color:var(--ink2)}
+.gno{min-width:44px;height:26px;padding:0 6px;border-radius:6px;background:#e27126;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}.gno.off{background:#b9ab97}
+.gtags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}.gtag{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--paper2);border:1px solid var(--line);color:var(--ink2)}.gtag.new{background:var(--okBg);color:var(--ok);border-color:transparent}.gtag.w{background:#fdf1dc;color:#8a5a12;border-color:transparent}.gtag.e{background:#fbe3df;color:var(--bad);border-color:transparent}
+.gds{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.gpr{text-align:right;flex:none}.gpr b{display:block;color:#2f5496;font-size:16px}.gpr small{color:var(--muted);font-size:11.5px}
+.gnum{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:14px 0 0;font-size:14.5px;color:var(--muted)}.gnum label{display:flex;gap:6px;align-items:center;color:var(--ink);cursor:pointer}.gnum input{accent-color:#e27126;width:20px;height:20px}
+.gph{width:150px;height:108px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--muted);font-size:13px;overflow:hidden;flex:none}.gph img{width:100%;height:100%;object-fit:contain}
+.hmodes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}@media(max-width:900px){.hmodes{grid-template-columns:repeat(2,1fr)}}
+.hmode{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:20px;border:1px solid var(--line);background:var(--paper);box-shadow:var(--sh);cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:150px}.hmode .ic{width:48px;height:48px;border-radius:14px;background:var(--bronzeBg);color:var(--bronze2);display:grid;place-items:center}.hmode .ic svg{width:26px;height:26px}.hmode b{font:600 19px/1.15 var(--serif)}.hmode span{font-size:13.5px;color:var(--muted);line-height:1.3}.hmode .on{color:var(--ok);font-weight:700}
+.pc .x{position:absolute;left:10px;bottom:74px;font-size:10.5px;font-weight:800;background:#7a6a55;color:#fff;border-radius:6px;padding:2px 6px}
 </style>
 </head>
 <body>
@@ -215,7 +230,7 @@ dialog::backdrop{background:rgba(42,37,31,.35);backdrop-filter:blur(2px)}
    Lee los pedidos y clientes de la app Pedidos de esta misma plataforma (pedidos.html),
    los completa con los del repositorio privado y guarda sus propios datos (fichas ampliadas, faltas).
    ===================================================================== */
-const BM_VER='2.1.0';
+const BM_VER='2.2.0';
 const PKEY='nbm_pedidos_v1',SKEY='nbm_sync_v1',KKEY='nbm_panel_v1';
 const $=id=>document.getElementById(id);
 const qsa=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -259,6 +274,7 @@ async function loadCat(){
   if(CAT)return CAT;
   const r=await fetch('data/catalogo.json',{cache:'no-cache'});CAT=await r.json();
   CAT.P.forEach(p=>{BY.set(p.num,p);[p.code,...(p.codes||[])].forEach(c=>BYCODE.set(flat(c),p))});
+  CAT.P.forEach(p=>(p.al||[]).forEach(c=>{const f=flat(c);if(f.length>=5&&!BYCODE.has(f))BYCODE.set(f,p)}));
   return CAT;
 }
 const priceOf=(p,code)=>{if(!p)return null;const v=(p.var||[]).find(v=>v[0]===code);const x=v?v[1]:p.price;return x!=null&&isFinite(x)?+x:null};
@@ -276,7 +292,7 @@ function thumb(key){
   if(!thumbC.has(key))thumbC.set(key,sheet(CAT.S[m[1]]).then(im=>{const k=+m[2],c=document.createElement('canvas');c.width=TW;c.height=TH;c.getContext('2d').drawImage(im,(k%10)*TW,Math.floor(k/10)*TH,TW,TH,0,0,TW,TH);return c.toDataURL('image/jpeg',.88)}).catch(()=>{thumbC.delete(key);return ''}));
   return thumbC.get(key);
 }
-function fillThumbs(root){qsa('img[data-n]',root).forEach(im=>{if(im.dataset.done)return;im.dataset.done=1;const p=BY.get(+im.dataset.n);bigPhoto(p,im.dataset.c).then(x=>{if(x)im.src=x.u;else im.style.visibility='hidden'})});qsa('img[data-k]',root).forEach(im=>{if(im.dataset.done)return;im.dataset.done=1;thumb(im.dataset.k).then(u=>{if(u)im.src=u;else im.style.visibility='hidden'})})}
+function fillThumbs(root){qsa('img[data-ph]',root).forEach(im=>{if(im.dataset.done)return;im.dataset.done=1;getPhoto({id:im.dataset.ph}).then(r=>{if(r)im.src=r.u})});qsa('img[data-n]',root).forEach(im=>{if(im.dataset.done)return;im.dataset.done=1;const p=BY.get(+im.dataset.n);bigPhoto(p,im.dataset.c).then(x=>{if(x)im.src=x.u;else im.style.visibility='hidden'})});qsa('img[data-k]',root).forEach(im=>{if(im.dataset.done)return;im.dataset.done=1;thumb(im.dataset.k).then(u=>{if(u)im.src=u;else im.style.visibility='hidden'})})}
 const BLANK='data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=';
 /* fotos grandes para PDF (hojas de 280×200, por número de catálogo) */
 async function bigPhoto(p,code){
@@ -332,6 +348,20 @@ function fromB64(b64){const s=atob(String(b64).replace(/\s/g,''));const b=new Ui
 const IDB={db:null,open(){if(this.db)return this.db;this.db=new Promise((ok,ko)=>{const r=indexedDB.open('nbm-panel',1);r.onupgradeneeded=()=>r.result.createObjectStore('blobs');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});return this.db},
   async get(k){const d=await this.open();return new Promise(ok=>{const q=d.transaction('blobs').objectStore('blobs').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})},
   async put(k,v){const d=await this.open();return new Promise(ok=>{const t=d.transaction('blobs','readwrite');t.objectStore('blobs').put(v,k);t.oncomplete=ok;t.onerror=ok})}};
+/* fotos propias del histórico (recortes de históricos anteriores o fotos subidas): en el dispositivo y en el repositorio privado, fuera del archivo de datos */
+const PHM=new Map(),PHQ='nbm_phq_v1';
+const phQ=()=>{try{return JSON.parse(localStorage.getItem(PHQ)||'[]')}catch(e){return []}},savePhQ=q=>{try{localStorage.setItem(PHQ,JSON.stringify(q))}catch(e){}};
+function phId(u){let a=0x811c9dc5,b=0x1b873593;for(let i=0;i<u.length;i++){const c=u.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b^c,2246822519)}return (a>>>0).toString(36)+(b>>>0).toString(36)+u.length.toString(36)}
+async function putPhoto(r){const id=phId(r.u);PHM.set(id,r.u);await IDB.put('ph:'+id,r.u);const q=phQ();if(!q.includes(id)){q.push(id);savePhQ(q)}kSchedule();return{id,w:r.w,h:r.h}}
+const PHP=new Map();
+function getPhoto(ref){if(!ref)return Promise.resolve(null);if(ref.u)return Promise.resolve(ref);const id=ref.id;if(!id)return Promise.resolve(null);
+  if(PHM.has(id))return Promise.resolve({u:PHM.get(id),w:ref.w,h:ref.h});
+  if(!PHP.has(id))PHP.set(id,(async()=>{let u=await IDB.get('ph:'+id);if(!u&&syOn()){try{const j=await gh('/contents/panel/fotos/'+id+'.jpg');u='data:image/jpeg;base64,'+String(j.content).replace(/\s/g,'');await IDB.put('ph:'+id,u)}catch(e){}}if(u)PHM.set(id,u);PHP.delete(id);return u})());
+  return PHP.get(id).then(u=>u?{u,w:ref.w,h:ref.h}:null)}
+async function pushPhotos(){const q=phQ();for(const id of [...q]){const u=PHM.get(id)||await IDB.get('ph:'+id);
+  if(u){let ok=false;try{await gh('/contents/panel/fotos/'+id+'.jpg');ok=true}catch(e){if(e.status!==404)return}
+    if(!ok){try{await gh('/contents/panel/fotos/'+id+'.jpg',{method:'PUT',body:JSON.stringify({message:'Foto de histórico',content:u.split(',')[1]})})}catch(e){return}}}
+  const q2=phQ();q2.splice(q2.indexOf(id),1);savePhQ(q2)}}
 let syState={st:'local',msg:'Este dispositivo',at:0};
 function syUI(){const e=$('sync');e.className='sync '+(syState.st==='saved'?'saved':syState.st==='ok'?'ok':syState.st==='err'?'err':'');e.querySelector('span').textContent=syState.msg}
 let kSha=null,kT=null;
@@ -346,7 +376,7 @@ function mergeK(a,b){ // por elemento: gana el más reciente
   return out;
 }
 async function pullK(){try{const j=await gh('/contents/panel/datos.json');kSha=j.sha;const rem=JSON.parse(fromB64(j.content));const m=mergeK(K,rem);if(K.dirty)m.dirty=1;const changed=JSON.stringify(m)!==JSON.stringify(K);K=m;try{localStorage.setItem(KKEY,JSON.stringify(K))}catch(e){}return changed}catch(e){if(e.status===404){kSha=null;return false}throw e}}
-async function pushK(){if(!syOn()||!navigator.onLine)return false;try{await pullK();const {dirty,...body}=K;const j=await gh('/contents/panel/datos.json',{method:'PUT',body:JSON.stringify({message:'Panel · fichas, históricos y faltas',content:toB64(JSON.stringify(body)),...(kSha?{sha:kSha}:{})})});kSha=j.content.sha;delete K.dirty;try{localStorage.setItem(KKEY,JSON.stringify(K))}catch(e){}
+async function pushK(){if(!syOn()||!navigator.onLine)return false;try{await pullK();const {dirty,...body}=K;const j=await gh('/contents/panel/datos.json',{method:'PUT',body:JSON.stringify({message:'Panel · fichas, históricos y faltas',content:toB64(JSON.stringify(body)),...(kSha?{sha:kSha}:{})})});kSha=j.content.sha;delete K.dirty;try{localStorage.setItem(KKEY,JSON.stringify(K))}catch(e){}try{await pushPhotos()}catch(e){}
   syState={st:'saved',msg:'✓ Guardado '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})};syUI();return true}catch(e){if(e.status===409){await new Promise(z=>setTimeout(z,1500));return pushK()}syState={st:'err',msg:'Pendiente de subir'};syUI();return false}}
 async function syncRemote(manual){
   readSY();if(!syOn()){syState={st:'local',msg:'Solo este dispositivo'};syUI();return}
@@ -405,8 +435,8 @@ function render(){
   const h=location.hash.replace(/^#\/?/,'');ROUTE=h?h.split('/').map(decodeURIComponent):['inicio'];
   const r=ROUTE[0];
   if(r==='buscar'){history.replaceState(null,'',location.pathname+'#/');openSearch(ROUTE[1]||'');ROUTE=['inicio']}
-  qsa('#tabs a[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===ROUTE[0]||(ROUTE[0]==='cliente'&&a.dataset.r==='clientes')||(ROUTE[0]==='visita'&&a.dataset.r==='clientes')));
-  const f={inicio:vInicio,clientes:vClientes,cliente:vCliente,visita:vVisita,historicos:vHistoricos,catalogo:vCatalogo,documentos:vDocumentos,pendientes:vPendientes,estadisticas:vEstad,ajustes:vAjustes}[ROUTE[0]]||vInicio;
+  qsa('#tabs a[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===ROUTE[0]||(ROUTE[0]==='cliente'&&a.dataset.r==='clientes')||(ROUTE[0]==='visita'&&a.dataset.r==='clientes')||(ROUTE[0]==='generar'&&a.dataset.r==='historicos')));
+  const f={inicio:vInicio,clientes:vClientes,cliente:vCliente,visita:vVisita,historicos:vHistoricos,generar:vGenerar,catalogo:vCatalogo,documentos:vDocumentos,pendientes:vPendientes,estadisticas:vEstad,ajustes:vAjustes}[ROUTE[0]]||vInicio;
   const M=$('main');M.innerHTML='';f(M);fillThumbs(M);vcartBar();
 }
 addEventListener('hashchange',()=>{qsa('.sov').forEach(e=>e.remove());qsa('dialog[open]').forEach(d=>d.close());document.body.style.overflow='';SEL.clear();selBar();render();scrollTo(0,0)});
@@ -635,12 +665,23 @@ function histOf(v,from,to,orderIds){
   });
   const man=(K.hist||{})[v.id]||{};
   if(!orderIds)Object.entries(man).forEach(([k,e])=>{if(!e||e.del)return;if(from&&e.at<from)return;if(to&&e.at>to)return;
-    if(!m.has(k)){const p=BY.get(e.n);if(!p)return;m.set(k,{key:k,n:e.n,code:e.code,p,times:0,q:0,cols:new Set(),first:e.at,last:e.at,lastPr:null,lastPrAt:0,qs:[],dates:[],src:e.src||'manual'})}});
+    if(e.x){if(!m.has(k))m.set(k,{key:k,n:null,code:e.code,p:null,x:e,times:0,q:0,cols:new Set(),first:e.at,last:e.at,lastPr:null,lastPrAt:0,qs:[],dates:[],src:e.src||'manual'});return}
+    if(!m.has(k)){const p=BY.get(e.n);if(!p)return;m.set(k,{key:k,n:e.n,code:e.code,p,times:0,q:0,cols:new Set(),first:e.at,last:e.at,lastPr:null,lastPrAt:0,qs:[],dates:[],src:e.src||'manual'})}
+    if(e.o)m.get(k).o=e.o});
   // quitados del histórico (vuelven si se compran después)
   Object.entries(man).forEach(([k,e])=>{if(e&&e.del){const h=m.get(k);if(h&&!(h.src==='pedido'&&h.last>e.at))m.delete(k)}});
-  return [...m.values()].map(h=>{h.price=priceOf(h.p,h.code);const s=[...h.qs].sort((a,b)=>a-b);h.usualQ=s[Math.floor(s.length/2)]||1;
+  return [...m.values()].map(h=>{h.price=histFields(h).price;const s=[...h.qs].sort((a,b)=>a-b);h.usualQ=s[Math.floor(s.length/2)]||1;
     h.every=h.dates.length>1?(h.dates.at(-1)-h.dates[0])/(h.dates.length-1)/DAY:0;return h}).sort((a,b)=>b.last-a.last||a.code.localeCompare(b.code));
 }
+/* datos que se muestran de un producto del histórico: catálogo actual, salvo lo corregido a mano o lo que ya no está en el catálogo */
+const BRL={CASIO:558,ST:53,PHILIPS:21,GENX:28,DVTECH:74,SANDA:484,DIGIVOLT:31,BRAUN:384,REMINGTON:389,STIMA:53,SAMI:94,SD:484,PANASONIC:5,TAURUS:394,DAEWOO:127,AIWA:114,MOTOROLA:102,GRUNDIG:130,BABYLISS:417,KOOLTECH:479,JVC:140,SILVERCREST:532,MEDISANA:540};
+function histFields(h){const p=h.p||null,o=h.o||{},x=h.x||null,has=k=>o[k]!==undefined&&o[k]!==null;
+  let lgId=p&&p.lg!=null?p.lg:null;
+  if(!p&&x){if(x.lgId!=null)lgId=x.lgId;else if(!(x.lg&&x.lgManual)){const bk=flat(x.brand),pre=/^([A-Z]{1,6})-/.exec(String(x.code||'').toUpperCase());lgId=bk&&BRL[bk]!=null?BRL[bk]:pre&&BRL[pre[1]]!=null?BRL[pre[1]]:null}}
+  return{num:p?p.num:null,code:h.code,
+    desc:has('desc')?o.desc:x?(x.desc||''):descOf(p),dh:!has('desc')&&p&&p.dh&&p.dh.length?p.dh:null,
+    brand:has('brand')?o.brand:x?(x.brand||''):(p&&p.brand)||'',ref:has('ref')?o.ref:x?(x.ref||''):(p&&p.ean)||'',caja:has('caja')?o.caja:x?(x.caja||''):(p&&p.caja)||'',
+    price:has('price')?+o.price:x?(x.price!=null?+x.price:null):priceOf(p,h.code),ph:o.ph||(x&&x.ph)||null,lg:(x&&x.lg&&x.lgManual&&x.lg)||null,lgId,alt:x&&x.codes&&x.codes[0]||''}}
 function histAdd(v,prods,src){const M=K.hist[v.id]=K.hist[v.id]||{};let n=0;const at=Date.now();prods.forEach(p=>{const k=p.num+'|'+(p.code);if(!M[k]||M[k].del){M[k]={n:p.num,code:p.code,src,at};n++}});return n}
 function reorder(v,H){const now=Date.now();return H.filter(h=>h.times>=2&&h.every>=7&&(now-h.last)/DAY>=h.every*0.95).sort((a,b)=>((now-b.last)/DAY/b.every)-((now-a.last)/DAY/a.every))}
 function callList(){return CLI.map(c=>({c,n:reorder(c,histOf(c)).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n)}
@@ -655,14 +696,14 @@ function bindHT(B,v,H){qsa('[data-add]',B).forEach(b=>b.onclick=()=>{const h=H.f
 
 /* ---------- HISTÓRICO FOTOGRÁFICO (rejilla, selección → pedido, importar, editar) ---------- */
 const SEL=new Map();
-const SRCL={pdf:'PDF',foto:'FOTO',manual:'AÑADIDO'};
-function pcard(h,stats=true,opt={}){const p=h.p;return `<div class="card pc${SEL.has(h.key)?' sel':''}" data-key="${esc(h.key)}">${opt.edit?`<button class="rm" data-rm="${esc(h.key)}" aria-label="Quitar">×</button><button class="sw" data-sw="${esc(h.key)}" aria-label="Cambiar">⇄</button>`:'<span class="ck"></span>'}${p?`<span class="nb">Nº ${p.num}</span>`:''}<div class="img"><img alt="" src="${BLANK}" data-n="${p?p.num:''}" data-c="${esc(h.code)}"></div>
-  ${stats&&h.src&&h.src!=='pedido'?`<span class="src">${SRCL[h.src]||''}</span>`:''}${opt.add?`<button class="add" data-add1="${esc(h.key)}" aria-label="Añadir">+</button>`:''}
-  <div class="c1">${esc(h.code)}</div><div class="c2">${esc(descOf(p))}</div>
+const SRCL={pdf:'PDF',foto:'FOTO',manual:'AÑADIDO',gen:'GENERADOR'};
+function pcard(h,stats=true,opt={}){const p=h.p,F=h.x||h.o?histFields(h):null,ph=F&&F.ph;return `<div class="card pc${SEL.has(h.key)?' sel':''}" data-key="${esc(h.key)}">${opt.edit?`<button class="rm" data-rm="${esc(h.key)}" aria-label="Quitar">×</button>${p?`<button class="sw" data-sw="${esc(h.key)}" aria-label="Cambiar">⇄</button>`:''}`:p?'<span class="ck"></span>':''}${p?`<span class="nb">Nº ${p.num}</span>`:''}<div class="img">${ph?(ph.u?`<img alt="" src="${ph.u}">`:`<img alt="" src="${PHM.get(ph.id)||BLANK}" data-ph="${esc(ph.id)}">`):`<img alt="" src="${BLANK}" data-n="${p?p.num:''}" data-c="${esc(h.code)}">`}</div>
+  ${stats&&h.src&&h.src!=='pedido'?`<span class="src">${SRCL[h.src]||''}</span>`:''}${!p?'<span class="x">FUERA DE CATÁLOGO</span>':''}${opt.add&&p?`<button class="add" data-add1="${esc(h.key)}" aria-label="Añadir">+</button>`:''}
+  <div class="c1">${esc(h.code)}</div><div class="c2">${esc(F?F.desc:descOf(p))}</div>
   <div class="c3"><span class="pr">${h.lastPr!=null?eur(h.lastPr):h.price!=null?eur(h.price):'—'}</span>${stats?`<span>${h.times?h.times+'× · ':''}${fdate(h.last)}</span>`:`<span>${esc(brandOf(p))}</span>`}</div>${stats&&h.cols&&h.cols.size?`<div class="small muted">${esc([...h.cols].join(', '))}</div>`:''}</div>`}
 let SELV=null;
 function bindSel(root,v,H){
-  if(!root)return;SELV=v;qsa('.pc',root).forEach(e=>e.onclick=ev=>{if(ev.target.closest('[data-rm],[data-add1],[data-sw]'))return;const k=e.dataset.key;if(SEL.has(k))SEL.delete(k);else SEL.set(k,H.find(h=>h.key===k));e.classList.toggle('sel',SEL.has(k));selBar()});selBar();
+  if(!root)return;SELV=v;qsa('.pc',root).forEach(e=>e.onclick=ev=>{if(ev.target.closest('[data-rm],[data-add1],[data-sw]'))return;const k=e.dataset.key;const hh=H.find(h=>h.key===k);if(hh&&!hh.p){toast('Este modelo ya no está en el catálogo: sale en el histórico, pero no se puede pedir');return}if(SEL.has(k))SEL.delete(k);else SEL.set(k,H.find(h=>h.key===k));e.classList.toggle('sel',SEL.has(k));selBar()});selBar();
 }
 function selBar(){
   let b=$('selbar');if(!SEL.size){if(b)b.remove();return}
@@ -679,14 +720,14 @@ function histGrid(B,v,opt={}){
   const H=histOf(v);
   B.innerHTML=`<div class="row" style="margin-bottom:12px"><input class="in" id="hq" placeholder="Buscar en el histórico" value="${esc(HF.q)}" style="flex:1;min-width:200px">
   <div class="seg" id="hs">${[['last','Recientes'],['times','Más comprados'],['num','Nº catálogo']].map(([k,t])=>`<button data-s="${k}" class="${HF.sort===k?'on':''}">${t}</button>`).join('')}</div></div>
-  ${opt.visit?'':`<div class="row" style="margin-bottom:14px"><button class="btn" id="hAdd">${ICON.plus}Añadir productos</button><button class="btn" id="hImp">${ICON.upload}Importar PDF o fotos</button><button class="btn${HF.edit?' br':''}" id="hEd">${ICON.edit}${HF.edit?'Terminar edición':'Corregir'}</button><button class="btn" id="hVer">Versiones (${(K.hver[v.id]||[]).length})</button><div class="sp"></div><button class="btn br" id="hPdf">${ICON.doc}PDF y WhatsApp</button></div>`}
+  ${opt.visit?'':`<div class="row" style="margin-bottom:14px"><button class="btn" id="hAdd">${ICON.plus}Añadir productos</button><button class="btn" id="hImp">${ICON.upload}Importar PDF o fotos</button><button class="btn${HF.edit?' br':''}" id="hEd">${ICON.edit}${HF.edit?'Terminar edición':'Corregir'}</button><button class="btn" id="hVer">Versiones (${(K.hver[v.id]||[]).length})</button><a class="btn" href="#/generar/${encodeURIComponent(v.id)}">${ICON.his}Generador</a><div class="sp"></div><button class="btn br" id="hPdf">${ICON.doc}PDF y WhatsApp</button></div>`}
   <p class="small muted" style="margin:-4px 0 12px">${HF.edit?'Toca × para quitar un producto o ⇄ para cambiarlo por otro del catálogo.':'Toca los productos para seleccionarlos y añádelos a un pedido con su cantidad y color.'}</p>
   <div class="ph" id="hg"></div>`;
-  const draw=()=>{const t=norm(HF.q);let L=histOf(v).filter(h=>!t||norm([h.code,descOf(h.p),brandOf(h.p),catOf(h.p),h.p&&h.p.num].join(' ')).includes(t));
+  const draw=()=>{const t=norm(HF.q);let L=histOf(v).filter(h=>!t||norm([h.code,h.p?descOf(h.p):histFields(h).desc,h.p?brandOf(h.p):histFields(h).brand,catOf(h.p),h.p&&h.p.num].join(' ')).includes(t));
     L=L.sort(HF.sort==='times'?(a,b)=>b.times-a.times||b.q-a.q:HF.sort==='num'?(a,b)=>(a.n||1e9)-(b.n||1e9):(a,b)=>b.last-a.last);
     $('hg').innerHTML=L.map(h=>pcard(h,true,{edit:HF.edit&&!opt.visit,add:!!opt.visit})).join('')||`<div class="empty"><b>Histórico vacío</b>${opt.visit?'Este cliente aún no tiene productos.':'Se llena solo con los pedidos guardados, o añade productos e importa un PDF o fotos.'}</div>`;fillThumbs($('hg'));
     bindSel($('hg'),v,L);
-    qsa('[data-rm]',$('hg')).forEach(b=>b.onclick=()=>{const k=b.dataset.rm,h=L.find(x=>x.key===k);const M=K.hist[v.id]=K.hist[v.id]||{};M[k]={n:h.n,code:h.code,del:1,at:Date.now()};setWhy(v.id,'Corregido: quitado '+h.code);saveK('quiet');rebuild();recordVersions();draw()});
+    qsa('[data-rm]',$('hg')).forEach(b=>b.onclick=()=>{const k=b.dataset.rm,h=L.find(x=>x.key===k);const M=K.hist[v.id]=K.hist[v.id]||{};M[k]=h.x?{...h.x,del:1,at:Date.now()}:{n:h.n,code:h.code,del:1,at:Date.now()};setWhy(v.id,'Corregido: quitado '+h.code);saveK('quiet');rebuild();recordVersions();draw()});
     qsa('[data-sw]',$('hg')).forEach(b=>b.onclick=()=>replaceProduct(v,L.find(x=>x.key===b.dataset.sw)));
     qsa('[data-add1]',$('hg')).forEach(b=>b.onclick=()=>{const h=L.find(x=>x.key===b.dataset.add1);qtyDialog([h],v,l=>addToVisit(l),{noTarget:true,ok:'Añadir a la visita',title:'Añadir a la visita'})})};
   $('hq').oninput=e=>{HF.q=e.target.value;draw()};qsa('#hs button').forEach(b=>b.onclick=()=>{HF.sort=b.dataset.s;qsa('#hs button').forEach(x=>x.classList.toggle('on',x===b));draw()});
@@ -789,32 +830,34 @@ async function buildHistPdf(v,H,opt={}){
     d.setFillColor(...HDR);d.rect(L,TOP,R-L,HB-TOP,'F');
     d.setFont('helvetica','bold');d.setFontSize(14);d.setTextColor(...YEL);center('HISTORICO COMPRAS',C[0],C[1],TOP+21);
     d.setTextColor(255);d.setFontSize(11.5);center('CODIGO',C[1],C[2],TOP+20);center('DESCRIPCION',C[2],C[3],TOP+20);center('REFERENCIA',C[3],C[4],TOP+20);center('PRECIO',C[4],C[5],TOP+20);
-    for(let r=0;r<PER;r++){const it=items[pg*PER+r];if(!it)break;const y=HB+r*RH,p=it.p;
+    for(let r=0;r<PER;r++){const ix=pg*PER+r,it=items[ix];if(!it)break;const y=HB+r*RH,p=it.p,F=histFields(it);
       if(opt.onp)opt.onp((pg*PER+r)/items.length);
       d.setDrawColor(...LINE);d.setLineWidth(.9);d.rect(L,y,R-L,RH);C.slice(1,5).forEach(x=>d.line(x,y,x,y+RH));
       // foto + nº de catálogo (el mismo que en Pedidos)
-      const ph=await bigPhoto(p,it.code);
-      if(ph){const bw=C[1]-C[0]-14,bh=RH-12,k=Math.min(bw/ph.w,bh/ph.h),w=ph.w*k,h=ph.h*k;d.addImage(ph.u,'JPEG',C[0]+7+(bw-w)/2,y+6+(bh-h)/2,w,h,'P'+(p?p.num:it.code)+'|'+it.code,'NONE')}
-      if(p){const t='Nº '+p.num;d.setFont('helvetica','bold');d.setFontSize(11.5);const nw=d.getTextWidth(t)+10;d.setFillColor(...ORANGE);d.roundedRect(C[0]+5,y+5,nw,17,4,4,'F');d.setTextColor(255);d.text(t,C[0]+5+nw/2,y+17.2,{align:'center'})}
+      const ph=(F.ph&&await getPhoto(F.ph))||await bigPhoto(p,it.code);
+      if(ph){const bw=C[1]-C[0]-14,bh=RH-12,k=Math.min(bw/ph.w,bh/ph.h),w=ph.w*k,h=ph.h*k;d.addImage(ph.u,'JPEG',C[0]+7+(bw-w)/2,y+6+(bh-h)/2,w,h,(F.ph?'X'+it.key:'P'+(p?p.num:it.code))+'|'+it.code,'NONE')}
+      const bn=opt.seq?String(ix+1):F.num!=null?'Nº '+F.num:'';
+      if(bn){const t=bn;d.setFont('helvetica','bold');d.setFontSize(11.5);const nw=d.getTextWidth(t)+10;d.setFillColor(...ORANGE);d.roundedRect(C[0]+5,y+5,nw,17,4,4,'F');d.setTextColor(255);d.text(t,C[0]+5+nw/2,y+17.2,{align:'center'})}
       // modelo y logotipo
       const cw=C[2]-C[1]-10;d.setTextColor(0);let cl=[it.code];d.setFont('helvetica','bold');d.setFontSize(14.5);
       let csz=14.5;while(csz>11.5&&d.getTextWidth(it.code)>cw){csz-=.5;d.setFontSize(csz)}
       if(d.getTextWidth(it.code)>cw){const hs=[...it.code.matchAll(/-/g)].map(x=>x.index).reverse();for(const h of hs){const a=it.code.slice(0,h+1),b=it.code.slice(h+1);if(b&&d.getTextWidth(a)<=cw){cl=[a,b];break}}}
       let cy=y+24;cl.forEach(t=>{fit(t,cw,cl.length>1?14.5:csz,'bold');center(t,C[1],C[2],cy);cy+=16});
-      const lg=await logoImg(p);
-      if(lg){const bw=cw-6,bh=Math.min(36,y+RH-cy-6),k=Math.min(bw/lg.w,bh/lg.h),w=lg.w*k,h=lg.h*k;d.addImage(lg.u,'JPEG',(C[1]+C[2])/2-w/2,cy-2+(bh-h)/2,w,h,'L'+p.lg,'NONE')}
-      else if(p&&p.brand){d.setTextColor(...RED);fit(p.brand.toUpperCase(),cw,15,'bold');center(p.brand.toUpperCase(),C[1],C[2],cy+14)}
+      if(F.alt){d.setFont('helvetica','normal');fit(F.alt,cw,11);d.setTextColor(0);center(F.alt,C[1],C[2],cy-2);cy+=13}
+      const lg=(F.lg&&await getPhoto(F.lg))||(F.lgId!=null?await logoImg({lg:F.lgId}):null);
+      if(lg){const bw=cw-6,bh=Math.min(36,y+RH-cy-6),k=Math.min(bw/lg.w,bh/lg.h),w=lg.w*k,h=lg.h*k;d.addImage(lg.u,'JPEG',(C[1]+C[2])/2-w/2,cy-2+(bh-h)/2,w,h,F.lg?'XL'+it.key:'L'+F.lgId,'NONE')}
+      else if(F.brand){d.setTextColor(...RED);fit(F.brand.toUpperCase(),cw,15,'bold');center(F.brand.toUpperCase(),C[1],C[2],cy+14)}
       // descripción con los resaltados del catálogo (cada bloque en su línea)
-      const dw=C[3]-C[2]-4,segs=p&&p.dh&&p.dh.length?p.dh:[[it.desc||descOf(p)||'',0,0]];let ds=12,lines;
+      const dw=C[3]-C[2]-4,segs=F.dh||[[F.desc||'',0,0]];let ds=12,lines;
       do{d.setFont('helvetica','normal');d.setFontSize(ds);lines=[];segs.forEach(([t,h,rr])=>d.splitTextToSize(String(t),dw-(h?4:0)).forEach(x=>lines.push([x,h,rr])));if(lines.length*ds*1.16<=RH-10)break;ds-=.5}while(ds>7);
       let ty=y+(RH-lines.length*ds*1.16)/2+ds*.86;
       lines.forEach(([t,h,rr])=>{const w=d.getTextWidth(t);if(h){d.setFillColor(...YEL);d.rect((C[2]+C[3])/2-w/2-2,ty-ds*.84,w+4,ds*1.08,'F')}d.setTextColor(...(rr||h?RED:[0,0,0]));center(t,C[2],C[3],ty);ty+=ds*1.16});
       // referencia y CAJA
       const ew=C[4]-C[3]-8;d.setTextColor(0);
-      if(p&&p.ean){fit(String(p.ean),ew,13.5,'normal');center(String(p.ean),C[3],C[4],y+26)}
-      const caja=p&&p.caja;if(caja){const ks=fit(caja,ew-6,13,'bold'),w=d.getTextWidth(caja)+8;d.setFillColor(...GREEN);d.rect((C[3]+C[4])/2-w/2,y+RH-30,w,ks+6,'F');d.setTextColor(0);center(caja,C[3],C[4],y+RH-30+ks*1.02)}
+      if(F.ref){fit(String(F.ref),ew,13.5,'normal');center(String(F.ref),C[3],C[4],y+26)}
+      const caja=F.caja;if(caja){const ks=fit(caja,ew-6,13,'bold'),w=d.getTextWidth(caja)+8;d.setFillColor(...GREEN);d.rect((C[3]+C[4])/2-w/2,y+RH-30,w,ks+6,'F');d.setTextColor(0);center(caja,C[3],C[4],y+RH-30+ks*1.02)}
       // precio de venta actual
-      const pr=priceOf(p,it.code);if(opt.prices!==false&&pr!=null){const t=pr.toFixed(2);d.setTextColor(...BLUE);fit(t,C[5]-C[4]-6,20,'bold');center(t,C[4],C[5],y+30)}
+      const pr=F.price;if(opt.prices!==false&&pr!=null&&isFinite(pr)){const t=pr.toFixed(2);d.setTextColor(...BLUE);fit(t,C[5]-C[4]-6,20,'bold');center(t,C[4],C[5],y+30)}
     }
     d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(120);d.text(`NATHSIV TRADE S.L. · ${v.name.toUpperCase()} · ${pg+1} / ${pages}`,PW/2,834,{align:'center'});
   }
@@ -837,7 +880,7 @@ function recordVersions(){
     delete HWHY[c.id];list.push({at:Date.now(),why,add,rem,n:cur.size});K.hver[c.id]=list.slice(-40);changed=true});
   if(changed)saveK('quiet');
 }
-function versionItems(v,keys){const H=new Map(histOf(v).map(h=>[h.key,h]));return [...keys].map(k=>{if(H.has(k))return H.get(k);const [n,code]=k.split('|');const p=BY.get(+n);return p?{key:k,n:+n,code,p,times:0,q:0,cols:new Set(),last:0,lastPr:null,price:priceOf(p,code),src:'version'}:null}).filter(Boolean)}
+function versionItems(v,keys){const H=new Map(histOf(v).map(h=>[h.key,h]));return [...keys].map(k=>{if(H.has(k))return H.get(k);if(k.startsWith('x|')){const e=((K.hist||{})[v.id]||{})[k];return e?{key:k,n:null,code:e.code,p:null,x:e,times:0,q:0,cols:new Set(),last:0,lastPr:null,price:e.price,src:'version'}:null}const [n,code]=k.split('|');const p=BY.get(+n);return p?{key:k,n:+n,code,p,times:0,q:0,cols:new Set(),last:0,lastPr:null,price:priceOf(p,code),src:'version'}:null}).filter(Boolean)}
 function versionsDialog(v){
   const list=K.hver[v.id]||[];
   const d=dialog(`<div class="dh"><h3>Versiones del histórico · ${esc(v.name)}</h3><button class="btn sm ghost" data-close>Cerrar</button></div><div class="db"><p class="small muted" style="margin-top:0">Cada cambio queda guardado: los pedidos solo añaden modelos nuevos y nunca borran los anteriores.</p><div class="card list">${list.map((e,i)=>({e,i})).reverse().map(({e,i})=>`<div class="it" style="flex-wrap:wrap"><div class="m" style="min-width:200px"><div class="t1">${esc(e.why)}${i===list.length-1?' <span class="pill" style="background:var(--okBg);color:var(--ok)">ACTUAL</span>':''}</div><div class="t2">${fdate(e.at)} ${new Date(e.at).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})} · ${e.n} productos${e.add&&e.add.length?' · +'+e.add.length:''}${e.rem&&e.rem.length?' · −'+e.rem.length:''}</div></div>
@@ -846,7 +889,7 @@ function versionsDialog(v){
     try{const r=await buildHistPdf(v,items,{ver:'Versión del '+fdate(e.at)});await shareBlob(r.blob,r.name.replace('.pdf',`_v${i+1}.pdf`),true)}catch(x){toast('No se pudo generar: '+(x.message||x),{bad:1})}finally{b.disabled=false;b.textContent='PDF'}});
   qsa('[data-rs]',d).forEach(b=>b.onclick=()=>{const i=+b.dataset.rs,T=verKeys(list,i),C=new Set(histOf(v).map(h=>h.key));
     if(!confirm(`¿Recuperar la versión del ${fdate(list[i].at)} (${T.size} productos)? La actual se queda guardada en Versiones.`))return;
-    const M=K.hist[v.id]=K.hist[v.id]||{},at=Date.now();C.forEach(k=>{if(!T.has(k)){const [n,code]=k.split('|');M[k]={n:+n,code,del:1,at}}});T.forEach(k=>{if(!C.has(k)){const [n,code]=k.split('|');M[k]={n:+n,code,src:'manual',at}}});
+    const M=K.hist[v.id]=K.hist[v.id]||{},at=Date.now();C.forEach(k=>{if(!T.has(k)){if(k.startsWith('x|')){M[k]={...(M[k]||{}),del:1,at};return}const [n,code]=k.split('|');M[k]={n:+n,code,del:1,at}}});T.forEach(k=>{if(!C.has(k)){if(k.startsWith('x|')){if(M[k]){const e={...M[k],at};delete e.del;M[k]=e}return}const [n,code]=k.split('|');M[k]={n:+n,code,src:'manual',at}}});
     setWhy(v.id,'Recuperada la versión del '+fdate(list[i].at));saveK();rebuild();recordVersions();d.close();render()});
 }
 
@@ -855,7 +898,7 @@ async function pdfText(f){const lib=await pdfjs();const doc=await lib.getDocumen
   for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);const tc=await pg.getTextContent();const t=tc.items.map(x=>x.str).join(' ');pages.push(t);all+=t+'\n'}return{all,pages,doc}}
 function guessClient(text,fname){
   const cand=[];const m=[...String(text).matchAll(/([A-ZÁÉÍÓÚÑ0-9][A-ZÁÉÍÓÚÑ0-9 .,&'\/-]{2,60}?)\s*·\s*\d+\s*\/\s*\d+/g)].map(x=>x[1].replace(/^NATHSIV TRADE S\.L\.\s*·\s*/,'').trim());cand.push(...m);
-  const fn=String(fname||'').replace(/\.[a-z0-9]{2,4}$/i,'').replace(/^HISTORICO[_ -]*/i,'').replace(/[_-]\d{4}-\d{2}-\d{2}.*$/,'').replace(/[_]+/g,' ').trim();if(fn)cand.push(fn);
+  const fn=String(fname||'').replace(/\.[a-z0-9]{2,4}$/i,'').replace(/^[0-9a-f]{8}-/i,'').replace(/^(HISTORICO|HF)[_ -]*/i,'').replace(/[_ -]\d{4}-\d{2}-\d{2}.*$/,'').replace(/[_ -]\d{2}[-_]\d{2}[-_]\d{2,4}.*$/,'').replace(/[_]+/g,' ').trim();if(fn)cand.push(fn);
   for(const c of cand){const f=flat(c);if(f.length<3)continue;const hit=CLI.find(x=>flat(x.name)===f)||CLI.find(x=>flat(x.name).includes(f)||f.includes(flat(x.name))&&flat(x.name).length>=4);if(hit)return{cli:hit,name:c}}
   return{cli:null,name:(cand[0]||'').toUpperCase()};
 }
@@ -871,21 +914,26 @@ function bulkImportDialog(){
   const d=dialog(`<div class="dh"><h3>Importar históricos antiguos</h3><button class="btn sm ghost" data-close>Cerrar</button></div><div class="db" id="biB">
   <p style="margin-top:0">Elige los PDF de los históricos que ya tenéis hechos (puedes elegir muchos a la vez). La app lee cada uno, reconoce el cliente y sus productos, y los guarda en su ficha. A partir de ahí se actualizan solos con cada pedido.</p>
   <label class="drop" style="display:block;cursor:pointer">${ICON.upload}<div style="font-weight:700;color:var(--ink);margin-top:6px">Elegir PDF de históricos</div><div class="small">También Excel o fotos de listados de compras</div><input type="file" id="biF" accept="application/pdf,.xlsx,.xls,.csv,image/*" multiple hidden></label>
-  <div id="biS" class="small muted" style="margin-top:12px"></div><div class="prog" id="biPg" hidden><i></i></div></div><div class="df" id="biFt"></div>`);
+  <div id="biOld"></div><div id="biS" class="small muted" style="margin-top:12px"></div><div class="prog" id="biPg" hidden><i></i></div></div><div class="df" id="biFt"></div>`);
+  GEN.oldClients().then(o=>{if(!o||!o.L.length||!$('biOld'))return;o.d.close();$('biOld').innerHTML=`<div class="gnote" style="margin-top:14px"><div style="flex:1">En este dispositivo hay <b>${o.L.length} histórico${o.L.length>1?'s':''}</b> guardado${o.L.length>1?'s':''} en el Generador de Históricos anterior (${esc(o.L.slice(0,4).map(c=>c.name).join(', '))}${o.L.length>4?'…':''}).</div><button class="btn sm br" id="biOldGo">Traerlos aquí</button></div>`;
+    $('biOldGo').onclick=async()=>{const b=$('biOldGo');b.disabled=true;$('biPg').hidden=false;const pg=$('biPg').firstElementChild;
+      try{const r=await GEN.importOld((x,n)=>{pg.style.width=(x*100)+'%';$('biS').textContent='Importando '+n+'…'});d.close();render();toast(`✓ ${r.nc} histórico${r.nc===1?'':'s'} importado${r.nc===1?'':'s'} del Generador anterior (${r.np} productos)`)}
+      catch(x){$('biS').textContent='No se pudieron importar: '+(x.message||x);b.disabled=false}}});
   $('biF').onchange=async e=>{const files=[...e.target.files];if(!files.length)return;const R=[];$('biPg').hidden=false;const pg=$('biPg').firstElementChild;
     for(let i=0;i<files.length;i++){const f=files[i];$('biS').textContent=`Leyendo ${f.name} (${i+1} de ${files.length})…`;
-      try{const r=await readListFile(f,x=>pg.style.width=((i+x)/files.length*100)+'%');const uniq=new Map();r.found.forEach(x=>uniq.set(x.p.num+'|'+x.code,x));const g=guessClient(r.text,f.name);R.push({f,found:[...uniq.values()],src:r.src,g})}
+      try{const r=await readListFile(f,x=>pg.style.width=((i+x*.5)/files.length*100)+'%');const uniq=new Map();r.found.forEach(x=>uniq.set(x.p.num+'|'+x.code,x));const g=guessClient(r.text,f.name);
+        let items=null;if(r.src==='pdf'){try{const hi=await GEN.readHistPdf(f,x=>pg.style.width=((i+.5+x*.5)/files.length*100)+'%');if(hi.length&&hi.length>=uniq.size*.6)items=hi}catch(x){}}
+        if(!items)items=GEN.itemsFromFound([...uniq.values()]);R.push({f,found:items,src:r.src,g})}
       catch(x){R.push({f,err:x.message||String(x),found:[],g:{cli:null,name:''}})}
       pg.style.width=((i+1)/files.length*100)+'%'}
-    $('biB').innerHTML=`<p style="margin-top:0">Revisa el cliente de cada archivo. Si no existe, se crea con ese nombre.</p><div class="card list">${R.map((r,i)=>`<div class="it" style="flex-wrap:wrap;align-items:flex-start"><span class="dtype dt-hi">${r.src==='excel'?'XLS':r.src==='foto'?'FOTO':'PDF'}</span><div class="m" style="min-width:220px"><div class="t1">${esc(r.f.name)}</div><div class="t2">${r.err?'<span style="color:var(--bad)">No se pudo leer: '+esc(r.err)+'</span>':`<b style="color:var(--ink)">${r.found.length}</b> productos del catálogo encontrados`}</div>
+    $('biB').innerHTML=`<p style="margin-top:0">Revisa el cliente de cada archivo. Si no existe, se crea con ese nombre.</p><div class="card list">${R.map((r,i)=>`<div class="it" style="flex-wrap:wrap;align-items:flex-start"><span class="dtype dt-hi">${r.src==='excel'?'XLS':r.src==='foto'?'FOTO':'PDF'}</span><div class="m" style="min-width:220px"><div class="t1">${esc(r.f.name)}</div><div class="t2">${r.err?'<span style="color:var(--bad)">No se pudo leer: '+esc(r.err)+'</span>':`<b style="color:var(--ink)">${r.found.length}</b> productos encontrados${r.found.filter(x=>!x.inMaster).length?` (${r.found.filter(x=>!x.inMaster).length} fuera de catálogo, con su foto)`:''}`}</div>
       <select class="in" data-i="${i}" style="margin-top:8px;min-height:44px"${r.found.length?'':' disabled'}><option value="">— Elige el cliente —</option>${r.g.name&&!r.g.cli?`<option value="NEW:${esc(r.g.name)}" selected>➕ Cliente nuevo: ${esc(r.g.name)}</option>`:''}${CLI.map(c=>`<option value="${esc(c.id)}"${r.g.cli&&r.g.cli.id===c.id?' selected':''}>${esc(c.name)}</option>`).join('')}<option value="NEWASK">➕ Otro cliente nuevo…</option></select></div></div>`).join('')}</div>`;
     $('biFt').innerHTML='<button class="btn br" id="biOk">Guardar históricos</button>';
     qsa('select[data-i]',$('biB')).forEach(s=>s.onchange=()=>{if(s.value==='NEWASK'){const n=prompt('Nombre del cliente nuevo');if(n&&n.trim()){const o=document.createElement('option');o.value='NEW:'+n.trim().toUpperCase();o.textContent='➕ Cliente nuevo: '+n.trim().toUpperCase();s.insertBefore(o,s.options[1]);s.value=o.value}else s.value=''}});
     $('biOk').onclick=async()=>{let nc=0,np=0;const miss=[];
       for(const s of qsa('select[data-i]',$('biB'))){const r=R[+s.dataset.i];if(!r.found.length)continue;if(!s.value){miss.push(r.f.name);continue}
         let cid=s.value;if(cid.startsWith('NEW:')){const name=cid.slice(4);const ex=CLI.find(c=>flat(c.name)===flat(name));if(ex)cid=ex.id;else{cid='X:'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);K.newcli[cid]={name,at:Date.now()};rebuild()}}
-        const v=CMAP.get(cid);if(!v)continue;const M=K.hist[cid]=K.hist[cid]||{},at=Date.now();let n=0;r.found.forEach(x=>{const k=x.p.num+'|'+x.code;if(!M[k]||M[k].del){M[k]={n:x.p.num,code:x.code,src:r.src==='excel'?'manual':r.src,at};n++}});
-        setWhy(cid,`Importado ${r.f.name} (${r.found.length} productos)`);nc++;np+=n;logAct(`Histórico importado · ${v.name} (+${n})`,'#/cliente/'+cid+'/historico');
+        const v=CMAP.get(cid);if(!v)continue;const at=Date.now();const n=await GEN.writeHist(cid,r.found,[],`Importado ${r.f.name} (${r.found.length} productos, +{n})`,r.src==='excel'?'manual':r.src);nc++;np+=n;logAct(`Histórico importado · ${v.name} (+${n})`,'#/cliente/'+cid+'/historico');
         if(r.src==='pdf')try{await saveDoc({id:'h'+Date.now().toString(36)+nc,type:'hi',cid,cli:v.name,name:r.f.name,at,n:r.found.length,orig:1},r.f)}catch(x){}}
       if(miss.length&&!confirm(`${miss.length} archivo(s) sin cliente no se guardarán: ${miss.join(', ')}. ¿Continuar?`))return;
       saveK();rebuild();recordVersions();d.close();render();toast(`✓ ${nc} histórico${nc===1?'':'s'} guardado${nc===1?'':'s'} (${np} productos)`)};
@@ -975,17 +1023,451 @@ function vEstad(M){
 
 /* ---------- HISTÓRICOS ---------- */
 let HQ='';
+/* ============================ GENERADOR DE HISTÓRICOS (integrado del Generador original) ============================
+   Listado de compras (PDF o fotos) + histórico anterior (PDF con fotos o el guardado aquí) → comparar, quitar duplicados,
+   completar con fotos y datos del catálogo maestro → revisión y edición manual → PDF → guardar en la ficha del cliente. */
+const GEN=(()=>{
+const N=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const eu=v=>v==null||v===''||isNaN(v)?'':(+v).toFixed(2).replace('.',',')+' €';
+
+/* ---------- catálogo maestro con las reglas de búsqueda del Generador ---------- */
+let GB=null,IDX=null,SUF=null;
+function idx(){if(GB)return;GB=new Map();IDX=new Map();SUF=null;
+  CAT.P.forEach(p=>{const al=[p.code,...(p.codes||[]),...(p.var||[]).map(v=>v[0]),...(p.al||[])];
+    GB.set(p.num,{num:p.num,code:p.code,al:al.map(N),desc:descOf(p),brand:p.brand||'',caja:p.caja||'',ref:p.ean||'',price:priceOf(p,p.code),logo:p.lg!=null?p.lg:null,photo:true,p});
+    al.forEach(c=>{const k=N(c);if(k&&!IDX.has(k))IDX.set(k,[p.num,c])})})}
+function findCode(code){const n=N(code);if(!n)return null;const tries=[n];if(/^C[A-Z]/.test(n)&&String(code).toUpperCase().startsWith('C-'))tries.push(n.slice(1));if(n.startsWith('PI'))tries.push(n.slice(2));
+  for(const t of tries){const v=IDX.get(t);if(v){const o=GB.get(v[0]);const isVar=(o.p.var||[]).some(x=>x[0]===v[1]);return isVar?{...o,code:v[1],price:priceOf(o.p,v[1])}:o}}return null}
+function sufOf(code){const m=String(code||'').toUpperCase().replace(/-\s+/g,'-').match(/^[A-Z]{1,4}-(.+)$/);return m?N(m[1]):''}
+const STOP=new Set(['CON','PARA','SIN','COLOR','NEGRO','BLANCO','MINI','PACK','UNIDADES','MODELO']);
+const wordsOf=t=>String(t||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^A-Z0-9]+/).filter(w=>w.length>=4&&!STOP.has(w)&&!/^\d+$/.test(w));
+function descShare(desc,o){const a=wordsOf(desc).map(w=>w.slice(0,5));if(!a.length)return null;const b=new Set(wordsOf(o.desc+' '+o.brand).map(w=>w.slice(0,5)));return a.some(w=>b.has(w))}
+function approxCode(code){const suf=sufOf(code);if(suf.length<4||!/\d/.test(suf))return null;
+  const a=IDX.get(suf);if(a&&suf.length>=5)return GB.get(a[0]);
+  if(!SUF){SUF=new Map();for(const o of GB.values()){const mm=String(o.code).toUpperCase().match(/^[A-Z]{1,4}-(.+)$/);if(!mm)continue;const k=N(mm[1]);SUF.set(k,SUF.has(k)?-1:o.num)}}
+  const v=SUF.get(suf);return v>0?GB.get(v):null}
+function matchItem(codes,ref,desc){codes=(codes||[]).filter(Boolean);
+  for(const c of codes){const o=findCode(c);if(o)return{o,how:'code'}}
+  const r=String(ref||'').replace(/\D/g,'');
+  for(const c of codes){const o=approxCode(c);if(!o)continue;if(r.length>=7&&String(o.ref||'').replace(/\D/g,'')===r)return{o,how:'ref'};
+    const suf=sufOf(c);if(/[A-Z]/.test(suf)&&/\d/.test(suf)&&suf.length>=4&&descShare(desc,o)===true)return{o,how:'equiv'};
+    return{o,how:'approx'}}
+  return null}
+
+/* ---------- imágenes ---------- */
+function trimCanvas(src,{badge=true,lines=true,strip=true}={}){
+  const W=src.width,H=src.height;if(W<10||H<10)return null;
+  const ctx=src.getContext('2d',{willReadFrequently:true});const im=ctx.getImageData(0,0,W,H);const d=im.data;const px=(x,y)=>(y*W+x)*4;
+  const setW=(x0,y0,x1,y1)=>{for(let y=Math.max(0,y0);y<Math.min(H,y1);y++)for(let x=Math.max(0,x0);x<Math.min(W,x1);x++){const i=px(x,y);d[i]=d[i+1]=d[i+2]=255}};
+  if(badge){for(const [ya,yb] of [[0,Math.floor(H*.4)],[Math.floor(H*.6),H]]){let mnx=1e9,mny=1e9,mxx=-1,mxy=-1,c=0;
+    for(let y=ya;y<yb;y++)for(let x=0;x<W*.45;x++){const i=px(x,y);if(d[i]>190&&d[i+1]>60&&d[i+1]<170&&d[i+2]<90){c++;if(x<mnx)mnx=x;if(x>mxx)mxx=x;if(y<mny)mny=y;if(y>mxy)mxy=y}}
+    const bw=mxx-mnx+1,bh=mxy-mny+1;if(c>25&&bw<=100&&bh<=60&&c/(bw*bh)>.45)setW(mnx-3,mny-3,mxx+4,mxy+4)}}
+  const dark=(x,y)=>{const i=px(x,y);return Math.min(d[i],d[i+1],d[i+2])<215};
+  if(lines){const rowRun=y=>{let b=0,c=0;for(let x=0;x<W;x++){if(dark(x,y)){c++;if(c>b)b=c}else c=0}return b};
+    const colRun=x=>{let b=0,c=0;for(let y=0;y<H;y++){if(dark(x,y)){c++;if(c>b)b=c}else c=0}return b};
+    const rc=[];for(let y=0;y<H;y++)rc.push(rowRun(y)>W*.3);const cc=[];for(let x=0;x<W;x++)cc.push(colRun(x)>H*.3);
+    const kill=(arr,L,edge,fn)=>{let i=0;while(i<L){if(arr[i]){let j=i;while(j<L&&arr[j])j++;if(j-i<=3&&(i<L*edge||j>L*(1-edge)))for(let k=i;k<j;k++)fn(k);i=j}else i++}};
+    kill(rc,H,.2,y=>setW(0,y,W,y+1));kill(cc,W,.2,x=>setW(x,0,x+1,H))}
+  const on=(x,y)=>{const i=px(x,y);return Math.min(d[i],d[i+1],d[i+2])<232};
+  let x0=W,y0=H,x1=-1,y1=-1;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(on(x,y)){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<0||x1-x0<10||y1-y0<10)return null;
+  if(strip){for(let pass=0;pass<2;pass++){const frac=(a,b,horiz,fixed)=>{let c=0,n=0;for(let t=a;t<=b;t++){n++;if(horiz?on(t,fixed):on(fixed,t))c++}return c/n};
+    for(let k=0;k<6&&y1-y0>12&&frac(x0,x1,true,y0)>.4;k++)y0++;for(let k=0;k<6&&y1-y0>12&&frac(x0,x1,true,y1)>.4;k++)y1--;
+    for(let k=0;k<6&&x1-x0>12&&frac(y0,y1,false,x0)>.4;k++)x0++;for(let k=0;k<6&&x1-x0>12&&frac(y0,y1,false,x1)>.4;k++)x1--}}
+  ctx.putImageData(im,0,0);const c=document.createElement('canvas');c.width=x1-x0+1;c.height=y1-y0+1;c.getContext('2d').drawImage(src,x0,y0,c.width,c.height,0,0,c.width,c.height);return c}
+function fitCanvas(src,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);const s=Math.min((w-6)/src.width,(h-6)/src.height,3);const dw=src.width*s,dh=src.height*s;x.imageSmoothingQuality='high';x.drawImage(src,(w-dw)/2,(h-dh)/2,dw,dh);return c}
+/* foto para guardar en la ficha (se sincroniza): tamaño de impresión, JPEG */
+function packCanvas(c,mw=420,mh=300){const k=Math.min(1,mw/c.width,mh/c.height);const o=document.createElement('canvas');o.width=Math.max(1,Math.round(c.width*k));o.height=Math.max(1,Math.round(c.height*k));const x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);x.imageSmoothingQuality='high';x.drawImage(c,0,0,o.width,o.height);return{u:o.toDataURL('image/jpeg',.86),w:o.width,h:o.height}}
+async function fileToCanvas(b){const u=URL.createObjectURL(b);try{const im=await loadImg(u);const c=document.createElement('canvas');const s=Math.min(1,1400/Math.max(im.width,im.height));c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return c}finally{setTimeout(()=>URL.revokeObjectURL(u),2000)}}
+const PHC=new WeakMap();
+async function photoSrc(ref,kind){if(!ref)return '';
+  if(ref.m!=null){if(kind==='logo'){const r=await logoImg({lg:ref.m});return r?r.u:''}const p=BY.get(ref.m);const r=await bigPhoto(p,ref.code||(p&&p.code));return r?r.u:''}
+  if(ref.c){if(!PHC.has(ref.c))PHC.set(ref.c,ref.c.toDataURL('image/jpeg',.85));return PHC.get(ref.c)}
+  if(ref.u)return ref.u;if(ref.id){const r=await getPhoto(ref);return r?r.u:''}return ''}
+
+/* ---------- lectura del listado de compras ---------- */
+const FEE=/^(CANON|ECO-|ZZZ|PORTE|DTO)/i,FEED=/APORTACION|COMPENSACION|CANON|PORTES|DESCUENTO/i;
+async function pdfLines(file,onp){const lib=await pdfjs();const pdf=await lib.getDocument({data:await file.arrayBuffer()}).promise;const lines=[];
+  for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p);const tc=await pg.getTextContent();const rows=new Map();
+    for(const it of tc.items){if(!it.str)continue;const y=Math.round(it.transform[5]);let key=[...rows.keys()].find(k=>Math.abs(k-y)<=2);if(key==null){key=y;rows.set(key,[])}rows.get(key).push(it)}
+    [...rows.entries()].sort((a,b)=>b[0]-a[0]).forEach(([,its])=>{its.sort((a,b)=>a.transform[4]-b.transform[4]);let s='',lastEnd=null,cw=null;
+      for(const it of its){const x=it.transform[4];const w=it.width||0;const n=it.str.length||1;const ch=w/n||5;cw=cw||ch;if(lastEnd!=null){const gap=Math.round((x-lastEnd)/cw);s+=' '.repeat(Math.max(gap,s.endsWith(' ')||it.str.startsWith(' ')?0:1))}s+=it.str;lastEnd=x+w}
+      lines.push(s)});onp&&onp(p/pdf.numPages)}
+  return{lines,pdf}}
+function parseListing(lines){
+  const out=[],names=new Map();
+  for(const raw of lines){const L=raw.replace(/\u00a0/g,' ');
+    const dm=L.match(/(\d\d\/\d\d\/\d{2,4})/);if(!dm)continue;
+    const head=L.slice(0,dm.index);const im=head.match(/^\s*(\d{6})\s+(.*)$/);
+    const toks=(im?im[2]:head).trim().split(/\s+/).filter(Boolean);if(!toks.length)continue;
+    let hit=-1;for(let i=im?1:0;i<toks.length;i++){if(findCode(toks[i])){hit=i;break}}
+    const tail=L.slice(dm.index+dm[0].length).trim().split(/\s+/);const num_=x=>{const v=parseFloat(String(x||'').replace(/,(?=\d{3}\b)/g,'').replace(',','.'));return isNaN(v)?null:v};const lp=num_(tail[1]);const lastP=lp==null||lp<=0?null:lp;const dt=dm[1];const u=num_(tail[2]);
+    if(hit>=0){if(im&&hit>0){const nm=toks.slice(0,hit).join(' ');names.set(nm,(names.get(nm)||0)+1)}out.push({code:toks[hit],desc:toks.slice(hit+1).join(' '),lp:lastP,dt,u});continue}
+    if(!im)continue;
+    const fx=L.match(/^\s*\d{6}\s(.{23})\s(\S+)\s+(.*?)\s+\d\d\/\d\d\/\d{2,4}/);
+    if(fx){out.push({code:fx[2],desc:fx[3].trim(),lp:lastP,dt,u});continue}
+    const nm=[...names.keys()].find(n=>im[2].startsWith(n));
+    if(nm){const rest=im[2].slice(nm.length).trim().split(/\s+/);out.push({code:rest[0],desc:rest.slice(1).join(' '),lp:lastP,dt,u})}}
+  const client=[...names.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
+  return{items:out.filter(x=>x.code&&!/-$/.test(x.code)&&N(x.code).length>=3&&!FEE.test(x.code)&&!FEED.test(x.desc)),client}}
+async function pdfPagesToCanvases(pdf,max=12){const out=[];for(let p=1;p<=Math.min(pdf.numPages,max);p++){const pg=await pdf.getPage(p);const vp=pg.getViewport({scale:2});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;out.push(c)}return out}
+async function ocrImages(srcs,onp){const w=await ocrWorker();const lines=[];
+  for(let i=0;i<srcs.length;i++){onp&&onp(i/srcs.length,`Leyendo foto ${i+1} de ${srcs.length}…`);const {data}=await w.recognize(srcs[i]);lines.push(...data.text.split('\n'))}
+  const fixed=lines.map(l=>l.replace(/\b([A-Z]{1,4})[-—–]([A-Z0-9]{2,})\b/g,(m,a,b)=>a+'-'+b));
+  const r=parseListing(fixed);
+  if(!r.items.length){const seen=new Set();for(const l of fixed)for(const t of l.split(/\s+/)){if(t.length>=4&&findCode(t)&&!seen.has(N(t))){seen.add(N(t));r.items.push({code:t,desc:''})}}
+    matchText(fixed.join('\n')).forEach(x=>{if(!seen.has(N(x.code))){seen.add(N(x.code));r.items.push({code:x.code,desc:''})}})}
+  return r}
+
+/* ---------- lectura del histórico anterior (PDF con fotos) ---------- */
+async function parsePrevPdf(file,onp){
+  const lib=await pdfjs();const pdf=await lib.getDocument({data:await file.arrayBuffer()}).promise;const rows=[];
+  const codeRe=/^[A-Z0-9]{1,6}[-\/][A-Z0-9][A-Z0-9.\-\/]*$|^[A-Z]{1,5}\d[A-Z0-9.\-\/]{1,}$|^\d{3,}[A-Z][A-Z0-9\-]*$|^[A-Z]{2,4}-$/;
+  for(let p=1;p<=pdf.numPages;p++){
+    const pg=await pdf.getPage(p);const vp=pg.getViewport({scale:1});const tc=await pg.getTextContent();
+    const its=tc.items.filter(i=>i.str&&i.str.trim()).map(i=>{const t=i.transform;const size=Math.hypot(t[2],t[3]);return{s:i.str.trim().replace(/^([A-Z]{1,4})-\s+(?=[A-Z0-9])/,'$1-'),x:t[4],y:vp.height-t[5]-size*.8,size,w:i.width||0}});
+    const cands=its.filter(i=>i.size>=10.5&&codeRe.test(i.s.replace(/\s+$/,''))&&!/^CAJA/i.test(i.s)&&!/^\d+([.,]\d+)?$/.test(i.s)&&(/\d/.test(i.s)||/-$/.test(i.s)||/^[A-Z]{2,4}-[A-Z0-9]{4,}$/.test(i.s)||findCode(i.s)));
+    const known=cands.filter(c=>findCode(c.s));const base=(known.length?known:cands);
+    if(!base.length){onp&&onp(p/pdf.numPages);continue}
+    const xs=base.map(c=>c.x+c.w/2).sort((a,b)=>a-b);const cx=xs[Math.floor(xs.length/2)];
+    const col=cands.filter(c=>Math.abs(c.x+c.w/2-cx)<60).sort((a,b)=>a.y-b.y);
+    const anchors=[];for(const c of col){const last=anchors[anchors.length-1];if(!last||c.y-last.y>45)anchors.push({...c,parts:[c.s]})}
+    for(const A of anchors){if(/-$/.test(A.s)){const nx=its.filter(i=>i!==A&&i.y>A.y+4&&i.y<A.y+26&&Math.abs(i.x+i.w/2-cx)<60&&/^[A-Z0-9][A-Z0-9.\-\/]*$/.test(i.s)).sort((a,b)=>a.y-b.y)[0];if(nx)A.parts.push(nx.s)}}
+    for(let i=anchors.length-1;i>=0;i--){const code=anchors[i].parts.join('');if(/-$/.test(code)||N(code).length<4||!(findCode(code)||/\d/.test(code)||/^[A-Z0-9]{1,5}-[A-Z0-9]{3,}/.test(code)))anchors.splice(i,1)}
+    if(!anchors.length){onp&&onp(p/pdf.numPages);continue}
+    const colLeft=Math.min(...its.filter(i=>Math.abs(i.x+i.w/2-cx)<60&&i.size>=10).map(i=>i.x))-10;
+    const scale=2.2;const vp2=pg.getViewport({scale});const cv=document.createElement('canvas');cv.width=vp2.width;cv.height=vp2.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp2}).promise;
+    for(let a=0;a<anchors.length;a++){const A=anchors[a];const top=A.y-10;const bot=a+1<anchors.length?anchors[a+1].y-10:Math.min(vp.height-22,A.y+200);
+      const code=A.parts.join('').trim();const inRow=its.filter(i=>i.y>=top-2&&i.y<bot-2);
+      const codes=[code,...inRow.filter(i=>i.y>A.y+2&&Math.abs(i.x+i.w/2-cx)<60&&codeRe.test(i.s)&&/\d/.test(i.s)&&!A.parts.includes(i.s)&&!/^CAJA/i.test(i.s)).map(i=>i.s)];
+      const brandTxt=(inRow.find(i=>i.y>A.y+2&&i.y<A.y+40&&Math.abs(i.x+i.w/2-cx)<60&&/^[A-Z][A-Z &.'-]{1,20}$/.test(i.s)&&!/\d/.test(i.s))||{}).s||'';
+      const right=inRow.filter(i=>i.x>cx+40);
+      const refI=right.find(i=>/^[A-Z]?\s*\d{7,13}$/.test(i.s));const ref=refI?refI.s.replace(/\D/g,''):'';
+      const cajaI=inRow.find(i=>/^CAJA\s*\d+/i.test(i.s));const caja=cajaI?(cajaI.s.replace(/\s+/g,' ').toUpperCase().match(/CAJA \d+( BLIS)?/)||[''])[0]:'';
+      const descIt=right.filter(i=>!/^\d{6,}$/.test(i.s)&&!/^CAJA/i.test(i.s)&&!/^BLIS$/i.test(i.s)&&!/^\d+[.,]\d{2}$/.test(i.s)&&!/^[A-Z]?\s*\d{7,13}$/.test(i.s)&&!/^(Nº|N°)\s*\d+$/i.test(i.s)&&i.x<(refI?refI.x-4:9999));
+      const seen=new Set();const desc=descIt.sort((x,y)=>x.y-y.y||x.x-y.x).filter(i=>{const k=i.s+'|'+Math.round(i.y);if(seen.has(k))return false;seen.add(k);return true});
+      const dl=[];for(const i of desc){if(dl[dl.length-1]!==i.s)dl.push(i.s)}
+      let photo=null,logo=null;const x1=Math.max(40,colLeft-4);
+      const pc=document.createElement('canvas');pc.width=Math.round((x1-6)*scale);pc.height=Math.round((bot-top)*scale);
+      if(pc.width>20&&pc.height>20){pc.getContext('2d').drawImage(cv,6*scale,top*scale,pc.width,pc.height,0,0,pc.width,pc.height);const t=trimCanvas(pc);if(t&&t.width>24&&t.height>24)photo=t}
+      const lc=document.createElement('canvas');const ly0=A.y+A.size*(A.parts.length)+4,ly1=Math.min(bot-4,ly0+60);
+      lc.width=Math.round((cx-colLeft)*2*scale);lc.height=Math.round(Math.max(0,ly1-ly0)*scale);
+      if(lc.width>20&&lc.height>16){lc.getContext('2d').drawImage(cv,colLeft*scale,ly0*scale,lc.width,lc.height,0,0,lc.width,lc.height);const t=trimCanvas(lc,{badge:false,strip:false});if(t&&t.width>14&&t.height>8)logo=t}
+      rows.push({code,codes,brand:brandTxt,desc:dl.join(' ').replace(/\s+/g,' ').trim(),ref,caja,photo,logo})}
+    cv.width=cv.height=0;onp&&onp(p/pdf.numPages)}
+  return rows}
+
+/* ---------- combinar ---------- */
+function fromMaster(o){return{num:o.num,code:o.code,desc:o.desc,brand:o.brand,ref:o.ref,caja:o.caja,price:o.price,photo:{m:o.num,code:o.code},logo:o.logo!=null?{m:o.logo}:null,inMaster:true}}
+function itemKey(it){return it.num?('n'+it.num+'|'+N(it.code)):('c'+N(it.code))}
+function merge(prev,cur){
+  const map=new Map(),order=[],dups=[],alt=new Map();
+  const keysOf=it=>{const ks=[N(it.code),...(it.codes||[]).map(N),it.approx?N(it.approx):'',it.was?N(it.was):''];if(!it.num){const sf=sufOf(it.code);if(sf.length>=5&&/\d/.test(sf))ks.push(sf)}return ks.filter(Boolean)};
+  const add=(it,origin)=>{let k=itemKey(it);if(!map.has(k)){for(const a of keysOf(it)){if(alt.has(a)){k=alt.get(a);break}}}
+    if(map.has(k)){const e=map.get(k);if(it.lp!=null&&e.lp==null){e.lp=it.lp;e.dt=it.dt}dups.push({code:it.code,desc:it.desc,where:origin===e.origin?'repetido en el listado':'ya estaba en el histórico anterior'});return}
+    it.origin=origin;map.set(k,it);for(const a of keysOf(it))if(!alt.has(a))alt.set(a,k);order.push(it)};
+  for(const r of prev)add(r,'prev');for(const r of cur)add(r,'new');
+  return{items:order.slice().sort((a,b)=>(a.num||1e9)-(b.num||1e9)||String(a.code).localeCompare(String(b.code))),dups}}
+function prevRowToItem(r){const m0=matchItem(r.codes||[r.code],r.ref,r.desc);const m=m0&&m0.how!=='approx'?m0:null;let it;
+  if(m){it=fromMaster(m.o);it.codes=r.codes;if(m.how!=='code')it.was=r.code;if(m.how==='equiv')it.equiv=1;if(r.photo)it.photoPrev={c:r.photo}}
+  else it={num:null,code:r.code,codes:r.codes,desc:r.desc,brand:r.brand||'',ref:r.ref,caja:r.caja,price:null,photo:r.photo?{c:r.photo}:null,logo:r.logo?{c:r.logo}:null,inMaster:false,sugg:m0?m0.o.num:null};
+  return it}
+function curRowToItem(r){const m0=matchItem([r.code],'',r.desc);const m=m0&&m0.how!=='approx'?m0:null;let it;
+  if(m){it=fromMaster(m.o);if(m.how!=='code')it.was=r.code;if(m.how==='equiv')it.equiv=1}
+  else it={num:null,code:String(r.code).toUpperCase(),desc:r.desc,brand:'',ref:'',caja:'',price:null,photo:null,logo:null,inMaster:false,doubt:r.doubt,sugg:m0?m0.o.num:null};
+  if(r.lp!=null){it.lp=r.lp;it.dt=r.dt}return it}
+/* lo que ya está guardado en la ficha del cliente → artículos del generador (con el catálogo actual) */
+function histToItems(v){return histOf(v).map(h=>{const f=histFields(h);let it;
+  if(h.p){const o=GB.get(h.p.num);it=fromMaster(o);it.code=h.code;it.price=f.price;it.desc=f.desc;it.descEdited=!!(h.o&&h.o.desc!=null);it.caja=f.caja;it.ref=f.ref;it.brand=f.brand;if(f.ph){it.photo={...f.ph};it.photoEdited=true}}
+  else it={num:null,code:h.code,codes:(h.x&&h.x.codes)||[],desc:f.desc,brand:f.brand,ref:f.ref,caja:f.caja,price:f.price,photo:f.ph?{...f.ph}:null,logo:f.lg?{...f.lg}:null,inMaster:false};
+  it.hkey=h.key;return it})}
+function issues(it){const w=[];if(!it.photo)w.push('Sin foto');if(it.price==null||it.price==='')w.push('Sin precio');if(!it.inMaster)w.push('No está en el catálogo');if(!it.desc)w.push('Sin descripción');if(it.doubt)w.push('Código dudoso');if(it.approx)w.push('Revisar: antes '+it.approx);if(it.sugg&&!it.inMaster&&GB.get(it.sugg))w.push('¿Es '+GB.get(it.sugg).code+'?');return w}
+
+/* ---------- artículo del generador → entrada guardada en la ficha ---------- */
+function toEntry(it,at){
+  if(it.num&&BY.get(it.num)){const p=BY.get(it.num);const codes=[p.code,...(p.var||[]).map(v=>v[0])];const code=codes.includes(it.code)?it.code:p.code;const o={};
+    if(it.descEdited&&it.desc!==descOf(p))o.desc=it.desc;
+    const cp=priceOf(p,code);if(it.price!=null&&it.price!==''&&+it.price!==cp)o.price=+it.price;
+    if((it.caja||'')!==(p.caja||''))o.caja=it.caja||'';if((it.ref||'')!==(p.ean||''))o.ref=it.ref||'';if((it.brand||'')!==(p.brand||''))o.brand=it.brand||'';
+    if(it.photo&&it.photo.c)o.ph=packCanvas(it.photo.c);else if(it.photo&&(it.photo.u||it.photo.id)&&it.photoEdited)o.ph=it.photo.id?{id:it.photo.id,w:it.photo.w,h:it.photo.h}:{u:it.photo.u,w:it.photo.w,h:it.photo.h};
+    const e={n:p.num,code,src:'gen',at};if(Object.keys(o).length)e.o=o;return{key:p.num+'|'+code,e}}
+  const alt=(it.codes||[]).filter(c=>c&&N(c)!==N(it.code)).slice(0,4);
+  const e={x:1,n:null,code:String(it.code).toUpperCase(),...(alt.length?{codes:alt}:{}),desc:it.desc||'',brand:it.brand||'',ref:it.ref||'',caja:it.caja||'',price:it.price!=null&&it.price!==''?+it.price:null,src:'gen',at};
+  const keep=r=>r.id?{id:r.id,w:r.w,h:r.h}:{u:r.u,w:r.w,h:r.h};
+  if(it.photo&&it.photo.c)e.ph=packCanvas(it.photo.c);else if(it.photo&&(it.photo.u||it.photo.id))e.ph=keep(it.photo);
+  if(it.logo&&it.logo.m!=null)e.lgId=it.logo.m; /* los recortes de logotipo del histórico anterior salen cortados: se usa el logotipo limpio de la marca o su nombre */
+  return{key:'x|'+N(e.code),e}}
+function toHItem(it){const r=toEntry(it,0);const e=r.e;return e.x?{key:r.key,n:null,code:e.code,p:null,x:e}:{key:r.key,n:e.n,code:e.code,p:BY.get(e.n),o:e.o}}
+/* guarda en la ficha: añade y actualiza; solo quita lo que se quitó a mano en la revisión */
+async function writeHist(cid,items,removed,why,src){const M=K.hist[cid]=K.hist[cid]||{},at=Date.now();let nNew=0;const cur=new Set(histOf(CMAP.get(cid)).map(h=>h.key));
+  const st=async r=>r&&r.u?await putPhoto(r):r;
+  for(const it of items){const {key,e}=toEntry(it,at);if(src)e.src=src;if(!cur.has(key))nNew++;const old=M[key];
+    if(e.o&&e.o.ph)e.o.ph=await st(e.o.ph);if(e.ph)e.ph=await st(e.ph);if(e.lg)e.lg=await st(e.lg);
+    if(old&&!old.del&&!e.o&&!e.x&&old.o&&!it._fresh)e.o=old.o;M[key]=e}
+  (removed||[]).forEach(k=>{const old=M[k]||{};const [n,code]=k.split('|');M[k]=k.startsWith('x|')?{...old,del:1,at}:{n:+n,code,del:1,at}});
+  setWhy(cid,why.replace('{n}',nNew));return nNew}
+
+/* ---------- PDF: vista previa ---------- */
+async function previewPdf(blob,name){
+  const d=dialog(`<div class="dh"><h3>${esc(name)}</h3><button class="btn sm ghost" data-close>Cerrar</button></div><div class="db" style="background:#4a4540;padding:10px"><div id="pvB" style="display:grid;gap:10px"><p style="color:#fff;margin:8px">Cargando…</p></div></div>`);
+  d.style.width='min(980px,96vw)';
+  try{const lib=await pdfjs();const pdf=await lib.getDocument({data:await blob.arrayBuffer()}).promise;const box=d.querySelector('#pvB');box.innerHTML='';
+    for(let p=1;p<=pdf.numPages;p++){if(!box.isConnected)return;const pg=await pdf.getPage(p);const w=Math.min(box.clientWidth||800,900);const vp0=pg.getViewport({scale:1});const vp=pg.getViewport({scale:(w/vp0.width)*Math.min(2,devicePixelRatio||1)});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;c.style.width='100%';c.style.background='#fff';box.appendChild(c);await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise}}
+  catch(e){d.querySelector('#pvB').innerHTML='<p style="color:#fff">No se ha podido mostrar la vista previa.</p>'}}
+
+/* ============================ VISTA ============================ */
+const NUMKEY='nbm_hist_num';
+const G={step:1,name:'',cid:'',curFiles:[],prevFile:null,usePrev:true,items:[],dups:[],returns:[],stats:null,filter:'all',q:'',pdf:null,pdfName:'',saved:false,prevKeys:new Set(),numMode:(()=>{try{return localStorage.getItem(NUMKEY)||'cat'}catch(e){return 'cat'}})(),busy:false};
+window.__GEN=G;
+function reset(cid){Object.assign(G,{step:1,name:'',cid:'',curFiles:[],prevFile:null,usePrev:true,items:[],dups:[],returns:[],stats:null,filter:'all',q:'',pdf:null,pdfName:'',saved:false,prevKeys:new Set(),busy:false});
+  if(cid){const v=CMAP.get(cid);if(v){G.cid=v.id;G.name=v.name}}}
+const cliOf=()=>{if(G.cid&&CMAP.get(G.cid)&&flat(CMAP.get(G.cid).name)===flat(G.name))return CMAP.get(G.cid);const f=flat(G.name);return f?CLI.find(c=>flat(c.name)===f)||null:null};
+const steps=()=>`<div class="gsteps">${['Documentos','Revisión','PDF'].map((t,i)=>`<span class="${G.step>=i+1?'on':''}">${i+1}. ${t}</span>`).join('<i>›</i>')}</div>`;
+let ROOT=null;
+function view(M,cid){
+  idx();
+  if(cid&&G.cid!==cid&&!G.busy&&(G.saved||(!G.items.length&&!G.curFiles.length&&!G.prevFile)))reset(cid);
+  else if(!cid&&G.saved)reset();
+  ROOT=M;draw()}
+function draw(){const M=ROOT;if(!M||!M.isConnected)return;if(G.step===2)return drawReview(M);if(G.step===3)return drawDone(M);drawUpload(M)}
+function nameFromFile(n){return n.replace(/\.pdf$/i,'').replace(/^[0-9a-f]{8}-/i,'').replace(/^HF[_ ]+/i,'').replace(/^HISTORICO[_ ]+/i,'').replace(/[_ ]+\d{2,4}[-_]\d{2}[-_]\d{2,4}.*$/,'').replace(/_?HISTORICO.*$/i,'').replace(/[_]+/g,' ').trim()}
+
+function drawUpload(M){
+  const v=cliOf(),H=v?histOf(v):[];const canPrev=!G.prevFile&&H.length;
+  M.innerHTML=`<a class="back" href="#/historicos">‹ Históricos</a>
+  <div class="head"><div><h1>Generar histórico</h1><p class="sub" style="margin:0">Sube el listado de compras del cliente y, si lo tiene, su histórico con fotos. Se comparan, se quitan los duplicados y se completan con las fotos y los datos del catálogo maestro.</p></div></div>${steps()}
+  <div class="card pad">
+    <label class="f">Cliente<div class="row" style="flex-wrap:nowrap"><input class="in" id="gN" list="gNL" autocomplete="off" autocapitalize="characters" placeholder="Nombre del cliente (se detecta del listado)" value="${esc(G.name)}" style="flex:1;min-height:52px;font-size:17px"><button class="btn" id="gPick" style="min-height:52px">Elegir</button></div></label>
+    <datalist id="gNL">${CLI.map(c=>`<option value="${esc(c.name)}">`).join('')}</datalist>
+    ${!v&&flat(G.name).length>=4?(()=>{const f=flat(G.name),L=CLI.filter(c=>{const g=flat(c.name);return g.length>=4&&(g.includes(f)||f.includes(g))}).slice(0,4);return L.length?`<div class="gnote warn"><div style="flex:1">No hay ningún cliente llamado exactamente <b>${esc(G.name)}</b>. ¿Es alguno de estos? Si no, se creará como cliente nuevo al guardar.</div>${L.map(c=>`<button class="btn sm" data-sug="${esc(c.id)}">${esc(c.name)}</button>`).join('')}</div>`:''})():''}
+    <div id="gPrevN">${canPrev?`<div class="gnote ${G.usePrev?'ok':''}"><div style="flex:1">${G.usePrev?`<b>${esc(v.name)}</b> ya tiene histórico guardado (${H.length} productos). Se usará como histórico anterior: solo se añadirá lo nuevo, sin duplicados.`:`No se usará el histórico guardado de <b>${esc(v.name)}</b> (${H.length} productos). Lo nuevo se sumará a él al guardar; no se borra nada.`}</div><button class="btn sm" id="gUse">${G.usePrev?'No usar':'Usarlo'}</button></div>`:''}</div>
+    <div class="gups">
+      <label class="drop gup${G.curFiles.length?' has':''}">${ICON.upload}<b>Listado de compras</b><span class="small">PDF o fotos del listado · varios a la vez</span><span class="gfn">${G.curFiles.length?esc(G.curFiles.length===1?G.curFiles[0].name:G.curFiles.length+' archivos'):''}</span><input type="file" id="gCur" accept="application/pdf,image/*,.xlsx,.xls,.csv" multiple hidden></label>
+      <label class="drop gup${G.prevFile?' has':''}">${ICON.his}<b>Histórico anterior</b><span class="small">PDF con fotos · opcional</span><span class="gfn">${G.prevFile?esc(G.prevFile.name):''}</span><input type="file" id="gPrev" accept="application/pdf" hidden></label>
+    </div>
+    ${G.curFiles.length||G.prevFile?'<div class="row" style="margin-top:8px"><button class="btn sm ghost" id="gClr">Quitar archivos</button></div>':''}
+    <div id="gMsg"></div><div id="gPg" hidden style="margin-top:14px"><b id="gPgT">Leyendo documentos…</b><div class="small muted" id="gPgS"></div><div class="prog"><i id="gPgB"></i></div></div>
+    <button class="btn br" id="gGo" style="width:100%;min-height:56px;font-size:17px;margin-top:16px"${G.curFiles.length||G.prevFile||(canPrev&&G.usePrev)?'':' disabled'}>Generar histórico</button>
+  </div>
+  <p class="small muted" style="margin-top:14px">Los pedidos confirmados ya actualizan el histórico solos. Usa el generador para compras que no están en Nathsiv Business o para rehacer un histórico.</p>`;
+  const inp=$('gN');inp.oninput=()=>{G.name=inp.value.toUpperCase();const c=cliOf();G.cid=c?c.id:'';clearTimeout(drawUpload.t);drawUpload.t=setTimeout(()=>{const pos=inp.selectionStart;const had=document.activeElement===inp;refreshPrev();if(had){inp.focus();try{inp.setSelectionRange(pos,pos)}catch(e){}}},350)};
+  $('gPick').onclick=()=>pickClient('¿Para qué cliente?',c=>{G.cid=c.id;G.name=c.name;G.usePrev=true;draw()});
+  qsa('[data-sug]',M).forEach(b=>b.onclick=()=>{const c=CMAP.get(b.dataset.sug);if(c){G.cid=c.id;G.name=c.name;G.usePrev=true;draw()}});
+  if($('gUse'))$('gUse').onclick=()=>{G.usePrev=!G.usePrev;draw()};
+  if($('gClr'))$('gClr').onclick=()=>{G.curFiles=[];G.prevFile=null;draw()};
+  $('gCur').onchange=async e=>{G.curFiles=[...e.target.files];draw();
+    if(!G.name&&G.curFiles[0]&&/pdf$/i.test(G.curFiles[0].type||G.curFiles[0].name)){try{const {lines}=await pdfLines(G.curFiles[0]);const r=parseListing(lines);if(r.client&&!G.name){G.name=r.client.toUpperCase();const c=cliOf();G.cid=c?c.id:'';draw()}}catch(x){}}};
+  $('gPrev').onchange=e=>{G.prevFile=e.target.files[0]||null;if(G.prevFile&&!G.name){const nf=nameFromFile(G.prevFile.name);if(nf){G.name=nf.toUpperCase();const c=cliOf();G.cid=c?c.id:''}}draw()};
+  $('gGo').onclick=run;
+}
+function refreshPrev(){if(G.step!==1)return;drawUpload(ROOT)}
+function prog(t,f,s){const b=$('gPg');if(!b)return;b.hidden=false;if(t)$('gPgT').textContent=t;if(f!=null)$('gPgB').style.width=Math.round(f*100)+'%';$('gPgS').textContent=s||''}
+function msg(html,cls='bad'){const m=$('gMsg');if(m)m.innerHTML=html?`<div class="gnote ${cls}" style="margin-top:12px">${html}</div>`:''}
+
+async function run(){
+  if(G.busy)return;G.busy=true;const btn=$('gGo');if(btn)btn.disabled=true;msg('');
+  try{
+    let cur=[],client='',prevRows=[];
+    if(G.curFiles.length){
+      const pdfs=G.curFiles.filter(f=>/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)),xls=G.curFiles.filter(f=>/\.(xlsx|xls|csv|ods)$/i.test(f.name)),imgs=G.curFiles.filter(f=>!pdfs.includes(f)&&!xls.includes(f));
+      for(const f of pdfs){prog('Leyendo el listado de compras…',0,f.name);const {lines,pdf}=await pdfLines(f,x=>prog(null,x*.4));let r=parseListing(lines);
+        if(!r.items.length){const t=lines.join('\n');const mt=matchText(t);if(mt.length&&t.trim())r={items:mt.map(x=>({code:x.code,desc:''})),client:''};
+          else{prog('El PDF es una imagen: leyendo las páginas…',.2);const cs=await pdfPagesToCanvases(pdf);r=await ocrImages(cs,(x,tt)=>prog(tt,.2+x*.3));cs.forEach(c=>c.width=c.height=0)}}
+        cur.push(...r.items);client=client||r.client}
+      for(const f of xls){prog('Leyendo el Excel…',.3,f.name);const r=await readListFile(f);r.found.forEach(x=>cur.push({code:x.code,desc:''}))}
+      if(imgs.length){prog('Leyendo las fotos del listado…',.1);const cs=[];for(const f of imgs)cs.push(await fileToCanvas(f));const r=await ocrImages(cs,(x,t)=>prog(t,.1+x*.4));cur.push(...r.items);client=client||r.client}}
+    if(!G.name&&client){G.name=client.toUpperCase()}
+    const v=cliOf();G.cid=v?v.id:'';G.name=G.name||client.toUpperCase()||'CLIENTE';
+    G.prevKeys=new Set();
+    if(G.prevFile){prog('Leyendo el histórico anterior y sus fotos…',.5);prevRows=(await parsePrevPdf(G.prevFile,x=>prog(null,.5+x*.4))).map(prevRowToItem)}
+    else if(v&&G.usePrev){prog('Cargando el histórico guardado…',.6);prevRows=histToItems(v);prevRows.forEach(it=>G.prevKeys.add(it.hkey))}
+    prog('Combinando y buscando fotos en el catálogo…',.92);
+    const net=new Map();for(const r of cur){if(r.u==null)continue;const k=N(r.code);const e=net.get(k)||{pos:0,sum:0,code:r.code,desc:r.desc};if(r.u>0)e.pos++;e.sum+=r.u;net.set(k,e)}
+    const prevK=new Set();prevRows.forEach(it=>{[it.code,...(it.codes||[]),it.was].forEach(c=>c&&prevK.add(N(c)))});
+    const returns=[...net.entries()].filter(([k,e])=>!e.pos&&!prevK.has(k)).map(([k,e])=>e);const rk=new Set(returns.map(e=>N(e.code)));
+    cur=cur.filter(r=>!rk.has(N(r.code)));
+    const curItems=cur.map(curRowToItem);
+    if(!curItems.length&&!prevRows.length)throw new Error('No he encontrado artículos en los documentos. Revisa que sea el listado de compras o el histórico con fotos.');
+    const {items,dups}=merge(prevRows,curItems);
+    Object.assign(G,{items,dups,returns,stats:{prev:prevRows.length,cur:curItems.length,fromSaved:!G.prevFile&&!!v&&G.usePrev},filter:'all',q:'',pdf:null,saved:false,step:2});
+    prog('Listo',1);await sleep(150);G.busy=false;draw();scrollTo({top:0})
+  }catch(e){console.error(e);G.busy=false;const b=$('gPg');if(b)b.hidden=true;msg(esc((e&&e.message)||'No se ha podido leer el documento.'));if($('gGo'))$('gGo').disabled=false}
+}
+
+function counts(){return{n:G.items.filter(i=>i.origin==='new').length,p:G.items.filter(i=>i.origin==='prev').length,w:G.items.filter(i=>issues(i).length).length,d:G.dups.length}}
+function drawReview(M){
+  const c=counts(),np=G.items.filter(i=>!i.inMaster).length,nlp=G.items.filter(i=>(i.price==null||i.price==='')&&i.lp!=null).length,neq=G.items.filter(i=>i.equiv).length;
+  const notes=[];
+  if(!G.stats.prev)notes.push(`<div class="gnote">No había histórico anterior: se ha creado desde cero con el catálogo.</div>`);
+  else if(G.stats.fromSaved)notes.push(`<div class="gnote ok">Se ha partido del histórico guardado de este cliente (${G.stats.prev} productos). Los nuevos se marcan en verde.</div>`);
+  if(np)notes.push(`<div class="gnote warn"><div style="flex:1"><b>${np} artículo${np>1?'s ya no están':' ya no está'} en el catálogo actual</b>: se ${np>1?'guardan':'guarda'} con su foto y datos del histórico, sin precio de venta (salen al final del PDF). Puedes enlazarlos a un artículo del catálogo o quitarlos.</div><button class="btn sm" id="gRmOld">Quitarlos</button></div>`);
+  if(nlp)notes.push(`<div class="gnote"><div style="flex:1"><b>${nlp} artículos sin precio de catálogo</b> tienen un precio de venta en el listado del cliente. ¿Usar ese último precio?</div><button class="btn sm" id="gUseLp">Usar ese precio</button></div>`);
+  if(G.returns.length)notes.push(`<div class="gnote"><div style="flex:1"><b>${G.returns.length} devoluciones sin compra no se han incluido</b>: ${G.returns.map(e=>esc(e.code)).join(', ')}. Si quieres alguno, añádelo con «Añadir artículo».</div></div>`);
+  if(neq)notes.push(`<div class="gnote ok"><div style="flex:1"><b>${neq} artículos reconocidos con otro prefijo</b> (mismo modelo y descripción): ${G.items.filter(i=>i.equiv).map(i=>esc(i.was)+' = '+esc(i.code)).join(', ')}.</div></div>`);
+  M.innerHTML=`<a class="back" href="#/historicos">‹ Históricos</a>
+  <div class="head"><div><h1>Revisar histórico</h1><p class="sub" style="margin:0">${esc(G.name)} · ${G.items.length} artículos en el histórico</p></div></div>${steps()}
+  <div class="gstats">${[['prev','Artículos anteriores',c.p,''],['new','Artículos nuevos',c.n?'+'+c.n:0,'g'],['dup','Duplicados eliminados',c.d,''],['warn','Pendientes de revisar',c.w,c.w?'w':'']].map(([k,t,n,cl])=>`<button class="${cl}${G.filter===k?' on':''}" data-f="${k}"><b>${n}</b><span>${t}</span></button>`).join('')}</div>
+  ${notes.join('')}
+  ${G.dups.length?`<details class="gdup"${G.filter==='dup'?' open':''}><summary>Ver duplicados eliminados (${G.dups.length})</summary>${G.dups.map(d=>`<div>${esc(d.code)} · ${esc(d.desc||'')} <i>(${esc(d.where)})</i></div>`).join('')}</details>`:''}
+  <div class="row" style="margin:14px 0 10px"><input class="in" id="gQ" placeholder="Buscar en el histórico" value="${esc(G.q)}" style="flex:1;min-width:200px"><button class="btn" id="gAdd">${ICON.plus}Añadir artículo</button></div>
+  <div class="card list" id="gItems"></div>
+  <div class="gnum"><span>Recuadros naranjas:</span><label><input type="radio" name="gnum" value="cat"${G.numMode==='cat'?' checked':''}> Nº del catálogo (como en Pedidos)</label><label><input type="radio" name="gnum" value="seq"${G.numMode==='seq'?' checked':''}> Consecutivos (1, 2, 3…)</label></div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="gBack" style="flex:1;min-height:54px">Volver</button><button class="btn br" id="gPdf" style="flex:2;min-height:54px;font-size:17px">Confirmar y generar PDF</button></div>`;
+  qsa('.gstats [data-f]',M).forEach(b=>b.onclick=()=>{G.filter=G.filter===b.dataset.f?'all':b.dataset.f;draw()});
+  if($('gRmOld'))$('gRmOld').onclick=()=>{if(!confirm(`Se quitarán ${np} artículos que ya no están en el catálogo.`))return;G.items=G.items.filter(i=>i.inMaster);G.pdf=null;draw();toast('Artículos quitados')};
+  if($('gUseLp'))$('gUseLp').onclick=()=>{G.items.forEach(i=>{if((i.price==null||i.price==='')&&i.lp!=null){i.price=i.lp;i.priceFrom='listado'}});G.pdf=null;draw();toast('Precios del listado aplicados')};
+  $('gQ').oninput=e=>{G.q=e.target.value;drawItems()};
+  $('gAdd').onclick=()=>editItem(-1);
+  qsa('input[name=gnum]',M).forEach(r=>r.onchange=()=>{G.numMode=r.value;G.pdf=null;try{localStorage.setItem(NUMKEY,r.value)}catch(e){}});
+  $('gBack').onclick=()=>{G.step=1;draw()};
+  $('gPdf').onclick=makePdf;
+  drawItems();
+}
+function drawItems(){
+  const box=$('gItems');if(!box)return;const q=G.q.trim().toUpperCase();
+  let L=G.items.map((it,i)=>({it,i}));
+  if(G.filter==='new')L=L.filter(x=>x.it.origin==='new');else if(G.filter==='prev')L=L.filter(x=>x.it.origin==='prev');else if(G.filter==='warn')L=L.filter(x=>issues(x.it).length);
+  if(q)L=L.filter(x=>(x.it.code+' '+x.it.desc+' '+x.it.ref+' '+(x.it.num||'')).toUpperCase().includes(q));
+  box.innerHTML=L.length?L.map(({it,i})=>{const w=issues(it);return `<div class="prow grow-it" data-i="${i}"><span class="gno${it.num?'':' off'}">${it.num||'—'}</span><div class="th"><img alt="" src="${BLANK}" data-gi="${i}"></div>
+    <div style="flex:1;min-width:0"><div class="t1">${esc(it.code)}</div><div class="small muted gds">${esc(it.desc)}</div>
+    <div class="gtags">${it.origin==='new'?'<span class="gtag new">Nuevo</span>':'<span class="gtag">Anterior</span>'}${w.map(x=>`<span class="gtag ${/precio|catálogo|dudoso|Revisar/.test(x)?'e':/¿Es/.test(x)?'':'w'}">${esc(x)}</span>`).join('')}${it.was&&!it.approx?`<span class="gtag">Antes ${esc(it.was)}</span>`:''}${it.caja?`<span class="gtag">${esc(it.caja)}</span>`:''}</div></div>
+    <div class="gpr"><b>${eu(it.price)||'—'}</b><small>${esc(it.ref||'')}</small></div></div>`}).join(''):'<div class="empty small">No hay artículos en esta vista.</div>';
+  qsa('[data-gi]',box).forEach(im=>{const it=G.items[+im.dataset.gi];photoSrc(it.photo).then(u=>{if(u)im.src=u;else im.style.visibility='hidden'})});
+  qsa('[data-i]',box).forEach(r=>r.onclick=()=>editItem(+r.dataset.i));
+}
+function editItem(i){
+  const isNew=i<0;const it=isNew?{num:null,code:'',desc:'',brand:'',ref:'',caja:'',price:null,photo:null,logo:null,inMaster:false,origin:'new'}:{...G.items[i]};
+  const sg=it.sugg&&!it.inMaster&&GB.get(it.sugg);
+  const d=dialog(`<div class="dh"><h3>${isNew?'Añadir artículo':(it.num?'Nº '+it.num:'Artículo sin número de catálogo')}</h3><button class="btn sm ghost" data-close>Cancelar</button></div><div class="db">
+    <label class="f">Buscar en el catálogo (código, nº o descripción)<input class="in" id="eS" type="search" autocomplete="off" style="min-height:50px;font-size:17px"></label><div class="card list" id="eR" style="margin-top:8px;max-height:260px;overflow:auto"></div>
+    ${sg?`<div class="gnote" style="margin-top:10px"><div style="flex:1">En el catálogo hay un modelo parecido: <b>${esc(sg.code)}</b> (nº ${sg.num}) · ${esc(sg.desc)} · ${eu(sg.price)}. Compruébalo antes de enlazarlo.</div><button class="btn sm" id="eSg">Es el mismo</button></div>`:''}
+    <div class="row" style="margin:14px 0;align-items:center;flex-wrap:nowrap"><div class="gph" id="eP">sin foto</div><div style="display:grid;gap:8px;flex:1"><label class="btn sm" style="position:relative;overflow:hidden">Cambiar foto<input type="file" id="eF" accept="image/*" style="position:absolute;inset:0;opacity:0"></label>${it.num?'<button class="btn sm" id="eM">Usar foto del catálogo</button>':''}${it.photoPrev?'<button class="btn sm" id="eHp">Usar foto del histórico anterior</button>':''}<button class="btn sm" id="eX">Quitar foto</button></div></div>
+    <div class="grid g2" style="gap:10px">
+      <label class="f">Modelo<input class="in" id="eC" value="${esc(it.code)}" autocapitalize="characters"></label>
+      <label class="f">Marca<input class="in" id="eB" value="${esc(it.brand)}"></label>
+      <label class="f" style="grid-column:1/-1">Descripción<textarea class="in" id="eD" rows="2">${esc(it.desc)}</textarea></label>
+      <label class="f">Referencia<input class="in" id="eRf" value="${esc(it.ref)}" inputmode="numeric"></label>
+      <label class="f">Caja<input class="in" id="eK" value="${esc(it.caja)}" placeholder="CAJA 20"></label>
+      <label class="f">Precio de venta (€)<input class="in" id="ePr" value="${it.price!=null?String(it.price).replace('.',','):''}" inputmode="decimal"></label>
+      ${it.lp!=null?`<div class="small muted" style="align-self:end">Último precio en el listado del cliente: <b>${eu(it.lp)}</b>${it.dt?' ('+esc(it.dt)+')':''} <button class="btn sm" id="eLp">Usar</button></div>`:''}
+    </div></div>
+    <div class="df">${isNew?'':'<button class="btn" id="eDel" style="color:var(--bad);margin-right:auto">Eliminar</button>'}<button class="btn br" id="eOk">${isNew?'Añadir':'Guardar cambios'}</button></div>`);
+  let photo=it.photo,logo=it.logo,num=it.num,inMaster=it.inMaster,code0=it.code;
+  const showP=()=>photoSrc(photo).then(u=>{d.querySelector('#eP').innerHTML=u?`<img alt="" src="${u}">`:'sin foto'});showP();
+  const sIn=d.querySelector('#eS');
+  const apply=o=>{const m=fromMaster(o);num=m.num;inMaster=true;code0=m.code;d.querySelector('#eC').value=m.code;d.querySelector('#eB').value=m.brand;d.querySelector('#eD').value=m.desc;d.querySelector('#eRf').value=m.ref;d.querySelector('#eK').value=m.caja;d.querySelector('#ePr').value=m.price!=null?String(m.price).replace('.',','):'';
+    if(!photo||photo.m!=null||!it.photoEdited)photo=m.photo;if(m.logo)logo=m.logo;showP();d.querySelector('#eR').innerHTML='';sIn.value='';toast('Datos del catálogo aplicados')};
+  sIn.oninput=()=>{const P=searchProducts(sIn.value,20);d.querySelector('#eR').innerHTML=P.map(p=>`<div class="prow" data-n="${p.num}"><div class="th"><img alt="" src="${BLANK}" data-n="${p.num}" data-c="${esc(p.code)}"></div><div style="flex:1;min-width:0"><div class="t1">${esc(p.code)} <span class="pill">Nº ${p.num}</span></div><div class="small muted">${esc(descOf(p))}</div></div><b style="color:#2f5496">${eu(priceOf(p,p.code))}</b></div>`).join('');fillThumbs(d.querySelector('#eR'));
+    qsa('[data-n].prow',d).forEach(r=>r.onclick=()=>apply(GB.get(+r.dataset.n)))};
+  if(d.querySelector('#eSg'))d.querySelector('#eSg').onclick=()=>apply(sg);
+  d.querySelector('#eF').onchange=async e=>{const f=e.target.files[0];if(!f)return;const c=await fileToCanvas(f);photo={c:fitCanvas(c,560,400)};showP()};
+  if(d.querySelector('#eM'))d.querySelector('#eM').onclick=()=>{photo={m:num,code:d.querySelector('#eC').value.trim().toUpperCase()};showP()};
+  if(d.querySelector('#eHp'))d.querySelector('#eHp').onclick=()=>{photo=it.photoPrev;showP()};
+  d.querySelector('#eX').onclick=()=>{photo=null;showP()};
+  if(d.querySelector('#eLp'))d.querySelector('#eLp').onclick=()=>{d.querySelector('#ePr').value=String(it.lp).replace('.',',')};
+  if(d.querySelector('#eDel'))d.querySelector('#eDel').onclick=()=>{G.items.splice(i,1);G.pdf=null;d.close();draw();toast('Artículo eliminado')};
+  d.querySelector('#eOk').onclick=()=>{const code=d.querySelector('#eC').value.trim().toUpperCase();if(!code){d.querySelector('#eC').focus();return}
+    const pr=d.querySelector('#ePr').value.trim().replace(/\s|€/g,'').replace(',','.');const desc=d.querySelector('#eD').value.trim();
+    if(num){const p=BY.get(num);const codes=p?[p.code,...(p.var||[]).map(v=>v[0])]:[];if(!codes.includes(code)&&N(code)!==N(code0)){const o=findCode(code);if(o){num=o.num;inMaster=true}else{num=null;inMaster=false}}}
+    const o={...it,photoEdited:it.photoEdited||photo!==it.photo,num,inMaster,code,brand:d.querySelector('#eB').value.trim(),desc,descEdited:it.descEdited||(it.desc!==desc),ref:d.querySelector('#eRf').value.trim(),caja:d.querySelector('#eK').value.trim().toUpperCase(),price:pr===''||isNaN(+pr)?null:+pr,photo,logo,doubt:false,approx:null,sugg:inMaster?null:it.sugg,_fresh:true};
+    if(isNew){if(G.items.some(x=>itemKey(x)===itemKey(o))){toast('Ese artículo ya está en el histórico',{bad:1});return}G.items.push(o);G.items.sort((a,b)=>(a.num||1e9)-(b.num||1e9))}else G.items[i]=o;
+    G.pdf=null;d.close();draw()};
+  setTimeout(()=>(isNew?sIn:d.querySelector('#eC')).focus(),60);
+}
+const pdfName=()=>'HISTORICO_'+(flat(G.name)?norm(G.name).replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40):'CLIENTE')+'_'+iso(Date.now())+'.pdf';
+async function makePdf(){
+  if(!G.items.length){toast('No hay artículos',{bad:1});return}
+  const b=$('gPdf');b.disabled=true;const old=b.textContent;
+  try{b.textContent='Generando PDF… 0%';const H=G.items.map(toHItem);
+    const r=await buildHistPdf({name:G.name},H,{seq:G.numMode==='seq',onp:x=>{b.textContent=`Generando PDF… ${Math.round(x*100)}%`}});
+    G.pdf=r.blob;G.pdfName=r.name;G.saved=false;G.step=3;draw();scrollTo({top:0})}
+  catch(e){console.error(e);toast('No se ha podido generar el PDF: '+((e&&e.message)||e),{bad:1});b.disabled=false;b.textContent=old}}
+function drawDone(M){
+  const v=cliOf();
+  M.innerHTML=`<a class="back" href="#/historicos">‹ Históricos</a>
+  <div class="head"><div><h1>Histórico generado</h1><p class="sub" style="margin:0">${esc(G.name)} · listo para revisar, guardar y compartir.</p></div></div>${steps()}
+  <div class="card pad"><div class="row" style="align-items:center;flex-wrap:nowrap"><span class="dtype dt-hi">PDF</span><div style="flex:1;min-width:0"><div class="t1" style="font-weight:700;word-break:break-all">${esc(G.pdfName)}</div><div class="small muted">${G.items.length} artículos · ${(G.pdf.size/1048576).toFixed(1).replace('.',',')} MB · ${fdate(Date.now())}</div></div></div>
+    ${G.saved?`<div class="gnote ok" style="margin-top:14px"><div style="flex:1"><b>✓ Histórico guardado</b> en la ficha de ${esc(G.name)} y en Documentos. Los próximos pedidos lo seguirán actualizando solos.</div></div>`:`<div class="gnote warn" style="margin-top:14px">Todavía no está guardado. Pulsa «Guardar histórico» para guardarlo en la ficha del cliente (con versión anterior recuperable).</div>`}
+    <div class="grid g2" style="gap:10px;margin-top:14px">
+      <button class="btn" id="gPv" style="min-height:54px">Vista previa del PDF</button><button class="btn" id="gDl" style="min-height:54px">Descargar PDF</button>
+      <button class="btn" id="gWa" style="min-height:54px;background:#3f8a55;color:#fff;border-color:#3f8a55">Enviar por WhatsApp</button>
+      <button class="btn br" id="gSave" style="min-height:54px"${G.saved?' disabled':''}>${G.saved?'Guardado ✓':'Guardar histórico'}</button></div>
+    <div class="row" style="margin-top:14px">${G.saved&&v?`<a class="btn" href="#/cliente/${encodeURIComponent(v.id)}/historico">Ver en la ficha del cliente</a>`:''}<button class="btn" id="gEdit">Volver a la revisión</button><div class="sp"></div><button class="btn ghost" id="gAnother">Crear otro histórico</button></div></div>`;
+  $('gPv').onclick=()=>previewPdf(G.pdf,G.pdfName);
+  $('gDl').onclick=()=>shareBlob(G.pdf,G.pdfName,false);
+  $('gWa').onclick=()=>shareBlob(G.pdf,G.pdfName,true);
+  $('gSave').onclick=save;
+  $('gEdit').onclick=()=>{G.step=2;draw()};
+  $('gAnother').onclick=()=>{if(!G.saved&&!confirm('Este histórico no se ha guardado todavía. ¿Crear otro?'))return;reset();location.hash='#/generar';draw()};
+}
+async function save(){
+  const b=$('gSave');b.disabled=true;b.textContent='Guardando…';
+  try{let v=cliOf();
+    if(!v){const name=G.name.trim().toUpperCase()||'CLIENTE';const id='X:'+Date.now().toString(36);K.newcli[id]={name,at:Date.now()};rebuild();v=CMAP.get(id);logAct('Cliente nuevo · '+name,'#/cliente/'+id)}
+    G.cid=v.id;
+    const fin=new Set(G.items.map(it=>toEntry(it,0).key));const removed=[...G.prevKeys].filter(k=>!fin.has(k));
+    const n=await writeHist(v.id,G.items,removed,'Generador');
+    setWhy(v.id,`Generador: ${n?'+'+n+' modelo'+(n>1?'s':'')+' nuevo'+(n>1?'s':''):'sin modelos nuevos'}${removed.length?' · −'+removed.length+' quitado'+(removed.length>1?'s':''):''} · ${G.items.length} en total`);
+    logAct(`Histórico generado · ${v.name} (${G.items.length})`,'#/cliente/'+v.id+'/historico');
+    saveK();rebuild();recordVersions();
+    try{await saveDoc({id:'h'+Date.now().toString(36),type:'hi',cid:v.id,cli:v.name,name:G.pdfName,at:Date.now(),n:G.items.length},G.pdf)}catch(x){console.warn(x)}
+    G.saved=true;G.prevKeys=new Set(histOf(v).map(h=>h.key));toast('✓ Histórico guardado en la ficha del cliente');draw()}
+  catch(e){console.error(e);b.disabled=false;b.textContent='Guardar histórico';toast('No se ha podido guardar: '+((e&&e.message)||e),{bad:1})}}
+
+/* ============================ IMPORTAR: históricos fotográficos ya hechos ============================ */
+/* PDF con fotos → artículos del catálogo + descatalogados con su foto; si no hay filas de histórico, busca referencias */
+async function readHistPdf(f,onp){idx();let rows=[];try{rows=await parsePrevPdf(f,onp)}catch(e){rows=[]}
+  const items=rows.map(prevRowToItem).map(it=>{if(it.inMaster&&it.photoPrev){delete it.photoPrev}return it});
+  const uniq=new Map();items.forEach(it=>{const k=itemKey(it);if(!uniq.has(k))uniq.set(k,it)});return [...uniq.values()]}
+function itemsFromFound(found){idx();return found.map(x=>{const o=GB.get(x.p.num);const it=fromMaster(o);it.code=x.code;it.price=priceOf(x.p,x.code);return it})}
+/* históricos guardados en el Generador anterior (mismo dispositivo y navegador) */
+function oldDB(){return new Promise(res=>{let r;try{r=indexedDB.open('nathsiv-historicos')}catch(e){return res(null)}
+  r.onupgradeneeded=e=>{try{e.target.transaction.abort()}catch(x){}};
+  r.onsuccess=()=>{const d=r.result;if(!d.objectStoreNames.contains('clients')||!d.objectStoreNames.contains('versions')){d.close();return res(null)}res(d)};
+  r.onerror=()=>res(null);r.onblocked=()=>res(null)})}
+const oreq=(d,st,fn)=>new Promise((ok,ko)=>{try{const t=d.transaction(st,'readonly');const q=fn(t.objectStore(st));q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error)}catch(e){ko(e)}});
+async function oldClients(){const d=await oldDB();if(!d)return null;try{const L=await oreq(d,'clients',s=>s.getAll());return{d,L:(L||[]).filter(c=>c&&c.last)}}catch(e){d.close();return null}}
+async function oldBlobURL(d,ref,mw,mh){if(!ref||!ref.b)return null;try{const v=await oreq(d,'blobs',s=>s.get(ref.b));if(!v)return null;const b=v instanceof Blob?v:new Blob([v.buf],{type:v.type});const c=await fileToCanvas(b);return packCanvas(c,mw,mh)}catch(e){return null}}
+async function importOld(onp){idx();const o=await oldClients();if(!o||!o.L.length)return{nc:0,np:0};const {d,L}=o;let nc=0,np=0;
+  for(let i=0;i<L.length;i++){const c=L[i];onp&&onp(i/L.length,c.name);let ver=null;try{ver=await oreq(d,'versions',s=>s.get(c.last))}catch(e){}if(!ver||!ver.items)continue;
+    const items=[];for(const x of ver.items){let it;const o2=x.num&&GB.get(x.num)&&N(GB.get(x.num).code)===N(x.code)?GB.get(x.num):(x.inMaster?findCode(x.code):null);
+      if(o2){it=fromMaster(o2);if(x.descEdited){it.desc=x.desc;it.descEdited=true}if(x.price!=null&&x.price!==o2.price&&x.priceFrom)it.price=x.price;if(x.photoEdited&&x.photo&&x.photo.b){const ph=await oldBlobURL(d,x.photo,420,300);if(ph){it.photo=ph;it.photoEdited=true}}}
+      else{it={num:null,code:x.code,desc:x.desc||'',brand:x.brand||'',ref:x.ref||'',caja:x.caja||'',price:x.price!=null?x.price:null,photo:null,logo:null,inMaster:false};
+        if(x.photo&&x.photo.b)it.photo=await oldBlobURL(d,x.photo,420,300);else if(x.photo&&x.photo.m!=null)it.photo={m:x.photo.m};
+        if(x.logo&&x.logo.b)it.logo=await oldBlobURL(d,x.logo,360,135);else if(x.logo&&x.logo.m!=null)it.logo={m:x.logo.m}}
+      items.push(it)}
+    let v=CLI.find(z=>flat(z.name)===flat(c.name));if(!v){const id='X:'+Date.now().toString(36)+i;K.newcli[id]={name:String(c.name).toUpperCase(),at:Date.now()};rebuild();v=CMAP.get(id)}
+    const n=await writeHist(v.id,items,[],`Importado del Generador anterior (${items.length} productos, +{n})`,'pdf');nc++;np+=n;
+    if(c.pdf&&c.pdf.b){try{const pv=await oreq(d,'blobs',s=>s.get(c.pdf.b));if(pv){const b=pv instanceof Blob?pv:new Blob([pv.buf],{type:'application/pdf'});await saveDoc({id:'h'+Date.now().toString(36)+i,type:'hi',cid:v.id,cli:v.name,name:c.file||('HF '+c.name+'.pdf'),at:c.updated||Date.now(),n:items.length,orig:1},b)}}catch(e){}}
+    logAct(`Histórico importado · ${v.name} (+${n})`,'#/cliente/'+v.id+'/historico')}
+  d.close();saveK();rebuild();recordVersions();return{nc,np}}
+
+return{view,reset,readHistPdf,itemsFromFound,writeHist,oldClients,importOld,previewPdf,idx};
+})();
+function vGenerar(M){loadCat().then(()=>GEN.view(M,ROUTE[1]?decodeURIComponent(ROUTE[1]):''))}
+
 function vHistoricos(M){
-  M.innerHTML=`<div class="head"><div><h1>Históricos fotográficos</h1><p class="sub" style="margin:0">Se actualizan solos con cada pedido guardado. También puedes crearlos o completarlos con PDF y fotos.</p></div><div class="sp"></div><button class="btn" id="hcImp" style="min-height:50px">${ICON.upload}Importar históricos antiguos</button><button class="btn br" id="hcNew" style="min-height:50px">${ICON.plus}Crear histórico</button></div>
+  const autos=[];Object.entries(K.hver||{}).forEach(([cid,L])=>(L||[]).forEach(e=>{if(/^Pedido /.test(e.why||''))autos.push({cid,e})}));autos.sort((a,b)=>b.e.at-a.e.at);
+  M.innerHTML=`<div class="head"><div><h1>Históricos fotográficos</h1><p class="sub" style="margin:0">Automáticos con cada pedido y manuales con el generador, todo en la ficha de cada cliente.</p></div></div>
+  <div class="hmodes">
+    <button class="hmode" id="hmGen"><div class="ic">${ICON.plus}</div><b>Generar histórico</b><span>Listado de compras (PDF o fotos) + histórico anterior → histórico actualizado, sin duplicados.</span></button>
+    <button class="hmode" id="hmImp"><div class="ic">${ICON.upload}</div><b>Importar histórico existente</b><span>Los históricos fotográficos ya hechos, cada uno a su cliente.</span></button>
+    <button class="hmode" id="hmAuto"><div class="ic">${ICON.ped}</div><b>Actualización automática</b><span><span class="on">● Activa</span> · cada pedido confirmado añade solo los modelos nuevos.${autos[0]?' Última: '+esc((CMAP.get(autos[0].cid)||{}).name||'')+', '+fdate(autos[0].e.at)+'.':''}</span></button>
+    <button class="hmode" id="hmMan"><div class="ic">${ICON.edit}</div><b>Actualización manual</b><span>El generador sobre el histórico de un cliente, para compras que no están en Nathsiv Business.</span></button>
+  </div>
   <input class="in" id="hcq" placeholder="Buscar cliente" value="${esc(HQ)}" style="margin-bottom:14px;min-height:52px;font-size:17px"><div class="card list" id="hcl"></div>`;
+  $('hmGen').onclick=()=>{GEN.reset();location.hash='#/generar'};
+  $('hmImp').onclick=bulkImportDialog;
+  $('hmMan').onclick=()=>pickClient('¿Qué cliente quieres actualizar?',c=>{GEN.reset(c.id);location.hash='#/generar/'+encodeURIComponent(c.id)});
+  $('hmAuto').onclick=()=>{const d=dialog(`<div class="dh"><h3>Actualización automática</h3><button class="btn sm ghost" data-close>Cerrar</button></div><div class="db"><p style="margin-top:0">Está <b style="color:var(--ok)">activa</b>. Cada vez que confirmas un pedido, sus modelos nuevos se añaden al histórico fotográfico del cliente (y se crea si no tenía). No se duplica ni se borra nada, y cada cambio queda como versión recuperable.</p><h3>Últimas actualizaciones</h3><div class="card list">${autos.slice(0,30).map(({cid,e})=>`<a class="it" href="#/cliente/${encodeURIComponent(cid)}/historico" style="text-decoration:none;color:inherit"><div class="m"><div class="t1">${esc((CMAP.get(cid)||{}).name||cid)}</div><div class="t2">${esc(e.why)} · ${fdate(e.at)}</div></div></a>`).join('')||'<div class="empty small">Todavía no hay actualizaciones por pedidos.</div>'}</div></div>`)};
   const draw=()=>{const t=flat(HQ);const L=CLI.map(c=>({c,n:histOf(c).length})).filter(x=>x.n&&(!t||flat(x.c.name).includes(t))).sort((a,b)=>(b.c.last||0)-(a.c.last||0));
-    $('hcl').innerHTML=L.map(({c,n})=>`<div class="it" style="flex-wrap:wrap"><div class="m" style="min-width:200px"><div class="t1">${esc(c.name)}</div><div class="t2">${n} productos · ${c.sales.length} pedidos${c.last?' · última compra '+fdate(c.last):''}</div></div><div class="row"><button class="btn sm" data-v="${esc(c.id)}">Ver y pedir</button><button class="btn sm" data-i="${esc(c.id)}">Importar</button><button class="btn sm br" data-p="${esc(c.id)}">PDF</button></div></div>`).join('')||'<div class="empty"><b>Aún no hay históricos</b>Pulsa «Crear histórico» o confirma pedidos.</div>';
+    $('hcl').innerHTML=L.map(({c,n})=>`<div class="it" style="flex-wrap:wrap"><div class="m" style="min-width:200px"><div class="t1">${esc(c.name)}</div><div class="t2">${n} productos · ${c.sales.length} pedidos${c.last?' · última compra '+fdate(c.last):''}</div></div><div class="row"><button class="btn sm" data-v="${esc(c.id)}">Ver y pedir</button><button class="btn sm" data-g="${esc(c.id)}">Actualizar</button><button class="btn sm" data-ve="${esc(c.id)}">Versiones (${(K.hver[c.id]||[]).length})</button><button class="btn sm br" data-p="${esc(c.id)}">PDF</button></div></div>`).join('')||'<div class="empty"><b>Aún no hay históricos</b>Pulsa «Generar histórico», importa los que ya tenéis o confirma pedidos.</div>';
+    qsa('[data-g]',$('hcl')).forEach(b=>b.onclick=()=>{GEN.reset(b.dataset.g);location.hash='#/generar/'+encodeURIComponent(b.dataset.g)});
+    qsa('[data-ve]',$('hcl')).forEach(b=>b.onclick=()=>versionsDialog(CMAP.get(b.dataset.ve)));
     qsa('[data-v]',$('hcl')).forEach(b=>b.onclick=()=>location.hash='#/cliente/'+encodeURIComponent(b.dataset.v)+'/historico');
-    qsa('[data-i]',$('hcl')).forEach(b=>b.onclick=()=>importDialog(CMAP.get(b.dataset.i)));
     qsa('[data-p]',$('hcl')).forEach(b=>b.onclick=()=>histPdfDialog(CMAP.get(b.dataset.p)))};
   $('hcq').oninput=e=>{HQ=e.target.value;draw()};draw();
-  $('hcImp').onclick=bulkImportDialog;
-  $('hcNew').onclick=()=>pickClient('¿Para qué cliente?',c=>{location.hash='#/cliente/'+encodeURIComponent(c.id)+'/historico';setTimeout(()=>importOrAdd(c),300)});
 }
 function importOrAdd(v){const d=dialog(`<div class="dh"><h3>Histórico de ${esc(v.name)}</h3><button class="btn sm ghost" data-close>Cerrar</button></div><div class="db"><div class="grid" style="gap:12px">
   <button class="qk" id="ioI" style="justify-content:flex-start;min-height:64px">${ICON.upload}<span><b>Importar PDF o fotos</b><br><span class="small muted">de un histórico, pedido o albarán anterior</span></span></button>
@@ -1123,8 +1605,9 @@ function vAjustes(M){
   </div>`;
   $('aNmOk').onclick=()=>{UI.name=$('aNm').value.trim();saveUI();toast('✓ Guardado')};
   $('aQk').onclick=quickDialog;$('aSync').onclick=()=>syncRemote(true);
-  $('aBk').onclick=()=>{const b=new Blob([JSON.stringify({app:'nathsiv-business',ver:BM_VER,at:Date.now(),pedidos:PD,panel:K,ui:UI},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`Copia_Nathsiv_BM_${iso(Date.now())}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)};
-  $('aRs').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j.panel)throw new Error('No es una copia del panel');K=mergeK(K,j.panel);saveK();rebuild();render()}catch(x){toast(x.message,{bad:1})}};
+  $('aBk').onclick=async()=>{const ids=new Set();Object.values(K.hist||{}).forEach(M=>Object.values(M||{}).forEach(e=>{[e&&e.ph,e&&e.lg,e&&e.o&&e.o.ph].forEach(r=>{if(r&&r.id)ids.add(r.id)})}));const fotos={};for(const id of ids){const r=await getPhoto({id});if(r)fotos[id]=r.u}
+    const b=new Blob([JSON.stringify({app:'nathsiv-business',ver:BM_VER,at:Date.now(),pedidos:PD,panel:K,ui:UI,fotos},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`Copia_Nathsiv_BM_${iso(Date.now())}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)};
+  $('aRs').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j.panel)throw new Error('No es una copia del panel');for(const [id,u] of Object.entries(j.fotos||{})){PHM.set(id,u);await IDB.put('ph:'+id,u)}K=mergeK(K,j.panel);saveK();rebuild();render()}catch(x){toast(x.message,{bad:1})}};
 }
 
 /* ============================ ARRANQUE ============================ */
@@ -1141,7 +1624,7 @@ function vAjustes(M){
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 })();
-window.__BM={versionsDialog,recordVersions,verKeys,guessClient,PD:()=>PD,K:()=>K,UI:()=>UI,CLI:()=>CLI,ORD:()=>ORD,histOf,buildHistPdf,reorder,matchText,searchProducts};
+window.__BM={getPhoto,PHM,phQ,GEN,versionsDialog,recordVersions,verKeys,guessClient,PD:()=>PD,K:()=>K,UI:()=>UI,CLI:()=>CLI,ORD:()=>ORD,histOf,buildHistPdf,reorder,matchText,searchProducts};
 
 </script>
 </body>

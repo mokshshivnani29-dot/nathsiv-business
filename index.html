@@ -206,6 +206,7 @@ dialog::backdrop{background:rgba(42,37,31,.35);backdrop-filter:blur(2px)}
 
 /* ===================== iPhone ===================== */
 .btabs{display:none}
+.hjoin{margin:0 0 14px}.hjr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px;border:1.5px solid #9ED1AA;background:#EEF8F0;border-radius:16px;margin-bottom:8px}.hjr b{display:block;font-size:16.5px;color:#1F3A27}.hjr span{font-size:14px;color:#3d5a45}
 .btn.danger{background:#b4473a;border-color:#b4473a;color:#fff}.btn.sm.danger{background:transparent;color:var(--bad);border-color:#e3b7af}
 .opt{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;margin:0 0 10px;cursor:pointer;background:var(--paper)}.opt input{width:22px;height:22px;margin-top:2px;accent-color:var(--bronze2)}.opt b{display:block;font-size:16.5px}.opt span{font-size:14px;color:var(--muted)}
 .pck{display:flex;align-items:center;padding-right:4px}.pck[hidden]{display:none}.pck input{width:24px;height:24px;accent-color:var(--bronze2)}
@@ -323,7 +324,7 @@ tr.click{cursor:pointer}.tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
    Lee los pedidos y clientes de la app Pedidos de esta misma plataforma (pedidos.html),
    los completa con los del repositorio privado y guarda sus propios datos (fichas ampliadas, faltas).
    ===================================================================== */
-const BM_VER='2.6.0';
+const BM_VER='2.6.1';
 const PKEY='nbm_pedidos_v1',SKEY='nbm_sync_v1',KKEY='nbm_panel_v1';
 const $=id=>document.getElementById(id);
 const qsa=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -442,6 +443,11 @@ function rebuild(){
     if(to&&to.id!==id){if(moveHist(id,to.id,c.name))mv=true;return}
     if(!byName.has(flat(c.name))&&!c.merged){const v={id,c:{id,name:c.name,pob:c.pob,tel:c.tel},name:c.name,orders:[]};CMAP.set(id,v);byName.set(flat(c.name),v)}});
   if(mv)setTimeout(()=>{saveK('quiet');if(!EMBED)recordVersions()},0);
+  Object.entries(K.hist||{}).forEach(([id,M])=>{if(CMAP.has(id)||!M||!Object.values(M).some(e=>e&&!e.del))return;
+    if((K.delcli||{})[id])return; // eliminado a propósito: no vuelve a aparecer
+    const src=Object.values(K.newcli||{}).find(c=>c&&c.merged===id),x=(K.cli||{})[id]||{};
+    const name=(x.name||(src&&src.name)||(id.startsWith('N:')?id.slice(2):'Histórico importado')).toUpperCase();
+    CMAP.set(id,{id,c:{id,name},name,orders:[],orphan:1})});
   CMAP.forEach(v=>{v.orders.sort((a,b)=>(b.updated||0)-(a.updated||0));const s=v.orders.filter(isSale);v.sales=s;v.total=s.reduce((a,o)=>a+orderTotal(o),0);v.last=s.length?Math.max(...s.map(o=>o.updated||o.created)):0;v.first=s.length?Math.min(...s.map(o=>o.created||o.updated)):0});
   CMAP.forEach(v=>{const x=(K.cli||{})[v.id];if(x){['code','cif','tel','pob'].forEach(k=>{if(x[k]!=null&&x[k]!=='')v.c={...v.c,[k]:x[k]}});if(x.name){v.name=x.name;v.c={...v.c,name:x.name}}}});
   DELC=new Map();
@@ -883,7 +889,11 @@ function selBar(){
     qtyDialog(L,v,(l,dr)=>{SEL.clear();sendLines(v,l,dr,'Desde el histórico fotográfico')})};
 }
 let HF={q:'',sort:'last',edit:false};
-function histGrid(B,v,opt={}){setTimeout(()=>{const b=$('hDelH');if(b)b.onclick=async()=>{if(await confirmDel('Eliminar histórico',`<p style="margin-top:0">El histórico fotográfico de <b>${esc(v.name)}</b> irá a la papelera. Los pedidos no se tocan; los próximos pedidos empezarán un histórico nuevo.</p>`,'Eliminar')){trashHist([v.id]);render();toast('Histórico en la papelera',{action:'Deshacer',onAction:()=>{restoreHist([v.id]);render()}})}}},0);
+function histGrid(B,v,opt={}){setTimeout(()=>{const J=joinCands(v);if(J.length&&B.isConnected&&!B.querySelector('.hjoin')){const d=document.createElement('div');d.className='hjoin';
+    d.innerHTML=J.map(c=>`<div class="hjr"><div style="flex:1;min-width:220px"><b>${c.same?'Hay un histórico anterior de este cliente sin juntar':'¿Es el mismo cliente que '+esc(c.name)+'?'}</b><span>${esc(c.name)} · ${c.n} artículos${c.at?' · importado el '+fdate(c.at):''}. Se combinan sin duplicados y quitando los descatalogados.</span></div><button class="btn br" data-hj="${esc(c.id)}" style="min-height:50px">Juntar históricos</button><button class="btn ghost" data-hn="${esc(c.id)}">No es el mismo</button></div>`).join('');
+    B.prepend(d);qsa('[data-hj]',d).forEach(b=>b.onclick=async()=>{const c=J.find(x=>x.id===b.dataset.hj);if(!c.same&&!await confirmDel('Juntar históricos',`<p style="margin-top:0">Se unirá el histórico de <b>${esc(c.name)}</b> (${c.n} artículos) con el de <b>${esc(v.name)}</b>. Los nombres no son iguales: confirma que es el mismo cliente.</p>`,'Sí, juntar',{danger:false}))return;
+      b.disabled=true;b.textContent='Juntando…';const r=await histCommit(c.id,v.id);render();toast(`✓ Históricos unidos · ${r.total||histOf(CMAP.get(v.id)).length} artículos`)});
+    qsa('[data-hn]',d).forEach(b=>b.onclick=()=>{noLink(v.id,b.dataset.hn);d.remove()})}},0);setTimeout(()=>{const b=$('hDelH');if(b)b.onclick=async()=>{if(await confirmDel('Eliminar histórico',`<p style="margin-top:0">El histórico fotográfico de <b>${esc(v.name)}</b> irá a la papelera. Los pedidos no se tocan; los próximos pedidos empezarán un histórico nuevo.</p>`,'Eliminar')){trashHist([v.id]);render();toast('Histórico en la papelera',{action:'Deshacer',onAction:()=>{restoreHist([v.id]);render()}})}}},0);
   const H=histOf(v);
   B.innerHTML=`<div class="row" style="margin-bottom:12px"><input class="in" id="hq" placeholder="Buscar en el histórico" value="${esc(HF.q)}" style="flex:1;min-width:200px">
   <div class="seg" id="hs">${[['last','Recientes'],['times','Más comprados'],['num','Nº catálogo']].map(([k,t])=>`<button data-s="${k}" class="${HF.sort===k?'on':''}">${t}</button>`).join('')}</div></div>
@@ -2024,6 +2034,9 @@ function histDiff(v,prevKeys){const M=(K.hist||{})[v.id]||{};const codeOf=k=>{if
   const prev=[...prevKeys].map(codeOf),pc=new Set(prev.filter(Boolean));const H=histOf(v),ac=new Set(H.map(h=>flat(h.code)));
   return{added:[...ac].filter(c=>!pc.has(c)).length,removed:prev.filter(c=>!c||!ac.has(c)).length,total:H.length}}
 /* ---------- histórico automático al finalizar un pedido (lo llama Pedidos) ---------- */
+function joinCands(v){const f=flat(v.name),nl=((K.cli||{})[v.id]||{}).nolink||[];
+  return CLI.filter(c=>c.id!==v.id&&!c.orders.length&&!nl.includes(c.id)&&histOf(c).length&&(()=>{const g=flat(c.name);return g&&f&&(g===f||(g.length>=4&&f.length>=4&&(g.includes(f)||f.includes(g))))})())
+    .sort((a,b)=>(flat(b.name)===f)-(flat(a.name)===f)).slice(0,3).map(c=>{const M=(K.hist||{})[c.id]||{};const at=Math.max(0,...Object.values(M).map(e=>e&&e.at||0));return{id:c.id,name:c.name,n:histOf(c).length,same:flat(c.name)===f,at}})}
 function histAfterOrder(oid){readLocal();readK();rebuild();snapOrders();
   const v=CLI.find(c=>c.orders.some(o=>o.id===oid));if(!v)return null;const o=v.orders.find(o=>o.id===oid);if(!o||!isSale(o))return null;
   const list=(K.hver||{})[v.id]||[];let added,removed=0;const after=histOf(v);
@@ -2032,13 +2045,26 @@ function histAfterOrder(oid){readLocal();readK();rebuild();snapOrders();
   const created=after.length>0&&!list.length&&added===after.length;
   if(added||removed){HWHY[v.id]=created?`Histórico creado con el pedido ${o.num} (${after.length} artículos)`:`Pedido ${o.num}: ${added} modelo${added===1?'':'s'} nuevo${added===1?'':'s'}${removed?' · −'+removed+' fuera de catálogo':''}`}
   recordVersions();
-  let similar=[];if(created){const f=flat(v.name);similar=CLI.filter(c=>c.id!==v.id&&!c.orders.length&&histOf(c).length&&(()=>{const g=flat(c.name);return g.length>=4&&f.length>=4&&(g.includes(f)||f.includes(g))})()).slice(0,3).map(c=>({id:c.id,name:c.name,n:histOf(c).length}))}
+  const similar=joinCands(v);
   return{cid:v.id,name:v.name,num:o.num,created,added,removed,total:after.length,similar}}
 function mergeInto(from,to,oid){const v=CMAP.get(from),t=CMAP.get(to);if(!v||!t)return null;moveHist(from,to,v.name);if(K.newcli&&!K.newcli[from])K.newcli[from]={name:v.name,merged:to,at:Date.now()};saveK('quiet');rebuild();recordVersions();
   const r=oid?histAfterOrder(oid):null;return r?{...r,similar:[]}:{total:histOf(CMAP.get(to)).length}}
 async function histPdfFor(cid){const v=CMAP.get(cid);if(!v)throw new Error('Cliente no encontrado');const H=histOf(v);const r=await buildHistPdf(v,H,{});
   try{await saveDoc({id:'h'+Date.now().toString(36),type:'hi',cid:v.id,cli:v.name,name:r.name,at:Date.now(),n:H.length},r.blob)}catch(e){}return r}
-window.__BMAPI={ready:false,histAfterOrder,histPdfFor,mergeInto};
+function joinCounts(from,to){const c=CMAP.get(from),v=CMAP.get(to);const ok=e=>e.x?resolveX(e):resolveItem(e.n,e.code);
+  let gone=0;Object.values((K.hist||{})[from]||{}).forEach(e=>{if(e&&!e.del&&!ok(e))gone++});
+  const S=new Set();v.sales.forEach(o=>o.lines.forEach(l=>{if(!resolveItem(l.n,l.code))S.add(l.code||l.n)}));return{prev:histOf(c).length,mine:histOf(v).length,gone:gone+S.size}}
+async function histPreview(from,to){const c=CMAP.get(from),v=CMAP.get(to);if(!c||!v)throw new Error('Cliente no encontrado');const cnt=joinCounts(from,to);
+  const keep=JSON.stringify(K),hw=JSON.stringify(HWHY);let H,v2;
+  try{moveHist(from,to,c.name);rebuild();v2=CMAP.get(to);H=histOf(v2)}finally{K=JSON.parse(keep);Object.keys(HWHY).forEach(k=>delete HWHY[k]);Object.assign(HWHY,JSON.parse(hw));rebuild()}
+  const r=await buildHistPdf(v2,H,{});return{...r,...cnt,total:H.length,added:Math.max(0,H.length-cnt.prev),from:c.name}}
+async function histCommit(from,to,oid){const c=CMAP.get(from);const nm=c?c.name:'';const m=mergeInto(from,to,oid);let ok=false;try{clearTimeout(kT);ok=await pushK()}catch(e){}
+  logAct(`Históricos unidos · ${nm} → ${(CMAP.get(to)||{}).name||''}`,'#/cliente/'+to+'/historico');return{...(m||{}),merged:nm,saved:ok||!syOn()?true:false,online:syOn()}}
+function noLink(to,from){const x=K.cli[to]||{};K.cli[to]={...x,nolink:[...new Set([...(x.nolink||[]),from])],at:Date.now()};saveK('quiet')}
+async function pdfPages(blob,cb,w=900){const L=await pdfjs();const doc=await L.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;
+  for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);const vp0=pg.getViewport({scale:1});const vp=pg.getViewport({scale:w/vp0.width});const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+    await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;if(cb(cv.toDataURL('image/jpeg',.82),i,doc.numPages)===false)break}return doc.numPages}
+window.__BMAPI={ready:false,histAfterOrder,histPdfFor,mergeInto,histPreview,histCommit,noLink,pdfPages};
 window.__BM={costOf,loadCostRule,orderProfit,lineProfit,snapOrders,histDiff,resolveItem,PHM,phQ,GEN,versionsDialog,recordVersions,verKeys,guessClient,PD:()=>PD,K:()=>K,UI:()=>UI,CLI:()=>CLI,ORD:()=>ORD,histOf,buildHistPdf,reorder,matchText,searchProducts};
 
 </script>

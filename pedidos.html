@@ -389,7 +389,15 @@ dialog::backdrop{background:rgba(9,15,35,.55);backdrop-filter:blur(2px)}
 .bmsearch{display:inline-grid;place-items:center;width:36px;height:36px;margin-left:8px;border-radius:50%;background:rgba(255,255,255,.14);color:inherit;text-decoration:none}
 .bmh{flex-direction:column;align-items:stretch}.bmh.wait{display:flex;gap:10px;align-items:center;background:#F3F6FA;border:1px solid #D5DEEA;color:#3A4A60;border-radius:12px;padding:11px 14px;margin:0 0 12px;font-weight:600}
 .bmhb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bmhb .btn{min-height:46px;justify-content:center}.bmhb .btn.wa{background:#25A35A;border-color:#25A35A;color:#fff}.bmhb svg{width:18px;height:18px}
-.bmst{font-weight:500;color:#2F6B40;word-break:break-all}.bmsim{background:#fff;border:1px solid #9ED1AA;border-radius:10px;padding:10px 12px;color:#1F3A27;font-size:14px}
+.bmst{font-weight:500;color:#2F6B40;word-break:break-all}.bmjoin{background:#EEF8F0;border:2px solid #4E9A63;border-radius:16px;padding:14px;color:#1F3A27;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.bmjt{display:flex;gap:10px;align-items:flex-start}.bmjt svg{width:26px;height:26px;flex:none}.bmjt b{display:block;font-size:17px}.bmjt small,.bmjc small{display:block;color:#3d5a45;font-size:14px}
+.bmjc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid #9ED1AA;border-radius:12px;padding:10px 12px}.bmjc b{font-size:16px}
+.bmjoin .btn.jbig{background:#2f7d46;border-color:#2f7d46;color:#fff;font-weight:700}.bmjoin .btn.big{min-height:52px;font-size:16.5px;padding:0 20px}.bmjp{margin:0;font-size:14px;color:#3d5a45}
+.bmjk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.bmjk>div{background:#fff;border:1px solid #cfe5d5;border-radius:12px;padding:10px;text-align:center}.bmjk b{display:block;font-size:22px;color:#1F3A27}.bmjk span{font-size:12.5px;color:#56705d}.bmjk .ok b{color:#2f7d46}.bmjk .tt{border-color:#4E9A63}
+.bmpv{max-height:62vh;overflow:auto;background:#d9ddd9;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}.bmpv img{width:100%;max-width:820px;margin:0 auto;display:block;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.bmjs{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:flex-end;background:#EEF8F0;padding-top:4px}.bmjs .btn.big{flex:1;max-width:340px}
+@media (max-width:600px){.bmjk{grid-template-columns:1fr 1fr}.bmjc .btn{width:100%}}
+.bmsim{background:#fff;border:1px solid #9ED1AA;border-radius:10px;padding:10px 12px;color:#1F3A27;font-size:14px}
 .spin{width:16px;height:16px;border-radius:50%;border:2px solid #9DB0C8;border-top-color:#1F3F6E;animation:bmsp 1s linear infinite;flex:none}@keyframes bmsp{to{transform:rotate(360deg)}}
 @media(max-width:420px){.bmhb{grid-template-columns:1fr 1fr}.bmhb .btn.wa{grid-column:1/-1}}
 </style>
@@ -2446,22 +2454,44 @@ window.__BMHIST=async(o,box)=>{
   let r;try{const api=await bmApi();r=api.histAfterOrder(o.id)}catch(e){if(box.isConnected)box.innerHTML=`<div class="savefail"><b>No se ha podido actualizar el histórico ahora</b>Se actualizará solo al abrir el panel. ${esc(e.message||'')}</div>`;return}
   if(!box.isConnected)return;if(!r){box.innerHTML='';return}
   const pl=(n,a,b)=>n===1?a:b;
-  let job=null,res=null;const api=await bmApi();
+  let job=null,res=null,mode=r.similar&&r.similar.length?'ask':'done',pv=null,pick=null;const api=await bmApi();
   const pdf=()=>{if(!job)job=api.histPdfFor(r.cid).then(x=>res=x);return job};
-  const draw=()=>{const rm=r.removed||0;const title=r.created?'✓ Histórico creado correctamente':(r.added||rm)?`✓ Histórico actualizado correctamente · ${r.added} ${pl(r.added,'artículo nuevo añadido','artículos nuevos añadidos')}${rm?` · ${rm} ${pl(rm,'eliminado','eliminados')} (ya no ${pl(rm,'está','están')} en el catálogo)`:''}`:'✓ Histórico al día · no hay artículos nuevos';
-    const sub=`${esc(r.name)} · ${r.total} ${pl(r.total,'artículo','artículos')} en el histórico${r.created?'':' · versión anterior guardada'}${r.merged?' · unido con el histórico importado de '+esc(r.merged):''}`;
-    box.innerHTML=`<div class="savedok bmh"><div style="flex:1;min-width:200px"><b>${title}</b><small>${sub}</small></div>
-    ${r.similar&&r.similar.length?`<div class="bmsim">¿Es el mismo cliente que ${r.similar.map(c=>`<b>${esc(c.name)}</b> (histórico importado, ${c.n} artículos)`).join(' o ')}? Si lo es, se unen los dos históricos sin duplicar nada.<div class="row" style="gap:6px;margin-top:8px">${r.similar.map(c=>`<button class="btn sm" data-mg="${esc(c.id)}">Sí, es ${esc(c.name)}</button>`).join('')}<button class="btn sm ghost" id="bhNo">No</button></div></div>`:''}
-    <div class="bmhb"><button class="btn" id="bhV">${ICON.eye||''}Ver</button><button class="btn" id="bhD">${ICON.dl||''}Descargar</button><button class="btn wa" id="bhW">${ICON.wa}WhatsApp</button></div><small class="bmst" id="bhS">Preparando el PDF…</small></div>`;
-    const st=t=>{const e=$('bhS');if(e)e.textContent=t};
+  const outBtns=()=>`<div class="bmhb"><button class="btn" id="bhV">${ICON.eye||''}Ver</button><button class="btn" id="bhD">${ICON.dl||''}Descargar</button><button class="btn wa" id="bhW">${ICON.wa}WhatsApp</button></div><small class="bmst" id="bhS">Preparando el PDF…</small>`;
+  const bindOut=()=>{const st=t=>{const e=$('bhS');if(e)e.textContent=t};
     pdf().then(x=>st(x.name)).catch(e=>st('No se pudo preparar el PDF: '+(e.message||e)));
     const need=async()=>{if(res)return res;st('Preparando el PDF…');return await pdf()};
     $('bhV').onclick=async()=>{const x=await need();const u=URL.createObjectURL(x.blob);const w=window.open(u,'_blank');if(!w)download(x.blob,x.name)};
     $('bhD').onclick=async()=>{const x=await need();download(x.blob,x.name)};
-    $('bhW').onclick=async()=>{const x=await need();const f=new File([x.blob],x.name,{type:'application/pdf'});const k=await shareFiles([f],`Histórico fotográfico · ${r.name}`);if(k==='fail'||k==='unsupported'){download(x.blob,x.name);toast('PDF descargado: adjúntalo en WhatsApp')}};
-    qsa('[data-mg]',box).forEach(b=>b.onclick=()=>{const m=api.mergeInto(b.dataset.mg,r.cid,o.id);const nm=(r.similar.find(c=>c.id===b.dataset.mg)||{}).name||'';r.similar=[];if(m){Object.assign(r,m,{similar:[],merged:nm});r.created=false;job=null;res=null;toast('✓ Históricos unidos · '+m.total+' artículos')}draw()});
-    if($('bhNo'))$('bhNo').onclick=()=>{r.similar=[];draw()};};
-  draw()};
+    $('bhW').onclick=async()=>{const x=await need();const f=new File([x.blob],x.name,{type:'application/pdf'});const k=await shareFiles([f],`Histórico fotográfico · ${r.name}`);if(k==='fail'||k==='unsupported'){download(x.blob,x.name);toast('PDF descargado: adjúntalo en WhatsApp')}}};
+  const top=()=>{try{box.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}};
+  const draw=()=>{
+    if(mode==='ask'){const S=r.similar;
+      box.innerHTML=`<div class="bmjoin"><div class="bmjt">${ICON.his||''}<div><b>Histórico anterior encontrado</b><small>Este pedido de ${esc(r.name)} tiene ${r.total} ${pl(r.total,'artículo válido','artículos válidos')}. ${S.length>1?'Hay varios históricos guardados que pueden ser de este cliente:':'Hay un histórico guardado de este cliente:'}</small></div></div>
+        ${S.map(c=>`<div class="bmjc"><div style="flex:1;min-width:200px"><b>${esc(c.name)}</b><small>${c.n} artículos${c.at?' · importado el '+new Date(c.at).toLocaleDateString('es-ES'):''}${c.same?'':' · el nombre no es igual: confirma que es el mismo cliente'}</small></div><button class="btn jbig big" data-jn="${esc(c.id)}">Juntar históricos</button></div>`).join('')}
+        <p class="bmjp">Se combina el histórico anterior con los artículos de este pedido, sin duplicados y quitando los descatalogados. Antes de guardar verás la vista previa.</p>
+        <div class="row" style="gap:8px"><button class="btn ghost" id="bhNo">${S.length>1?'Ninguno es este cliente':'No es el mismo cliente'}</button></div></div>`;
+      qsa('[data-jn]',box).forEach(b=>b.onclick=async()=>{pick=S.find(c=>c.id===b.dataset.jn);mode='prev';pv=null;draw();top();
+        try{pv=await api.histPreview(pick.id,r.cid)}catch(e){toast('No se ha podido preparar la vista previa: '+(e.message||e),{bad:1});mode='ask';draw();return}
+        if(mode==='prev')draw()});
+      $('bhNo').onclick=()=>{r.similar.forEach(c=>api.noLink(r.cid,c.id));r.similar=[];mode='done';draw()};return}
+    if(mode==='prev'){
+      if(!pv){box.innerHTML=`<div class="bmh wait"><span class="spin"></span>Juntando con el histórico de ${esc(pick.name)} y preparando la vista previa…</div>`;return}
+      box.innerHTML=`<div class="bmjoin"><div class="bmjt"><div><b>Vista previa del histórico actualizado · ${esc(r.name)}</b><small>Todavía no se ha guardado.</small></div></div>
+        <div class="bmjk"><div><b>${pv.prev}</b><span>Histórico anterior</span></div><div class="ok"><b>+${pv.added}</b><span>Nuevos del pedido</span></div><div><b>${pv.gone?'−'+pv.gone:'0'}</b><span>Descatalogados quitados</span></div><div class="tt"><b>${pv.total}</b><span>Total</span></div></div>
+        ${pv.mine-pv.added>0?`<p class="bmjp">${pv.mine-pv.added} ${pl(pv.mine-pv.added,'artículo del pedido ya estaba','artículos del pedido ya estaban')} en el histórico anterior: no se duplica${pv.mine-pv.added>1?'n':''}.</p>`:''}
+        <div class="bmpv" id="bhPv"><div class="bmh wait"><span class="spin"></span>Cargando páginas…</div></div>
+        <div class="bmjs"><button class="btn ghost" id="bhBk">Cancelar</button><button class="btn jbig big" id="bhSv">✓ Guardar histórico</button></div></div>`;
+      const pvb=$('bhPv');let first=true;
+      api.pdfPages(pv.blob,(u,i,n)=>{if(!pvb.isConnected)return false;if(first){pvb.innerHTML='';first=false}const im=new Image();im.src=u;im.alt='Página '+i+' de '+n;pvb.appendChild(im)}).catch(()=>{pvb.innerHTML='<small>No se pudo mostrar la vista previa aquí. Puedes guardarlo y abrir el PDF.</small>'});
+      $('bhBk').onclick=()=>{mode='ask';pv=null;draw()};
+      $('bhSv').onclick=async()=>{const b=$('bhSv');b.disabled=true;b.textContent='Guardando…';
+        try{const m=await api.histCommit(pick.id,r.cid,o.id);Object.assign(r,m,{similar:[],merged:pick.name,created:false,saved:m.saved,online:m.online});job=null;res=null;mode='done';r.justJoined=true;draw();top()}
+        catch(e){b.disabled=false;b.textContent='✓ Guardar histórico';toast('No se ha podido guardar: '+(e.message||e),{bad:1})}};return}
+    const rm=r.removed||0;
+    const title=r.justJoined?'✓ Histórico guardado correctamente':r.created?'✓ Histórico creado correctamente':(r.added||rm)?`✓ Histórico actualizado correctamente · ${r.added} ${pl(r.added,'artículo nuevo añadido','artículos nuevos añadidos')}${rm?` · ${rm} ${pl(rm,'eliminado','eliminados')} (ya no ${pl(rm,'está','están')} en el catálogo)`:''}`:'✓ Histórico al día · no hay artículos nuevos';
+    const sub=`${esc(r.name)} · ${r.total} ${pl(r.total,'artículo','artículos')} en el histórico${r.created||r.justJoined?'':' · versión anterior guardada'}${r.merged?' · unido con el histórico importado de '+esc(r.merged):''}${r.justJoined?(r.online?(r.saved?' · guardado en la ficha y en la base de datos':' · guardado en la ficha; se subirá a la base de datos al volver la conexión'):' · guardado en la ficha del cliente'):''}`;
+    box.innerHTML=`<div class="savedok bmh"><div style="flex:1;min-width:200px"><b>${title}</b><small>${sub}</small></div>${outBtns()}</div>`;bindOut()};
+  draw();if(mode==='ask')top()};
 window.__BMLINK=o=>o.cust&&o.cust.id?`<div class="row" style="gap:6px"><a class="btn sm" href="./#/cliente/${encodeURIComponent(o.cust.id)}">Ficha del cliente</a><a class="btn sm" href="./#/cliente/${encodeURIComponent(o.cust.id)}/historico">Histórico fotográfico</a></div>`:'';
 setTimeout(()=>{if(window.__IMPORTED){const m=window.__IMPORTED;toast(`Importados ${m.orders} pedidos y ${m.clients} clientes de la app Pedidos (la app antigua no se ha tocado)`,{ms:6000})}},1500);setTimeout(()=>syncNow(),1200);
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}

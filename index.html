@@ -181,7 +181,7 @@ dialog::backdrop{background:rgba(42,37,31,.35);backdrop-filter:blur(2px)}
 .sync.saved i{background:var(--ok)}.sync.saved span{color:var(--ok);font-weight:700}
 .menu .it{min-height:58px}
 .menu .it svg{width:24px;height:24px;color:var(--bronze2)}
-.drop{border:2px dashed var(--line2);border-radius:16px;padding:22px;text-align:center;color:var(--muted);background:var(--paper2)}
+.drop{border:2px dashed var(--line2);border-radius:16px;padding:22px;text-align:center;color:var(--muted);background:var(--paper2)}.drop>svg{width:40px;height:40px;color:var(--bronze2);display:block;margin:0 auto}
 .prog{height:8px;border-radius:8px;background:var(--bronzeBg);overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;width:0;background:var(--bronze2);transition:width .2s}
 .tabsx{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px}.tabsx::-webkit-scrollbar{display:none}
 .tabsx button{flex:none;min-height:44px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-weight:700;color:var(--ink2);cursor:pointer}
@@ -206,6 +206,25 @@ dialog::backdrop{background:rgba(42,37,31,.35);backdrop-filter:blur(2px)}
 
 /* ===================== iPhone ===================== */
 .btabs{display:none}
+.sybar{position:fixed;top:0;left:0;right:0;height:3px;z-index:80;overflow:hidden;display:none;pointer-events:none}body.sybusy .sybar{display:block}.sybar::after{content:'';position:absolute;top:0;bottom:0;width:40%;background:var(--bronze2);animation:sybar 1.1s ease-in-out infinite}@keyframes sybar{from{left:-40%}to{left:100%}}
+.gdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3f9a5a;box-shadow:0 0 0 3px rgba(63,154,90,.18);margin-right:8px;vertical-align:middle}
+.hauto{border:1px solid #cfe3d3;background:#f1f8f2;color:#2f6b40;border-radius:999px;padding:9px 16px;font:600 14px/1 var(--sans);cursor:pointer;white-space:nowrap}
+.hbig2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:4px 0 26px}
+.hbig{display:flex;align-items:center;gap:18px;text-align:left;padding:26px 24px;min-height:128px;border-radius:24px;border:1px solid var(--line);background:var(--paper);box-shadow:var(--sh);cursor:pointer;font:inherit;color:inherit}
+.hbig:first-child{background:linear-gradient(135deg,#8a6a45,#6d5233);color:#fff;border-color:transparent}.hbig:first-child span{color:#f1e4cf}.hbig:first-child .ic{background:rgba(255,255,255,.16);color:#fff}
+.hbig .ic{width:64px;height:64px;border-radius:18px;background:var(--bronzeBg);color:var(--bronze2);display:grid;place-items:center;flex:none}.hbig .ic svg{width:34px;height:34px}
+.hbig b{display:block;font:600 23px/1.15 var(--serif);margin-bottom:5px}.hbig span{font-size:15px;color:var(--muted);line-height:1.3}
+.hmis{display:flex;align-items:center;gap:12px;margin:0 0 12px;flex-wrap:wrap}.hmis h2{font:600 24px/1.2 var(--serif);margin:0}.hmis h2 .muted{font:500 15px var(--sans)}
+.hrow{flex-wrap:wrap;gap:12px;padding:14px 16px}.hrow .m{min-width:220px;flex:1}.hrow .t1{font-size:18px}.hacts{display:grid;grid-template-columns:repeat(4,auto);gap:8px}.hacts .btn{min-height:48px;padding:0 16px}.hacts svg,.btn svg{width:18px;height:18px}.gbig svg{width:28px!important;height:28px!important}
+.btn.wa{background:#25A35A;border-color:#25A35A;color:#fff}.lnk{border:0;background:none;color:var(--bronze2);font:inherit;font-weight:700;padding:0;cursor:pointer;text-decoration:underline}
+.gcard{margin-bottom:14px}.gsec{display:flex;align-items:center;gap:10px;font:600 20px/1.2 var(--serif);margin-bottom:12px}.gnum1{width:30px;height:30px;border-radius:50%;background:var(--bronze2);color:#fff;display:grid;place-items:center;font:700 15px var(--sans)}
+.gups.one{grid-template-columns:1fr}.gqa{margin:14px 0 10px;padding:12px}.gseg{margin-top:4px}.gseg button{min-height:46px}
+.gstats .t b{color:var(--ink)}
+.gbar{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);margin-top:10px;z-index:5}
+.gdone{text-align:center;padding:30px 20px 10px}.gdone h1{margin:12px 0 8px}.gdone p{font-size:17px}.gdone .g{color:var(--ok);font-weight:700}.gdone .w{color:#b7791f;font-weight:700}
+.gok{width:84px;height:84px;border-radius:50%;background:var(--okBg);color:var(--ok);display:grid;place-items:center;font-size:46px;margin:0 auto;font-weight:700}
+.gfin{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:880px;margin:22px auto 0}.gbig{min-height:84px;font-size:19px;flex-direction:column;gap:6px;border-radius:20px;text-decoration:none;justify-content:center}.gbig svg{width:28px;height:28px}
+@media(max-width:700px){.gbar{bottom:calc(64px + env(safe-area-inset-bottom));padding-bottom:10px}.hbig2{grid-template-columns:1fr;gap:10px}.hbig{min-height:96px;padding:18px}.hbig b{font-size:19px}.hbig .ic{width:52px;height:52px}.hacts{grid-template-columns:1fr 1fr;width:100%}.gfin{grid-template-columns:1fr}.hauto{font-size:12.5px;padding:7px 12px}}
 .plock{display:inline-block;font:800 10px/1 var(--sans);letter-spacing:.8px;padding:4px 7px;border-radius:6px;background:#2f2a24;color:#f3d9a6;vertical-align:middle}
 .pbox{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--paper2);padding:10px 12px}.pbox summary{cursor:pointer;font-size:14.5px;line-height:1.5}.pbox table{margin-top:8px}
 .ppend{color:#b7791f;font-weight:700}.pneg{color:var(--bad)}.kpip .v{color:#2f6b40}
@@ -278,6 +297,7 @@ tr.click{cursor:pointer}.tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
   <button class="icob" id="bMore" aria-label="Más"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
   <div class="sync" id="sync"><i></i><span>Este dispositivo</span></div>
 </header>
+<div class="sybar" aria-hidden="true"></div>
 <nav class="btabs" id="btabs">
   <a href="#/" data-r="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg>Inicio</a>
   <a href="#/clientes" data-r="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .6 3.2 2.3 3.6 5.2"/></svg>Clientes</a>
@@ -295,7 +315,7 @@ tr.click{cursor:pointer}.tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
    Lee los pedidos y clientes de la app Pedidos de esta misma plataforma (pedidos.html),
    los completa con los del repositorio privado y guarda sus propios datos (fichas ampliadas, faltas).
    ===================================================================== */
-const BM_VER='2.4.0';
+const BM_VER='2.5.0';
 const PKEY='nbm_pedidos_v1',SKEY='nbm_sync_v1',KKEY='nbm_panel_v1';
 const $=id=>document.getElementById(id);
 const qsa=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -311,7 +331,7 @@ const DAY=864e5;
 const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 function toast(t,o={}){const d=document.createElement('div');d.className='toast'+(o.bad?' bad':'');d.textContent=t;if(document.getElementById('vcart')||document.getElementById('selbar'))d.style.bottom='calc(max(18px,env(safe-area-inset-bottom)) + 84px)';document.body.appendChild(d);setTimeout(()=>d.remove(),o.ms||2800)}
 function dialog(html){const d=document.createElement('dialog');d.innerHTML=html;document.body.appendChild(d);d.addEventListener('close',()=>setTimeout(()=>d.remove(),50));qsa('[data-close]',d).forEach(b=>b.onclick=()=>d.close());d.showModal();return d}
-const ICON={
+const ICON={eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>',wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>',ref:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg>',
  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>',
  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
@@ -322,7 +342,6 @@ const ICON={
  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>',
  more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
- wa:'',
  ped:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 15h7M9 19h4"/></svg>',
  cat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg>',
  his:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg>',
@@ -458,7 +477,7 @@ async function pushPhotos(){const q=phQ();for(const id of [...q]){const u=PHM.ge
     if(!ok){try{await gh('/contents/panel/fotos/'+id+'.jpg',{method:'PUT',body:JSON.stringify({message:'Foto de histórico',content:u.split(',')[1]})})}catch(e){return}}}
   const q2=phQ();q2.splice(q2.indexOf(id),1);savePhQ(q2)}}
 let syState={st:'local',msg:'Este dispositivo',at:0};
-function syUI(){const e=$('sync');e.className='sync '+(syState.st==='saved'?'saved':syState.st==='ok'?'ok':syState.st==='err'?'err':'');e.querySelector('span').textContent=syState.msg}
+function syUI(){document.body.classList.toggle('sybusy',syState.st==='busy');const e=$('sync');e.className='sync '+(syState.st==='saved'?'saved':syState.st==='ok'?'ok':syState.st==='err'?'err':'');e.querySelector('span').textContent=syState.msg}
 let kSha=null,kT=null;
 function kSchedule(){if(!syOn())return;clearTimeout(kT);kT=setTimeout(pushK,3000)}
 function mergeK(a,b){ // por elemento: gana el más reciente
@@ -1024,8 +1043,8 @@ async function readListFile(f,onprog){ // devuelve {found:[{p,code}], text}
 }
 function bulkImportDialog(){
   const d=dialog(`<div class="dh"><h3>Importar históricos antiguos</h3><button class="btn sm ghost" data-close>Cerrar</button></div><div class="db" id="biB">
-  <p style="margin-top:0">Elige los PDF de los históricos que ya tenéis hechos (puedes elegir muchos a la vez). La app lee cada uno, reconoce el cliente y sus productos, y los guarda en su ficha. A partir de ahí se actualizan solos con cada pedido.</p>
-  <label class="drop" style="display:block;cursor:pointer">${ICON.upload}<div style="font-weight:700;color:var(--ink);margin-top:6px">Elegir PDF de históricos</div><div class="small">También Excel o fotos de listados de compras</div><input type="file" id="biF" accept="application/pdf,.xlsx,.xls,.csv,image/*" multiple hidden></label>
+  <p style="margin-top:0">Elige los PDF de los históricos que ya tenéis (varios a la vez). Se reconoce el cliente de cada uno; si ya tiene histórico, se combinan sin duplicar nada. Lo descatalogado se quita solo.</p>
+  <label class="drop" style="display:block;cursor:pointer;padding:28px">${ICON.upload}<div style="font-weight:700;color:var(--ink);margin-top:8px;font-size:18px">Elegir PDF de históricos</div><div class="small">También Excel o fotos de listados de compras</div><input type="file" id="biF" accept="application/pdf,.xlsx,.xls,.csv,image/*" multiple hidden></label>
   <div id="biOld"></div><div id="biS" class="small muted" style="margin-top:12px"></div><div class="prog" id="biPg" hidden><i></i></div></div><div class="df" id="biFt"></div>`);
   GEN.oldClients().then(o=>{if(!o||!o.L.length||!$('biOld'))return;o.d.close();$('biOld').innerHTML=`<div class="gnote" style="margin-top:14px"><div style="flex:1">En este dispositivo hay <b>${o.L.length} histórico${o.L.length>1?'s':''}</b> guardado${o.L.length>1?'s':''} en el Generador de Históricos anterior (${esc(o.L.slice(0,4).map(c=>c.name).join(', '))}${o.L.length>4?'…':''}).</div><button class="btn sm br" id="biOldGo">Traerlos aquí</button></div>`;
     $('biOldGo').onclick=async()=>{const b=$('biOldGo');b.disabled=true;$('biPg').hidden=false;const pg=$('biPg').firstElementChild;
@@ -1363,10 +1382,10 @@ async function previewPdf(blob,name){
 const NUMKEY='nbm_hist_num';
 const G={step:1,name:'',cid:'',curFiles:[],prevFile:null,usePrev:true,items:[],dups:[],returns:[],removed:[],result:null,stats:null,filter:'all',q:'',pdf:null,pdfName:'',saved:false,prevKeys:new Set(),numMode:(()=>{try{return localStorage.getItem(NUMKEY)||'cat'}catch(e){return 'cat'}})(),busy:false};
 window.__GEN=G;
-function reset(cid){Object.assign(G,{step:1,name:'',cid:'',curFiles:[],prevFile:null,usePrev:true,items:[],dups:[],returns:[],removed:[],result:null,stats:null,filter:'all',q:'',pdf:null,pdfName:'',saved:false,prevKeys:new Set(),busy:false});
+function reset(cid){Object.assign(G,{step:1,name:'',cid:'',curFiles:[],prevFile:null,usePrev:true,showPrev:false,notFound:[],manRem:0,items:[],dups:[],returns:[],removed:[],result:null,stats:null,filter:'all',q:'',pdf:null,pdfName:'',saved:false,prevKeys:new Set(),busy:false});
   if(cid){const v=CMAP.get(cid);if(v){G.cid=v.id;G.name=v.name}}}
 const cliOf=()=>{if(G.cid&&CMAP.get(G.cid)&&flat(CMAP.get(G.cid).name)===flat(G.name))return CMAP.get(G.cid);const f=flat(G.name);return f?CLI.find(c=>flat(c.name)===f)||null:null};
-const steps=()=>`<div class="gsteps">${['Documentos','Revisión','PDF'].map((t,i)=>`<span class="${G.step>=i+1?'on':''}">${i+1}. ${t}</span>`).join('<i>›</i>')}</div>`;
+const steps=()=>`<div class="gsteps">${['Cliente y documentos','Revisar cambios','Listo'].map((t,i)=>`<span class="${G.step>=i+1?'on':''}">${i+1}. ${t}</span>`).join('<i>›</i>')}</div>`;
 let ROOT=null;
 function view(M,cid){
   idx();
@@ -1377,31 +1396,38 @@ function draw(){const M=ROOT;if(!M||!M.isConnected)return;if(G.step===2)return d
 function nameFromFile(n){return n.replace(/\.pdf$/i,'').replace(/^[0-9a-f]{8}-/i,'').replace(/^HF[_ ]+/i,'').replace(/^HISTORICO[_ ]+/i,'').replace(/[_ ]+\d{2,4}[-_]\d{2}[-_]\d{2,4}.*$/,'').replace(/_?HISTORICO.*$/i,'').replace(/[_]+/g,' ').trim()}
 
 function drawUpload(M){
-  const v=cliOf(),H=v?histOf(v):[];const canPrev=!G.prevFile&&H.length;
+  const v=cliOf(),H=v?histOf(v):[];const saved=!!H.length;const canPrev=!G.prevFile&&saved;const useSaved=canPrev&&G.usePrev;
+  const lastAt=v?Math.max(((K.hver||{})[v.id]||[]).reduce((a,e)=>Math.max(a,e.at||0),0),v.last||0):0;
+  const mode=!flat(G.name)?'none':useSaved?'saved':'new';
+  const showPrev=mode!=='saved'||G.showPrev||G.prevFile;
+  const sug=!v&&flat(G.name).length>=4?(()=>{const f=flat(G.name);return CLI.filter(c=>{const g=flat(c.name);return g.length>=4&&(g.includes(f)||f.includes(g))}).slice(0,4)})():[];
+  const upCur=`<label class="drop gup${G.curFiles.length?' has':''}">${ICON.upload}<b>${mode==='saved'?'Nuevo listado de compras':'Listado de compras'}</b><span class="small">PDF, Excel o fotos · varios a la vez</span><span class="gfn">${G.curFiles.length?esc(G.curFiles.length===1?G.curFiles[0].name:G.curFiles.length+' archivos'):''}</span><input type="file" id="gCur" accept="application/pdf,image/*,.xlsx,.xls,.csv" multiple hidden></label>`;
+  const upPrev=`<label class="drop gup${G.prevFile?' has':''}">${ICON.his}<b>Histórico anterior</b><span class="small">PDF con fotos · si lo tiene</span><span class="gfn">${G.prevFile?esc(G.prevFile.name):''}</span><input type="file" id="gPrev" accept="application/pdf" hidden></label>`;
+  const goLbl=mode==='saved'?(G.curFiles.length||G.prevFile?'Actualizar histórico':'Revisar y añadir artículos a mano'):(saved?'Actualizar histórico':'Crear histórico');
   M.innerHTML=`<a class="back" href="#/historicos">‹ Históricos</a>
-  <div class="head"><div><h1>Generar histórico</h1><p class="sub" style="margin:0">Sube el listado de compras del cliente y, si lo tiene, su histórico con fotos. Se comparan, se quitan los duplicados y se completan con las fotos y los datos del catálogo maestro.</p></div></div>${steps()}
-  <div class="card pad">
-    <label class="f">Cliente<div class="row" style="flex-wrap:nowrap"><input class="in" id="gN" list="gNL" autocomplete="off" autocapitalize="characters" placeholder="Nombre del cliente (se detecta del listado)" value="${esc(G.name)}" style="flex:1;min-height:52px;font-size:17px"><button class="btn" id="gPick" style="min-height:52px">Elegir</button></div></label>
+  <div class="head"><div><h1>Crear o actualizar histórico</h1><p class="sub" style="margin:0">Elige el cliente y sube su listado de compras. Se añaden solo los modelos nuevos, con las fotos y los datos del catálogo maestro.</p></div></div>${steps()}
+  <div class="card pad gcard"><div class="gsec"><span class="gnum1">1</span>Cliente</div>
+    <div class="row" style="flex-wrap:nowrap;gap:10px"><input class="in" id="gN" list="gNL" autocomplete="off" autocapitalize="characters" placeholder="Escribe o elige el cliente" value="${esc(G.name)}" style="flex:1;min-height:58px;font-size:19px;font-weight:700"><button class="btn br" id="gPick" style="min-height:58px;padding:0 22px;font-size:16px">Elegir</button></div>
     <datalist id="gNL">${CLI.map(c=>`<option value="${esc(c.name)}">`).join('')}</datalist>
-    ${!v&&flat(G.name).length>=4?(()=>{const f=flat(G.name),L=CLI.filter(c=>{const g=flat(c.name);return g.length>=4&&(g.includes(f)||f.includes(g))}).slice(0,4);return L.length?`<div class="gnote warn"><div style="flex:1">No hay ningún cliente llamado exactamente <b>${esc(G.name)}</b>. ¿Es alguno de estos? Si no, se creará como cliente nuevo al guardar.</div>${L.map(c=>`<button class="btn sm" data-sug="${esc(c.id)}">${esc(c.name)}</button>`).join('')}</div>`:''})():''}
-    <div id="gPrevN">${canPrev?`<div class="gnote ${G.usePrev?'ok':''}"><div style="flex:1">${G.usePrev?`<b>${esc(v.name)}</b> ya tiene histórico guardado (${H.length} productos). Se usará como histórico anterior: solo se añadirá lo nuevo, sin duplicados.`:`No se usará el histórico guardado de <b>${esc(v.name)}</b> (${H.length} productos). Lo nuevo se sumará a él al guardar; no se borra nada.`}</div><button class="btn sm" id="gUse">${G.usePrev?'No usar':'Usarlo'}</button></div>`:''}</div>
-    <div class="gups">
-      <label class="drop gup${G.curFiles.length?' has':''}">${ICON.upload}<b>Listado de compras</b><span class="small">PDF o fotos del listado · varios a la vez</span><span class="gfn">${G.curFiles.length?esc(G.curFiles.length===1?G.curFiles[0].name:G.curFiles.length+' archivos'):''}</span><input type="file" id="gCur" accept="application/pdf,image/*,.xlsx,.xls,.csv" multiple hidden></label>
-      <label class="drop gup${G.prevFile?' has':''}">${ICON.his}<b>Histórico anterior</b><span class="small">PDF con fotos · opcional</span><span class="gfn">${G.prevFile?esc(G.prevFile.name):''}</span><input type="file" id="gPrev" accept="application/pdf" hidden></label>
-    </div>
-    ${G.curFiles.length||G.prevFile?'<div class="row" style="margin-top:8px"><button class="btn sm ghost" id="gClr">Quitar archivos</button></div>':''}
-    <div id="gMsg"></div><div id="gPg" hidden style="margin-top:14px"><b id="gPgT">Leyendo documentos…</b><div class="small muted" id="gPgS"></div><div class="prog"><i id="gPgB"></i></div></div>
-    <button class="btn br" id="gGo" style="width:100%;min-height:56px;font-size:17px;margin-top:16px"${G.curFiles.length||G.prevFile||(canPrev&&G.usePrev)?'':' disabled'}>Generar histórico</button>
+    ${sug.length?`<div class="gnote warn"><div style="flex:1">No hay ningún cliente llamado exactamente <b>${esc(G.name)}</b>. ¿Es alguno de estos? Si no, se creará como cliente nuevo al guardar.</div>${sug.map(c=>`<button class="btn sm" data-sug="${esc(c.id)}">${esc(c.name)}</button>`).join('')}</div>`:''}
+    <div id="gPrevN">${canPrev?`<div class="gnote ${G.usePrev?'ok':''}"><div style="flex:1">${G.usePrev?`<b>✓ ${esc(v.name)}</b> ya tiene histórico guardado: <b>${H.length} artículos</b>${lastAt?` · actualizado el ${fdate(lastAt)}`:''}. Se recupera solo: sube únicamente el nuevo listado de compras.`:`No se usará el histórico guardado de <b>${esc(v.name)}</b> (${H.length} artículos). Lo nuevo se sumará a él al guardar; no se borra nada.`}</div><button class="btn sm ghost" id="gUse">${G.usePrev?'No usar el guardado':'Usar el guardado'}</button></div>`:mode==='new'&&v?`<div class="gnote">${esc(v.name)} todavía no tiene histórico guardado. Sube su listado de compras y, si lo tiene, su histórico anterior en PDF.</div>`:mode==='new'?`<div class="gnote">Cliente nuevo: sube su listado de compras y, si lo tiene, su histórico anterior en PDF.</div>`:''}</div>
   </div>
-  <p class="small muted" style="margin-top:14px">Los pedidos confirmados ya actualizan el histórico solos. Usa el generador para compras que no están en Nathsiv Business o para rehacer un histórico.</p>`;
-  const inp=$('gN');inp.oninput=()=>{G.name=inp.value.toUpperCase();const c=cliOf();G.cid=c?c.id:'';clearTimeout(drawUpload.t);drawUpload.t=setTimeout(()=>{const pos=inp.selectionStart;const had=document.activeElement===inp;refreshPrev();if(had){inp.focus();try{inp.setSelectionRange(pos,pos)}catch(e){}}},350)};
+  <div class="card pad gcard"><div class="gsec"><span class="gnum1">2</span>Documentos</div>
+    <div class="gups${showPrev?'':' one'}">${upCur}${showPrev?upPrev:''}</div>
+    <div class="row" style="margin-top:10px">${mode==='saved'&&!showPrev?'<button class="btn sm ghost" id="gShowPrev">Tengo otro histórico anterior en PDF</button>':''}${G.curFiles.length||G.prevFile?'<button class="btn sm ghost" id="gClr">Quitar archivos</button>':''}</div>
+    <div id="gMsg"></div><div id="gPg" hidden style="margin-top:14px"><b id="gPgT">Leyendo documentos…</b><div class="small muted" id="gPgS"></div><div class="prog"><i id="gPgB"></i></div></div>
+    <button class="btn br" id="gGo" style="width:100%;min-height:62px;font-size:19px;margin-top:16px"${G.curFiles.length||G.prevFile||useSaved?'':' disabled'}>${goLbl}</button>
+  </div>
+  <p class="small muted" style="margin-top:12px"><span class="gdot"></span>Los pedidos confirmados actualizan el histórico solos. Usa esta pantalla para compras que no están en Nathsiv Business o para rehacer un histórico.</p>`;
+  const inp=$('gN');inp.oninput=()=>{G.name=inp.value.toUpperCase();const c=cliOf();G.cid=c?c.id:'';clearTimeout(drawUpload.t);drawUpload.t=setTimeout(()=>{const pos=inp.selectionStart;const had=document.activeElement===inp;refreshPrev();if(had){inp.focus();try{inp.setSelectionRange(pos,pos)}catch(e){}}},450)};
   $('gPick').onclick=()=>pickClient('¿Para qué cliente?',c=>{G.cid=c.id;G.name=c.name;G.usePrev=true;draw()});
   qsa('[data-sug]',M).forEach(b=>b.onclick=()=>{const c=CMAP.get(b.dataset.sug);if(c){G.cid=c.id;G.name=c.name;G.usePrev=true;draw()}});
   if($('gUse'))$('gUse').onclick=()=>{G.usePrev=!G.usePrev;draw()};
+  if($('gShowPrev'))$('gShowPrev').onclick=()=>{G.showPrev=true;draw()};
   if($('gClr'))$('gClr').onclick=()=>{G.curFiles=[];G.prevFile=null;draw()};
   $('gCur').onchange=async e=>{G.curFiles=[...e.target.files];draw();
     if(!G.name&&G.curFiles[0]&&/pdf$/i.test(G.curFiles[0].type||G.curFiles[0].name)){try{const {lines}=await pdfLines(G.curFiles[0]);const r=parseListing(lines);if(r.client&&!G.name){G.name=r.client.toUpperCase();const c=cliOf();G.cid=c?c.id:'';draw()}}catch(x){}}};
-  $('gPrev').onchange=e=>{G.prevFile=e.target.files[0]||null;if(G.prevFile&&!G.name){const nf=nameFromFile(G.prevFile.name);if(nf){G.name=nf.toUpperCase();const c=cliOf();G.cid=c?c.id:''}}draw()};
+  if($('gPrev'))$('gPrev').onchange=e=>{G.prevFile=e.target.files[0]||null;if(G.prevFile&&!G.name){const nf=nameFromFile(G.prevFile.name);if(nf){G.name=nf.toUpperCase();const c=cliOf();G.cid=c?c.id:''}}draw()};
   $('gGo').onclick=run;
 }
 function refreshPrev(){if(G.step!==1)return;drawUpload(ROOT)}
@@ -1432,36 +1458,51 @@ async function run(){
     cur=cur.filter(r=>!rk.has(N(r.code)));
     const curItems=cur.map(curRowToItem);
     if(!curItems.length&&!prevRows.length)throw new Error('No he encontrado artículos en los documentos. Revisa que sea el listado de compras o el histórico con fotos.');
-    const mg=merge(prevRows,curItems),dups=mg.dups,items=mg.items.filter(i=>i.inMaster&&BY.get(i.num)),removed=mg.items.filter(i=>!(i.inMaster&&BY.get(i.num)));
-    Object.assign(G,{items,dups,returns,removed,stats:{prev:prevRows.length,cur:curItems.length,fromSaved:!G.prevFile&&!!v&&G.usePrev},filter:'all',q:'',pdf:null,saved:false,step:2});
+    const mg=merge(prevRows,curItems),dups=mg.dups,ok=i=>i.inMaster&&BY.get(i.num),items=mg.items.filter(ok),bad=mg.items.filter(i=>!ok(i));
+    const removed=bad.filter(i=>i.origin==='prev'),notFound=bad.filter(i=>i.origin!=='prev');
+    // lo que estaba en el histórico guardado y ya no existe en ningún catálogo vigente (ya se comprobaron prefijos y referencias)
+    if(!G.prevFile&&v&&G.usePrev){const Mh=(K.hist||{})[v.id]||{};histPrevKeys(v).forEach(k=>{let r=null,code;if(k.startsWith('x|')){const e=Mh[k];code=e?e.code:k.slice(2);r=e?resolveX(e):null}else{const ix=k.indexOf('|');code=k.slice(ix+1);r=resolveItem(+k.slice(0,ix),code)}if(!r)removed.push({code,desc:'Estaba en el histórico guardado',origin:'prev'})})}
+    const prevAll=mg.items.filter(i=>i.origin==='prev').length+removed.filter(i=>!i.num&&i.desc==='Estaba en el histórico guardado').length;
+    const added=items.filter(i=>i.origin==='new').length;
+    Object.assign(G,{manRem:0,items,dups,returns,removed,notFound,stats:{prev:prevRows.length,prevAll,added,cur:curItems.length,fromSaved:!G.prevFile&&!!v&&G.usePrev},filter:(added||items.some(i=>issues(i).length))?'chg':'all',q:'',pdf:null,saved:false,step:2});
     prog('Listo',1);await sleep(150);G.busy=false;draw();scrollTo({top:0})
   }catch(e){console.error(e);G.busy=false;const b=$('gPg');if(b)b.hidden=true;msg(esc((e&&e.message)||'No se ha podido leer el documento.'));if($('gGo'))$('gGo').disabled=false}
 }
 
-function counts(){return{n:G.items.filter(i=>i.origin==='new').length,p:G.items.filter(i=>i.origin==='prev').length,w:G.items.filter(i=>issues(i).length).length,d:G.dups.length}}
+function counts(){return{n:G.items.filter(i=>i.origin==='new').length,p:G.items.filter(i=>i.origin==='prev').length,w:G.items.filter(i=>issues(i).length).length,d:G.dups.length,chg:G.items.filter(i=>i.origin==='new'||issues(i).length).length}}
 function drawReview(M){
-  const c=counts(),nr=G.removed.length,nlp=G.items.filter(i=>(i.price==null||i.price==='')&&i.lp!=null).length,neq=G.items.filter(i=>i.equiv).length;
+  const c=counts(),nr=G.removed.length,nlp=G.items.filter(i=>(i.price==null||i.price==='')&&i.lp!=null).length,neq=G.items.filter(i=>i.equiv).length,nf=(G.notFound||[]).length;
   const notes=[];
-  if(!G.stats.prev)notes.push(`<div class="gnote">No había histórico anterior: se ha creado desde cero con el catálogo.</div>`);
-  else if(G.stats.fromSaved)notes.push(`<div class="gnote ok">Se ha partido del histórico guardado de este cliente (${G.stats.prev} productos). Los nuevos se marcan en verde.</div>`);
-  if(nr)notes.push(`<div class="gnote warn"><div style="flex:1"><b>${nr} artículo${nr>1?'s eliminados':' eliminado'}</b> porque ya no ${nr>1?'están':'está'} en los catálogos vigentes (antes se comprobaron los cambios de prefijo y de referencia). Las fotos, números, descripciones y precios del resto son los del catálogo actual.</div></div>`);
+  if(!G.stats.prev&&!G.stats.prevAll)notes.push(`<div class="gnote">No había histórico anterior: se crea desde cero con el catálogo.</div>`);
+  if(nr)notes.push(`<div class="gnote warn"><div style="flex:1"><b>${nr} eliminado${nr>1?'s':''}</b>: ya no ${nr>1?'están':'está'} en los catálogos vigentes (antes se comprobaron los cambios de prefijo y de referencia).</div></div>`);
+  if(nf)notes.push(`<div class="gnote"><div style="flex:1"><b>${nf} código${nf>1?'s':''} del listado no ${nf>1?'están':'está'} en el catálogo</b> y no se ${nf>1?'añaden':'añade'}: ${(G.notFound||[]).slice(0,12).map(e=>esc(e.code)).join(', ')}${nf>12?'…':''}. Si alguno es un cambio de código, añádelo con su número o modelo.</div></div>`);
   if(nlp)notes.push(`<div class="gnote"><div style="flex:1"><b>${nlp} artículos sin precio de catálogo</b> tienen un precio de venta en el listado del cliente. ¿Usar ese último precio?</div><button class="btn sm" id="gUseLp">Usar ese precio</button></div>`);
-  if(G.returns.length)notes.push(`<div class="gnote"><div style="flex:1"><b>${G.returns.length} devoluciones sin compra no se han incluido</b>: ${G.returns.map(e=>esc(e.code)).join(', ')}. Si quieres alguno, añádelo con «Añadir artículo».</div></div>`);
-  if(neq)notes.push(`<div class="gnote ok"><div style="flex:1"><b>${neq} artículos reconocidos con otro prefijo</b> (mismo modelo y descripción): ${G.items.filter(i=>i.equiv).map(i=>esc(i.was)+' = '+esc(i.code)).join(', ')}.</div></div>`);
+  if(G.returns.length)notes.push(`<div class="gnote"><div style="flex:1"><b>${G.returns.length} devoluciones sin compra no se han incluido</b>: ${G.returns.map(e=>esc(e.code)).join(', ')}.</div></div>`);
+  if(neq)notes.push(`<div class="gnote ok"><div style="flex:1"><b>${neq} reconocidos con otro prefijo</b> (mismo modelo y descripción): ${G.items.filter(i=>i.equiv).map(i=>esc(i.was)+' = '+esc(i.code)).join(', ')}.</div></div>`);
+  if(c.d)notes.push(`<details class="gdup"><summary>${c.d} duplicado${c.d>1?'s':''} quitado${c.d>1?'s':''} (no se repiten)</summary>${G.dups.map(d=>`<div>${esc(d.code)} · ${esc(d.desc||'')} <i>(${esc(d.where)})</i></div>`).join('')}</details>`);
+  const S=[['prev','Anteriores',G.stats.prevAll||0,''],['new','Añadidos',c.n?'+'+c.n:0,'g'],['rem','Eliminados',nr?'−'+nr:0,nr?'w':''],['all','Total',G.items.length,'t']];
   M.innerHTML=`<a class="back" href="#/historicos">‹ Históricos</a>
-  <div class="head"><div><h1>Revisar histórico</h1><p class="sub" style="margin:0">${esc(G.name)} · ${G.items.length} artículos en el histórico</p></div></div>${steps()}
-  <div class="gstats">${[['prev','Artículos anteriores',c.p,''],['new','Artículos nuevos',c.n?'+'+c.n:0,'g'],['rem','Eliminados (fuera de catálogo)',nr?'−'+nr:0,nr?'w':''],['dup','Duplicados eliminados',c.d,'']].map(([k,t,n,cl])=>`<button class="${cl}${G.filter===k?' on':''}" data-f="${k}"><b>${n}</b><span>${t}</span></button>`).join('')}</div>
+  <div class="head"><div><h1>Revisar cambios</h1><p class="sub" style="margin:0">${esc(G.name)} · comprueba lo nuevo y guarda. No hace falta revisar todo el histórico.</p></div></div>${steps()}
+  <div class="gstats">${S.map(([k,t,n,cl])=>`<button class="${cl}${G.filter===k?' on':''}" data-f="${k}"><b>${n}</b><span>${t}</span></button>`).join('')}</div>
   ${notes.join('')}
-  ${nr?`<details class="gdup"${G.filter==='rem'?' open':''}><summary>Ver eliminados por no estar en el catálogo (${nr})</summary>${G.removed.map(d=>`<div>${esc(d.code)} · ${esc(d.desc||'')}</div>`).join('')}</details>`:''}
-  ${G.dups.length?`<details class="gdup"${G.filter==='dup'?' open':''}><summary>Ver duplicados eliminados (${G.dups.length})</summary>${G.dups.map(d=>`<div>${esc(d.code)} · ${esc(d.desc||'')} <i>(${esc(d.where)})</i></div>`).join('')}</details>`:''}
-  <div class="row" style="margin:14px 0 10px"><input class="in" id="gQ" placeholder="Buscar en el histórico" value="${esc(G.q)}" style="flex:1;min-width:200px"><button class="btn" id="gAdd">${ICON.plus}Añadir artículo</button></div>
+  ${nr?`<details class="gdup"${G.filter==='rem'?' open':''}><summary>Ver los eliminados (${nr})</summary>${G.removed.map(d=>`<div>${esc(d.code)} · ${esc(d.desc||'')}</div>`).join('')}</details>`:''}
+  <div class="gqa card pad"><div class="row" style="flex-wrap:nowrap;gap:8px"><input class="in" id="gQa" placeholder="Añadir por número o modelo (ej. 2144 o FM-CLAGRA)" autocomplete="off" autocapitalize="characters" style="flex:1;min-height:54px;font-size:17px"><button class="btn br" id="gQaB" style="min-height:54px">${ICON.plus}Añadir</button><button class="btn" id="gAdd" style="min-height:54px">Buscar</button></div><div class="small muted" id="gQaM" style="margin-top:6px"></div></div>
+  <div class="seg gseg"><button data-f="chg" class="${G.filter==='chg'?'on':''}">Cambios y avisos (${c.chg})</button><button data-f="all" class="${G.filter==='all'?'on':''}">Todos (${G.items.length})</button></div>
+  <div class="row" style="margin:10px 0"><input class="in" id="gQ" placeholder="Buscar en el histórico" value="${esc(G.q)}" style="flex:1;min-width:200px;min-height:50px"></div>
   <div class="card list" id="gItems"></div>
   <div class="gnum"><span>Recuadros naranjas:</span><label><input type="radio" name="gnum" value="cat"${G.numMode==='cat'?' checked':''}> Nº del catálogo (como en Pedidos)</label><label><input type="radio" name="gnum" value="seq"${G.numMode==='seq'?' checked':''}> Consecutivos (1, 2, 3…)</label></div>
-  <div class="row" style="margin-top:14px"><button class="btn" id="gBack" style="flex:1;min-height:54px">Volver</button><button class="btn br" id="gPdf" style="flex:2;min-height:54px;font-size:17px">Confirmar y generar PDF</button></div>`;
-  qsa('.gstats [data-f]',M).forEach(b=>b.onclick=()=>{const f=b.dataset.f;G.filter=G.filter===f?'all':f;draw()});
+  <div class="gbar"><button class="btn" id="gBack" style="min-height:60px">Volver</button><button class="btn br" id="gPdf" style="flex:1;min-height:60px;font-size:19px">✓ Guardar histórico</button></div>`;
+  qsa('.gstats [data-f],.gseg [data-f]',M).forEach(b=>b.onclick=()=>{G.filter=b.dataset.f;draw()});
   if($('gUseLp'))$('gUseLp').onclick=()=>{G.items.forEach(i=>{if((i.price==null||i.price==='')&&i.lp!=null){i.price=i.lp;i.priceFrom='listado'}});G.pdf=null;draw();toast('Precios del listado aplicados')};
   $('gQ').oninput=e=>{G.q=e.target.value;drawItems()};
   $('gAdd').onclick=()=>editItem(-1);
+  const qa=()=>{const t=$('gQa').value.trim();if(!t)return;let o=null;if(/^\d{1,5}$/.test(t))o=GB.get(+t)||null;if(!o)o=findCode(t);
+    if(!o){const P=searchProducts(t,1);if(P[0]&&N(P[0].code)===N(t))o=GB.get(P[0].num)}
+    if(!o){$('gQaM').innerHTML=`No encuentro «${esc(t)}» en el catálogo. Pulsa «Buscar» para buscar por descripción.`;return}
+    const it=fromMaster(o);it.origin='new';it._fresh=true;
+    if(G.items.some(x=>itemKey(x)===itemKey(it)||N(x.code)===N(it.code))){$('gQaM').innerHTML=`<b>${esc(it.code)}</b> ya está en el histórico.`;return}
+    G.items.push(it);G.items.sort((a,b)=>(a.num||1e9)-(b.num||1e9));G.pdf=null;G.filter='chg';draw();toast('✓ Añadido '+it.code)};
+  $('gQaB').onclick=qa;$('gQa').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();qa()}};
   qsa('input[name=gnum]',M).forEach(r=>r.onchange=()=>{G.numMode=r.value;G.pdf=null;try{localStorage.setItem(NUMKEY,r.value)}catch(e){}});
   $('gBack').onclick=()=>{G.step=1;draw()};
   $('gPdf').onclick=makePdf;
@@ -1470,12 +1511,12 @@ function drawReview(M){
 function drawItems(){
   const box=$('gItems');if(!box)return;const q=G.q.trim().toUpperCase();
   let L=G.items.map((it,i)=>({it,i}));
-  if(G.filter==='new')L=L.filter(x=>x.it.origin==='new');else if(G.filter==='prev')L=L.filter(x=>x.it.origin==='prev');else if(G.filter==='warn')L=L.filter(x=>issues(x.it).length);else if(G.filter==='rem'||G.filter==='dup')L=[];
+  if(G.filter==='new')L=L.filter(x=>x.it.origin==='new');else if(G.filter==='prev')L=L.filter(x=>x.it.origin==='prev');else if(G.filter==='chg')L=L.filter(x=>x.it.origin==='new'||issues(x.it).length);else if(G.filter==='warn')L=L.filter(x=>issues(x.it).length);else if(G.filter==='rem'||G.filter==='dup')L=[];
   if(q)L=L.filter(x=>(x.it.code+' '+x.it.desc+' '+x.it.ref+' '+(x.it.num||'')).toUpperCase().includes(q));
   box.innerHTML=L.length?L.map(({it,i})=>{const w=issues(it);return `<div class="prow grow-it" data-i="${i}"><span class="gno${it.num?'':' off'}">${it.num||'—'}</span><div class="th"><img alt="" src="${BLANK}" data-gi="${i}"></div>
     <div style="flex:1;min-width:0"><div class="t1">${esc(it.code)}</div><div class="small muted gds">${esc(it.desc)}</div>
     <div class="gtags">${it.origin==='new'?'<span class="gtag new">Nuevo</span>':'<span class="gtag">Anterior</span>'}${w.map(x=>`<span class="gtag ${/precio|catálogo|dudoso|Revisar/.test(x)?'e':/¿Es/.test(x)?'':'w'}">${esc(x)}</span>`).join('')}${it.was&&!it.approx?`<span class="gtag">Antes ${esc(it.was)}</span>`:''}${it.caja?`<span class="gtag">${esc(it.caja)}</span>`:''}</div></div>
-    <div class="gpr"><b>${eu(it.price)||'—'}</b><small>${esc(it.ref||'')}</small></div></div>`}).join(''):'<div class="empty small">No hay artículos en esta vista.</div>';
+    <div class="gpr"><b>${eu(it.price)||'—'}</b><small>${esc(it.ref||'')}</small></div></div>`}).join(''):(G.filter==='chg'?'<div class="empty small"><b>Nada que revisar</b>No hay artículos nuevos ni avisos. Puedes guardar directamente.</div>':G.filter==='rem'?'<div class="empty small">Los eliminados están en la lista de arriba.</div>':'<div class="empty small">No hay artículos en esta vista.</div>');
   qsa('[data-gi]',box).forEach(im=>{const it=G.items[+im.dataset.gi];photoSrc(it.photo).then(u=>{if(u)im.src=u;else im.style.visibility='hidden'})});
   qsa('[data-i]',box).forEach(r=>r.onclick=()=>editItem(+r.dataset.i));
 }
@@ -1508,7 +1549,7 @@ function editItem(i){
   if(d.querySelector('#eM'))d.querySelector('#eM').onclick=()=>{photo={m:num,code:d.querySelector('#eC').value.trim().toUpperCase()};showP()};
   if(d.querySelector('#eHp'))d.querySelector('#eHp').onclick=()=>{photo=it.photoPrev;showP()};
   d.querySelector('#eX').onclick=()=>{photo=null;showP()};
-  if(d.querySelector('#eDel'))d.querySelector('#eDel').onclick=()=>{G.items.splice(i,1);G.pdf=null;d.close();draw();toast('Artículo eliminado')};
+  if(d.querySelector('#eDel'))d.querySelector('#eDel').onclick=()=>{if(G.items[i]&&G.items[i].origin==='prev')G.manRem=(G.manRem||0)+1;G.items.splice(i,1);G.pdf=null;d.close();draw();toast('Artículo eliminado')};
   d.querySelector('#eOk').onclick=()=>{const code=d.querySelector('#eC').value.trim().toUpperCase();if(!code){d.querySelector('#eC').focus();return}
     const desc=d.querySelector('#eD').value.trim();
     if(num){const p=BY.get(num);const codes=p?[p.code,...(p.var||[]).map(v=>v[0])]:[];if(!codes.includes(code)&&N(code)!==N(code0)){const o=findCode(code);if(o){num=o.num;inMaster=true}else{num=null;inMaster=false}}}
@@ -1524,42 +1565,42 @@ const pdfName=()=>'HISTORICO_'+(flat(G.name)?norm(G.name).replace(/[^A-Z0-9]+/g,
 async function makePdf(){
   if(!G.items.length){toast('No hay artículos',{bad:1});return}
   const b=$('gPdf');b.disabled=true;const old=b.textContent;
-  try{b.textContent='Generando PDF… 0%';const H=G.items.map(toHItem);
-    const r=await buildHistPdf({name:G.name},H,{seq:G.numMode==='seq',onp:x=>{b.textContent=`Generando PDF… ${Math.round(x*100)}%`}});
-    G.pdf=r.blob;G.pdfName=r.name;G.saved=false;G.step=3;draw();scrollTo({top:0})}
-  catch(e){console.error(e);toast('No se ha podido generar el PDF: '+((e&&e.message)||e),{bad:1});b.disabled=false;b.textContent=old}}
+  try{b.textContent='Preparando el histórico… 0%';const H=G.items.map(toHItem);
+    const r=await buildHistPdf({name:G.name},H,{seq:G.numMode==='seq',onp:x=>{b.textContent=`Preparando el histórico… ${Math.round(x*100)}%`}});
+    G.pdf=r.blob;G.pdfName=r.name;G.saved=false;b.textContent='Guardando…';
+    await save();G.step=3;draw();scrollTo({top:0})}
+  catch(e){console.error(e);toast('No se ha podido preparar el histórico: '+((e&&e.message)||e),{bad:1});b.disabled=false;b.textContent=old}}
 function drawDone(M){
-  const v=cliOf();
-  M.innerHTML=`<a class="back" href="#/historicos">‹ Históricos</a>
-  <div class="head"><div><h1>Histórico generado</h1><p class="sub" style="margin:0">${esc(G.name)} · listo para revisar, guardar y compartir.</p></div></div>${steps()}
-  <div class="card pad"><div class="row" style="align-items:center;flex-wrap:nowrap"><span class="dtype dt-hi">PDF</span><div style="flex:1;min-width:0"><div class="t1" style="font-weight:700;word-break:break-all">${esc(G.pdfName)}</div><div class="small muted">${G.items.length} artículos · ${(G.pdf.size/1048576).toFixed(1).replace('.',',')} MB · ${fdate(Date.now())}</div></div></div>
-    ${G.saved?`<div class="gnote ok" style="margin-top:14px"><div style="flex:1"><b>✓ Histórico guardado${G.result?` · ${G.result.added} artículo${G.result.added===1?'':'s'} añadido${G.result.added===1?'':'s'} · ${G.result.removed} eliminado${G.result.removed===1?'':'s'}`:''}</b> en la ficha de ${esc(G.name)} y en Documentos. Los próximos pedidos lo seguirán actualizando solos.</div></div>`:`<div class="gnote warn" style="margin-top:14px">Todavía no está guardado. Pulsa «Guardar histórico» para guardarlo en la ficha del cliente (con versión anterior recuperable).</div>`}
-    <div class="grid g2" style="gap:10px;margin-top:14px">
-      <button class="btn" id="gPv" style="min-height:54px">Vista previa del PDF</button><button class="btn" id="gDl" style="min-height:54px">Descargar PDF</button>
-      <button class="btn" id="gWa" style="min-height:54px;background:#3f8a55;color:#fff;border-color:#3f8a55">Enviar por WhatsApp</button>
-      <button class="btn br" id="gSave" style="min-height:54px"${G.saved?' disabled':''}>${G.saved?'Guardado ✓':'Guardar histórico'}</button></div>
-    <div class="row" style="margin-top:14px">${G.saved&&v?`<a class="btn" href="#/cliente/${encodeURIComponent(v.id)}/historico">Ver en la ficha del cliente</a>`:''}<button class="btn" id="gEdit">Volver a la revisión</button><div class="sp"></div><button class="btn ghost" id="gAnother">Crear otro histórico</button></div></div>`;
+  const v=cliOf(),R0=G.result;
+  M.innerHTML=`<a class="back" href="#/historicos">‹ Históricos</a>${steps()}
+  ${G.saved?`<div class="gdone"><div class="gok">✓</div><h1>Histórico guardado correctamente</h1><p>${esc(G.name)}${R0?` · <b>${R0.total}</b> artículos · <span class="g">+${R0.added} añadido${R0.added===1?'':'s'}</span> · <span class="w">−${R0.removed} eliminado${R0.removed===1?'':'s'}</span>`:''}</p><p class="small muted" style="margin:0">Guardado en su ficha y en Documentos, con la versión anterior recuperable. Los próximos pedidos lo seguirán actualizando solos.</p></div>`
+  :`<div class="gnote bad"><div style="flex:1"><b>No se ha podido guardar.</b> El PDF está listo; vuelve a intentarlo.</div><button class="btn br" id="gSave">Reintentar guardado</button></div>`}
+  <div class="gfin">
+    ${v?`<a class="btn gbig" href="#/cliente/${encodeURIComponent(v.id)}/historico">${ICON.his}Abrir histórico</a>`:''}
+    <button class="btn gbig" id="gDl">${ICON.dl||ICON.upload}Descargar PDF</button>
+    <button class="btn gbig wa" id="gWa">${ICON.wa||''}Enviar por WhatsApp</button>
+  </div>
+  <div class="row" style="margin-top:16px;justify-content:center"><button class="btn ghost" id="gPv">Vista previa</button><button class="btn ghost" id="gEdit">Volver a la revisión</button><button class="btn ghost" id="gAnother">Crear o actualizar otro</button></div>`;
   $('gPv').onclick=()=>previewPdf(G.pdf,G.pdfName);
   $('gDl').onclick=()=>shareBlob(G.pdf,G.pdfName,false);
   $('gWa').onclick=()=>shareBlob(G.pdf,G.pdfName,true);
-  $('gSave').onclick=save;
+  if($('gSave'))$('gSave').onclick=async()=>{await save();draw()};
   $('gEdit').onclick=()=>{G.step=2;draw()};
-  $('gAnother').onclick=()=>{if(!G.saved&&!confirm('Este histórico no se ha guardado todavía. ¿Crear otro?'))return;reset();location.hash='#/generar';draw()};
+  $('gAnother').onclick=()=>{reset();location.hash='#/generar';draw()};
 }
 async function save(){
-  const b=$('gSave');b.disabled=true;b.textContent='Guardando…';
   try{let v=cliOf();
     if(!v){const name=G.name.trim().toUpperCase()||'CLIENTE';const id='X:'+Date.now().toString(36);K.newcli[id]={name,at:Date.now()};rebuild();v=CMAP.get(id);logAct('Cliente nuevo · '+name,'#/cliente/'+id)}
     G.cid=v.id;const prevKeys=histPrevKeys(v);
     const fin=new Set(G.items.map(it=>toEntry(it,0).key));const removed=[...G.prevKeys].filter(k=>!fin.has(k));
     const n=await writeHist(v.id,G.items,removed,'Generador');
     setWhy(v.id,`Generador: ${n?'+'+n+' modelo'+(n>1?'s':'')+' nuevo'+(n>1?'s':''):'sin modelos nuevos'}${removed.length?' · −'+removed.length+' quitado'+(removed.length>1?'s':''):''} · ${G.items.length} en total`);
-    logAct(`Histórico generado · ${v.name} (${G.items.length})`,'#/cliente/'+v.id+'/historico');
+    logAct(`Histórico guardado · ${v.name} (${G.items.length})`,'#/cliente/'+v.id+'/historico');
     saveK();rebuild();recordVersions();
     try{await saveDoc({id:'h'+Date.now().toString(36),type:'hi',cid:v.id,cli:v.name,name:G.pdfName,at:Date.now(),n:G.items.length},G.pdf)}catch(x){console.warn(x)}
-    const df=histDiff(CMAP.get(v.id),prevKeys);G.result=df;
-    G.saved=true;G.prevKeys=new Set(histOf(v).map(h=>h.key));toast(`✓ Histórico guardado · ${df.added} añadido${df.added===1?'':'s'} · ${df.removed} eliminado${df.removed===1?'':'s'}`);draw()}
-  catch(e){console.error(e);b.disabled=false;b.textContent='Guardar histórico';toast('No se ha podido guardar: '+((e&&e.message)||e),{bad:1})}}
+    G.result={added:G.items.filter(i=>i.origin==='new').length,removed:G.removed.length+(G.manRem||0),total:histOf(CMAP.get(v.id)).length};
+    G.saved=true;G.prevKeys=new Set(histOf(v).map(h=>h.key));toast('✓ Histórico guardado correctamente')}
+  catch(e){console.error(e);G.saved=false;toast('No se ha podido guardar: '+((e&&e.message)||e),{bad:1})}}
 
 /* ============================ IMPORTAR: históricos fotográficos ya hechos ============================ */
 /* PDF con fotos → artículos del catálogo + descatalogados con su foto; si no hay filas de histórico, busca referencias */
@@ -1593,28 +1634,53 @@ return{view,reset,readHistPdf,itemsFromFound,writeHist,oldClients,importOld,prev
 })();
 function vGenerar(M){loadCat().then(()=>GEN.view(M,ROUTE[1]?decodeURIComponent(ROUTE[1]):''))}
 
+function histLastAt(c){return Math.max(((K.hver||{})[c.id]||[]).reduce((a,e)=>Math.max(a,e.at||0),0),c.last||0)}
 function vHistoricos(M){
   const autos=[];Object.entries(K.hver||{}).forEach(([cid,L])=>(L||[]).forEach(e=>{if(/^Pedido /.test(e.why||''))autos.push({cid,e})}));autos.sort((a,b)=>b.e.at-a.e.at);
-  M.innerHTML=`<div class="head"><div><h1>Históricos fotográficos</h1><p class="sub" style="margin:0">Automáticos con cada pedido y manuales con el generador, todo en la ficha de cada cliente.</p></div></div>
-  <div class="hmodes">
-    <button class="hmode" id="hmGen"><div class="ic">${ICON.plus}</div><b>Generar histórico</b><span>Listado de compras (PDF o fotos) + histórico anterior → histórico actualizado, sin duplicados.</span></button>
-    <button class="hmode" id="hmImp"><div class="ic">${ICON.upload}</div><b>Importar histórico existente</b><span>Los históricos fotográficos ya hechos, cada uno a su cliente.</span></button>
-    <button class="hmode" id="hmAuto"><div class="ic">${ICON.ped}</div><b>Actualización automática</b><span><span class="on">● Activa</span> · cada pedido confirmado añade solo los modelos nuevos.${autos[0]?' Última: '+esc((CMAP.get(autos[0].cid)||{}).name||'')+', '+fdate(autos[0].e.at)+'.':''}</span></button>
-    <button class="hmode" id="hmMan"><div class="ic">${ICON.edit}</div><b>Actualización manual</b><span>El generador sobre el histórico de un cliente, para compras que no están en Nathsiv Business.</span></button>
+  M.innerHTML=`<div class="head"><div><h1>Históricos fotográficos</h1></div><div class="sp"></div><button class="hauto" id="hmAuto" title="Actualización automática"><span class="gdot"></span>Actualización automática activa</button></div>
+  <div class="hbig2">
+    <button class="hbig" id="hmGen"><div class="ic">${ICON.his}</div><div><b>Crear o actualizar histórico</b><span>Elige el cliente y sube su listado de compras</span></div></button>
+    <button class="hbig" id="hmImp"><div class="ic">${ICON.upload}</div><div><b>Importar históricos existentes</b><span>Varios PDF a la vez, cada uno a su cliente</span></div></button>
   </div>
-  <input class="in" id="hcq" placeholder="Buscar cliente" value="${esc(HQ)}" style="margin-bottom:14px;min-height:52px;font-size:17px"><div class="card list" id="hcl"></div>`;
+  <div class="hmis"><h2>Mis históricos <span class="muted" id="hcn"></span></h2><div class="sp"></div><button class="btn" id="hmSync" style="min-height:48px">${ICON.ref||''}Sincronizar con los catálogos</button></div>
+  <input class="in" id="hcq" placeholder="Buscar cliente" value="${esc(HQ)}" style="margin-bottom:14px;min-height:56px;font-size:18px"><div class="card list" id="hcl"></div>`;
   $('hmGen').onclick=()=>{GEN.reset();location.hash='#/generar'};
   $('hmImp').onclick=bulkImportDialog;
-  $('hmMan').onclick=()=>pickClient('¿Qué cliente quieres actualizar?',c=>{GEN.reset(c.id);location.hash='#/generar/'+encodeURIComponent(c.id)});
-  $('hmAuto').onclick=()=>{const d=dialog(`<div class="dh"><h3>Actualización automática</h3><button class="btn sm ghost" data-close>Cerrar</button></div><div class="db"><p style="margin-top:0">Está <b style="color:var(--ok)">activa</b>. Cada vez que confirmas un pedido, sus modelos nuevos se añaden al histórico fotográfico del cliente (y se crea si no tenía). No se duplica ni se borra nada, y cada cambio queda como versión recuperable.</p><h3>Últimas actualizaciones</h3><div class="card list">${autos.slice(0,30).map(({cid,e})=>`<a class="it" href="#/cliente/${encodeURIComponent(cid)}/historico" style="text-decoration:none;color:inherit"><div class="m"><div class="t1">${esc((CMAP.get(cid)||{}).name||cid)}</div><div class="t2">${esc(e.why)} · ${fdate(e.at)}</div></div></a>`).join('')||'<div class="empty small">Todavía no hay actualizaciones por pedidos.</div>'}</div></div>`)};
-  const draw=()=>{const t=flat(HQ);const L=CLI.map(c=>({c,n:histOf(c).length})).filter(x=>x.n&&(!t||flat(x.c.name).includes(t))).sort((a,b)=>(b.c.last||0)-(a.c.last||0));
-    $('hcl').innerHTML=L.map(({c,n})=>`<div class="it" style="flex-wrap:wrap"><div class="m" style="min-width:200px"><div class="t1">${esc(c.name)}</div><div class="t2">${n} productos · ${c.sales.length} pedidos${c.last?' · última compra '+fdate(c.last):''}</div></div><div class="row"><button class="btn sm" data-v="${esc(c.id)}">Ver y pedir</button><button class="btn sm" data-g="${esc(c.id)}">Actualizar</button><button class="btn sm" data-ve="${esc(c.id)}">Versiones (${(K.hver[c.id]||[]).length})</button><button class="btn sm br" data-p="${esc(c.id)}">PDF</button></div></div>`).join('')||'<div class="empty"><b>Aún no hay históricos</b>Pulsa «Generar histórico», importa los que ya tenéis o confirma pedidos.</div>';
+  $('hmSync').onclick=syncAllHist;
+  $('hmAuto').onclick=()=>{dialog(`<div class="dh"><h3>Actualización automática</h3><button class="btn sm ghost" data-close>Cerrar</button></div><div class="db"><p style="margin-top:0"><span class="gdot"></span>Está <b style="color:var(--ok)">activa</b>. Cada vez que confirmas un pedido, sus modelos nuevos se añaden al histórico fotográfico del cliente (y se crea si no tenía), y lo descatalogado se quita. Nada se duplica y cada cambio queda como versión recuperable.</p><h3>Últimas actualizaciones</h3><div class="card list">${autos.slice(0,30).map(({cid,e})=>`<a class="it" href="#/cliente/${encodeURIComponent(cid)}/historico" style="text-decoration:none;color:inherit"><div class="m"><div class="t1">${esc((CMAP.get(cid)||{}).name||cid)}</div><div class="t2">${esc(e.why)} · ${fdate(e.at)}</div></div></a>`).join('')||'<div class="empty small">Todavía no hay actualizaciones por pedidos.</div>'}</div></div>`)};
+  const draw=()=>{const t=flat(HQ);const all=CLI.map(c=>({c,n:histOf(c).length,at:histLastAt(c)})).filter(x=>x.n);const L=all.filter(x=>!t||flat(x.c.name).includes(t)).sort((a,b)=>b.at-a.at);
+    $('hcn').textContent=all.length?'· '+all.length+' cliente'+(all.length>1?'s':''):'';
+    $('hcl').innerHTML=L.map(({c,n,at})=>`<div class="it hrow"><div class="m click" data-v="${esc(c.id)}"><div class="t1">${esc(c.name)}</div><div class="t2"><b>${n}</b> artículo${n===1?'':'s'}${at?' · actualizado el '+fdate(at):''}${(K.hver[c.id]||[]).length>1?` · <button class="lnk" data-ve="${esc(c.id)}">${(K.hver[c.id]||[]).length} versiones</button>`:''}</div></div>
+      <div class="hacts"><button class="btn" data-v="${esc(c.id)}">${ICON.eye||''}Abrir</button><button class="btn" data-g="${esc(c.id)}">${ICON.edit||''}Actualizar</button><button class="btn" data-p="${esc(c.id)}">${ICON.dl||''}PDF</button><button class="btn wa" data-w="${esc(c.id)}">${ICON.wa||''}WhatsApp</button></div></div>`).join('')||(all.length?'<div class="empty small">Ningún cliente con ese nombre.</div>':'<div class="empty"><b>Aún no hay históricos</b>Pulsa «Crear o actualizar histórico», importa los que ya tenéis o confirma un pedido.</div>');
     qsa('[data-g]',$('hcl')).forEach(b=>b.onclick=()=>{GEN.reset(b.dataset.g);location.hash='#/generar/'+encodeURIComponent(b.dataset.g)});
-    qsa('[data-ve]',$('hcl')).forEach(b=>b.onclick=()=>versionsDialog(CMAP.get(b.dataset.ve)));
-    qsa('[data-v]',$('hcl')).forEach(b=>b.onclick=()=>location.hash='#/cliente/'+encodeURIComponent(b.dataset.v)+'/historico');
-    qsa('[data-p]',$('hcl')).forEach(b=>b.onclick=()=>histPdfDialog(CMAP.get(b.dataset.p)))};
+    qsa('[data-ve]',$('hcl')).forEach(b=>b.onclick=e=>{e.stopPropagation();versionsDialog(CMAP.get(b.dataset.ve))});
+    qsa('[data-v]',$('hcl')).forEach(b=>b.onclick=e=>{if(e.target.closest('[data-ve]'))return;location.hash='#/cliente/'+encodeURIComponent(b.dataset.v)+'/historico'});
+    qsa('[data-p]',$('hcl')).forEach(b=>b.onclick=()=>quickHistPdf(CMAP.get(b.dataset.p),false));
+    qsa('[data-w]',$('hcl')).forEach(b=>b.onclick=()=>quickHistPdf(CMAP.get(b.dataset.w),true))};
   $('hcq').oninput=e=>{HQ=e.target.value;draw()};draw();
 }
+/* PDF completo en un paso: se prepara y un toque lo descarga o lo envía (iPad necesita el toque para compartir) */
+function quickHistPdf(v,wa){if(!v)return;const d=dialog(`<div class="dh"><h3>${wa?'Enviar por WhatsApp':'Descargar PDF'} · ${esc(v.name)}</h3><button class="btn sm ghost" data-close>Cerrar</button></div>
+  <div class="db"><p id="qhS" style="margin-top:0">Preparando el histórico fotográfico…</p><div class="prog"><i id="qhB"></i></div><p class="small muted" style="margin-bottom:0"><button class="lnk" id="qhO">Más opciones (por fechas, por pedidos, sin precios)</button></p></div>
+  <div class="df"><button class="btn br${wa?' wa':''}" id="qhGo" disabled style="flex:1;min-height:58px;font-size:18px">${wa?(ICON.wa||'')+'Enviar por WhatsApp':(ICON.dl||'')+'Descargar PDF'}</button></div>`);
+  let res=null;$('qhO').onclick=()=>{d.close();histPdfDialog(v)};
+  buildHistPdf(v,histOf(v),{onp:x=>{const b=$('qhB');if(b)b.style.width=Math.round(x*100)+'%'}}).then(r=>{res=r;if(!$('qhS'))return;$('qhS').innerHTML=`<b>✓ Listo:</b> ${esc(r.name)} · ${histOf(v).length} artículos`;$('qhGo').disabled=false;
+    saveDoc({id:'h'+Date.now().toString(36),type:'hi',cid:v.id,cli:v.name,name:r.name,at:Date.now(),n:histOf(v).length},r.blob).catch(()=>{})}).catch(e=>{if($('qhS'))$('qhS').textContent='No se ha podido preparar el PDF: '+(e.message||e)});
+  $('qhGo').onclick=()=>{if(res)shareBlob(res.blob,res.name,wa)}}
+/* sincroniza todos los históricos con los catálogos vigentes y los sube a la base de datos */
+async function syncAllHist(){
+  const L=CLI.filter(c=>histOf(c).length);
+  const d=dialog(`<div class="dh"><h3>Sincronizar con los catálogos</h3><button class="btn sm ghost" data-close>Cerrar</button></div><div class="db"><p id="saS" style="margin-top:0">Revisando ${L.length} históricos…</p><div class="prog"><i id="saB"></i></div><div id="saR"></div></div>`);
+  let tA=0,tR=0,ch=0;
+  for(let i=0;i<L.length;i++){const c=L[i];const b=$('saB');if(b)b.style.width=Math.round((i+1)/L.length*80)+'%';if($('saS'))$('saS').textContent=`Revisando ${c.name} (${i+1} de ${L.length})…`;
+    const list=(K.hver||{})[c.id]||[];if(list.length){const df=histDiff(c,verKeys(list,list.length-1));if(df.added||df.removed){tA+=df.added;tR+=df.removed;ch++;HWHY[c.id]=`Sincronizado con los catálogos${df.added?' · +'+df.added:''}${df.removed?' · −'+df.removed+' descatalogado'+(df.removed>1?'s':''):''}`}}
+    if(i%5===4)await new Promise(r=>setTimeout(r,0))}
+  recordVersions();
+  if(syOn()){if($('saS'))$('saS').textContent='Guardando en la base de datos…';try{await syncRemote(true)}catch(e){}}
+  if($('saB'))$('saB').style.width='100%';
+  if($('saS'))$('saS').innerHTML=`<b style="color:var(--ok)">✓ Históricos sincronizados</b>`;
+  if($('saR'))$('saR').innerHTML=`<p style="margin:12px 0 0">${L.length} histórico${L.length===1?'':'s'} revisado${L.length===1?'':'s'} · ${ch} actualizado${ch===1?'':'s'} · <b>${tR}</b> artículo${tR===1?'':'s'} descatalogado${tR===1?'':'s'} quitado${tR===1?'':'s'}${tA?' · '+tA+' añadido'+(tA===1?'':'s'):''}. Fotos, números, descripciones y precios ya son los del catálogo actual.</p>`;
+  render()}
 function importOrAdd(v){const d=dialog(`<div class="dh"><h3>Histórico de ${esc(v.name)}</h3><button class="btn sm ghost" data-close>Cerrar</button></div><div class="db"><div class="grid" style="gap:12px">
   <button class="qk" id="ioI" style="justify-content:flex-start;min-height:64px">${ICON.upload}<span><b>Importar PDF o fotos</b><br><span class="small muted">de un histórico, pedido o albarán anterior</span></span></button>
   <button class="qk" id="ioA" style="justify-content:flex-start;min-height:64px">${ICON.plus}<span><b>Añadir productos del catálogo</b><br><span class="small muted">buscando por modelo, número o marca</span></span></button></div></div>`);

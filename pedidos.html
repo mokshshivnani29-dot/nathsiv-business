@@ -1004,7 +1004,7 @@ window.__P=[{"num":1,"code":"LR03TOPK20","codes":["LR03TOPK20"],"var":[],"desc":
    ===================================================================== */
 'use strict';
 (()=>{
-const APP_VER='BM-2.2.0';
+const APP_VER='BM-2.3.0';
 const STATUSES=['Borrador','Pendiente','Enviado','Recibido','Preparado'];
 
 /* ============================ 1. UTILIDADES ============================ */
@@ -2426,6 +2426,20 @@ let BMF=null;
 function bmApi(){if(BMF&&BMF.isConnected&&BMF.contentWindow&&BMF.contentWindow.__BMAPI&&BMF.contentWindow.__BMAPI.ready)return Promise.resolve(BMF.contentWindow.__BMAPI);
   return new Promise((ok,ko)=>{if(!BMF||!BMF.isConnected){BMF=document.createElement('iframe');BMF.src='./index.html?embed=1&t='+Date.now();BMF.setAttribute('aria-hidden','true');BMF.tabIndex=-1;BMF.style.cssText='position:fixed;width:1px;height:1px;left:-9999px;top:0;border:0;opacity:0;pointer-events:none';document.body.appendChild(BMF)}
     const t0=Date.now();const w=()=>{const a=BMF.contentWindow&&BMF.contentWindow.__BMAPI;if(a&&a.ready)return ok(a);if(Date.now()-t0>45000)return ko(new Error('El panel no responde'));setTimeout(w,200)};w()})}
+
+/* ---------- API para el panel: eliminar, recuperar, fusionar y restablecer (se sincroniza con el resto de dispositivos) ---------- */
+window.__PEDAPI={ready:true,
+  orders:()=>DB.orders,
+  trash(ids,why){const now=Date.now();let n=0;DB.orders.forEach(o=>{if(ids.includes(o.id)&&!o.deleted){o.deleted=now;(o.log=o.log||[]).push({at:now,t:why||'Eliminado'});n++}});if(ids.includes(DB.cur))DB.cur=null;persist(true);try{renderAll()}catch(e){}return n},
+  restore(ids){const now=Date.now();let n=0;DB.orders.forEach(o=>{if(ids.includes(o.id)&&o.deleted){o.deleted=0;(o.log=o.log||[]).push({at:now,t:'Recuperado de la papelera'});n++}});persist(true);try{renderAll()}catch(e){}return n},
+  purge(ids){const b=DB.orders.length;DB.orders=DB.orders.filter(o=>!ids.includes(o.id));if(ids.includes(DB.cur))DB.cur=null;persist(true);try{renderAll()}catch(e){}return b-DB.orders.length},
+  reassign(ids,cust,why){const now=Date.now();let n=0;DB.orders.forEach(o=>{if(ids.includes(o.id)){o.cust=Object.assign({},o.cust,{id:cust.id,name:cust.name});(o.log=o.log||[]).push({at:now,t:why||('Cliente unificado: '+cust.name)});n++}});persist(true);try{renderAll()}catch(e){}return n},
+  delClients(ids,names){const N=new Set((names||[]).map(cliKey));const b=DB.clients.length;DB.clients=DB.clients.filter(c=>!ids.includes(c.id)&&!N.has(cliKey(c.name)));persist(true);return b-DB.clients.length},
+  updClient(id,name,f){let c=DB.clients.find(x=>x.id===id)||findClient(name);if(!c)return false;['name','code','cif','tel','pob'].forEach(k=>{if(f[k]!=null)c[k]=k==='name'?String(f[k]).toUpperCase():f[k]});persist(true);return true},
+  dropBefore(ep){const b=DB.orders.length,c=DB.clients.length;DB.orders=DB.orders.filter(o=>(o.created||o.updated||0)>=ep);DB.clients=DB.clients.filter(x=>(x.created||0)>=ep);if(DB.cur&&!DB.orders.some(o=>o.id===DB.cur))DB.cur=null;persist(true);try{renderAll()}catch(e){}return{o:b-DB.orders.length,c:c-DB.clients.length}},
+  resetAll(){const n=DB.orders.length;DB.orders=[];DB.clients=[];DB.cur=null;persist(true);try{renderAll()}catch(e){}return n},
+  async sync(){if(!syOn()||!navigator.onLine)return false;for(let i=0;i<40&&syBusy;i++)await new Promise(r=>setTimeout(r,250));await syncNow(false);for(let i=0;i<3&&syAgain;i++){syAgain=false;await syncNow(false)}return true}
+};
 window.__BMHIST=async(o,box)=>{
   if(!box||!o||o.status==='Borrador'||o.deleted)return;
   box.innerHTML='<div class="bmh wait"><span class="spin"></span>Actualizando el histórico fotográfico del cliente…</div>';

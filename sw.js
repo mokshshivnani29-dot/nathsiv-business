@@ -1,5 +1,5 @@
 /* NATHSIV TRADE · Business Management — siempre la última versión con conexión; sin conexión, la copia guardada */
-const V='nbm-app-2.6.1',IMG='nbm-fotos-1';
+const V='nbm-app-2.6.2',IMG='nbm-fotos-1';
 const FILES=['./','index.html','pedidos.html','data/catalogo.json','jspdf.umd.min.js','vendor/pdf.min.js','vendor/pdf.worker.min.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>Promise.all(FILES.map(f=>c.add(new Request(f,{cache:'reload'})).catch(()=>{})))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('nbm-')&&x!==V&&x!==IMG).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

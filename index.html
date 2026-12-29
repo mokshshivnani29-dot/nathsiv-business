@@ -324,7 +324,7 @@ tr.click{cursor:pointer}.tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
    Lee los pedidos y clientes de la app Pedidos de esta misma plataforma (pedidos.html),
    los completa con los del repositorio privado y guarda sus propios datos (fichas ampliadas, faltas).
    ===================================================================== */
-const BM_VER='2.6.2';
+const BM_VER='2.6.3';
 const PKEY='nbm_pedidos_v1',SKEY='nbm_sync_v1',KKEY='nbm_panel_v1';
 const $=id=>document.getElementById(id);
 const qsa=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -618,7 +618,7 @@ function vInicio(M){
   qsa('[data-go]',M).forEach(e=>{if(e.dataset.go)e.onclick=()=>{const g=e.dataset.go;if(g.startsWith('o:'))orderDialog(ORD.find(o=>o.id===g.slice(2)));else location.hash=g}});
 }
 function activity(){
-  const A=ORD.filter(o=>o.lines.length&&o.status!=='Borrador').slice(0,12).map(o=>({t:`Pedido ${o.status==='Pendiente'?'confirmado':o.status.toLowerCase()} · ${o.cust&&o.cust.name||'Sin cliente'}`,sub:o.num+(o.rev>1?' · rev. '+o.rev:''),at:o.updated,go:'o:'+o.id,r:eur(orderTotal(o))}));
+  const A=ORD.filter(o=>o.lines.length&&o.status!=='Borrador').slice(0,12).map(o=>({t:`Pedido ${o.status==='Pendiente'?'confirmado':o.status.toLowerCase()} · ${o.cust&&o.cust.name||'Sin cliente'}`,sub:o.num,at:o.updated,go:'o:'+o.id,r:eur(orderTotal(o))}));
   (K.act||[]).forEach(a=>A.push({t:a.t,at:a.at,go:a.go}));
   return A.sort((a,b)=>b.at-a.at);
 }
@@ -638,7 +638,7 @@ function moreMenu(){
 /* ---------- PEDIDO (ventana) ---------- */
 function orderDialog(o){
   if(!o)return;const cli=clientOf(o);
-  const d=dialog(`<div class="dh"><h3>Pedido ${esc(o.num)}${o.rev>1?' · Rev. '+o.rev:''}</h3><span class="pill ${o.status}">${o.status}</span><button class="btn sm ghost" data-close>Cerrar</button></div>
+  const d=dialog(`<div class="dh"><h3>Pedido ${esc(o.num)}</h3><span class="pill ${o.status}">${o.status}</span><button class="btn sm ghost" data-close>Cerrar</button></div>
   <div class="db"><p class="muted small" style="margin-top:0">${esc(o.cust&&o.cust.name||'Sin cliente')} · ${fdate(o.updated)}${o.obs?' · '+esc(o.obs):''}</p>
   <table class="t"><tr><th>Cant.</th><th>Modelo</th><th class="n">Precio</th><th class="n">Importe</th></tr>${o.lines.map(l=>{const p=BY.get(l.n);return `<tr><td><b>${l.q}</b></td><td>${esc(l.code)}${l.col?' · '+esc(l.col):''}${l.surt?' · surtido':''}<div class="small muted">${esc(descOf(p))}</div></td><td class="n">${linePrice(l,o)!=null?eur(linePrice(l,o)):'—'}${l.pr!=null?'<div class="small" style="color:var(--bad)">pactado</div>':''}</td><td class="n">${eur(lineImp(l,o))}</td></tr>`}).join('')}</table>
   <p style="text-align:right;margin:12px 0 0"><b>Subtotal ${eur(orderTotal(o))}</b> <span class="muted small">· con IVA ${eur(Math.round(Math.round(orderTotal(o)*100)*1.21)/100)}</span></p>${isSale(o)?profitBox(o):''}</div>
@@ -791,7 +791,7 @@ function vCliente(M){
     qsa('[data-lo]',B).forEach(b=>b.onclick=()=>{const a=b.dataset.lo;if(a==='ver')orderDialog(lastO);if(a==='pdf')toPed('doc',lastO.id);if(a==='rep')newOrderWith(v,lastO.lines.map(l=>({n:l.n,code:l.code,q:l.q,col:l.col,surt:l.surt,pr:l.pr})),'Repetido de '+lastO.num)});
   }
   if(tab==='pedidos'){
-    B.innerHTML=`<div class="row" style="margin-bottom:10px"><div class="sp"></div><button class="btn" id="poSel">Seleccionar</button></div><div class="card list" id="poL">${v.orders.filter(o=>o.lines.length||o.status==='Borrador').map(o=>`<div class="it" style="flex-wrap:wrap"><label class="pck" hidden><input type="checkbox" data-po="${o.id}"></label><div class="m" style="min-width:200px"><div class="t1">${esc(o.num)} <span class="pill ${o.status}">${o.status}</span>${o.rev>1?' <span class="pill">REV '+o.rev+'</span>':''}</div><div class="t2">${fdate(o.updated)} · ${o.lines.length} art. · ${int(o.lines.reduce((s,l)=>s+l.q,0))} uds · <b style="color:var(--ink)">${eur(orderTotal(o))}</b></div></div>
+    B.innerHTML=`<div class="row" style="margin-bottom:10px"><div class="sp"></div><button class="btn" id="poSel">Seleccionar</button></div><div class="card list" id="poL">${v.orders.filter(o=>o.lines.length||o.status==='Borrador').map(o=>`<div class="it" style="flex-wrap:wrap"><label class="pck" hidden><input type="checkbox" data-po="${o.id}"></label><div class="m" style="min-width:200px"><div class="t1">${esc(o.num)} <span class="pill ${o.status}">${o.status}</span></div><div class="t2">${fdate(o.updated)} · ${o.lines.length} art. · ${int(o.lines.reduce((s,l)=>s+l.q,0))} uds · <b style="color:var(--ink)">${eur(orderTotal(o))}</b></div></div>
       <div class="row"><button class="btn sm" data-a="ver" data-o="${o.id}">Ver</button><button class="btn sm" data-a="ed" data-o="${o.id}">Editar</button><button class="btn sm" data-a="rep" data-o="${o.id}">Repetir</button><button class="btn sm br" data-a="pdf" data-o="${o.id}">Documentos</button><button class="btn sm" data-a="del" data-o="${o.id}" aria-label="Eliminar">${ICON.trash}</button></div></div>`).join('')||'<div class="empty"><b>Sin pedidos</b></div>'}</div>
       <div class="selbar pbar" id="poBar" hidden><b id="poN"></b><div class="sp"></div><button class="btn" id="poAll">Todos</button><button class="btn danger" id="poX">${ICON.trash}Eliminar</button></div>`;
     const poS=()=>qsa('[data-po]:checked',B).map(i=>i.dataset.po),poU=()=>{const L=poS();$('poBar').hidden=!L.length;$('poN').textContent=L.length+' seleccionado'+(L.length>1?'s':'')};

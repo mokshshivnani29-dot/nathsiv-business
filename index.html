@@ -324,7 +324,7 @@ tr.click{cursor:pointer}.tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
    Lee los pedidos y clientes de la app Pedidos de esta misma plataforma (pedidos.html),
    los completa con los del repositorio privado y guarda sus propios datos (fichas ampliadas, faltas).
    ===================================================================== */
-const BM_VER='2.7.0';
+const BM_VER='2.7.1';
 const PKEY='nbm_pedidos_v1',SKEY='nbm_sync_v1',KKEY='nbm_panel_v1';
 const $=id=>document.getElementById(id);
 const qsa=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -469,14 +469,21 @@ function moveHist(from,to,name){const F=(K.hist||{})[from];let moved=false;
   return moved}
 /* ventas de los listados de históricos: una línea por albarán y artículo; no se repiten al volver a importar */
 const dts=d=>{const m=String(d||'').match(/^(\d\d)\/(\d\d)\/(\d{2,4})$/);if(!m)return 0;const y=+m[3]<100?2000+ +m[3]:+m[3];return new Date(y,+m[2]-1,+m[1],12).getTime()};
-function saveSales(cid,rows){const S=K.sales[cid]=K.sales[cid]||{},at=Date.now();let n=0;
-  rows.forEach(r=>{if(!r||!r.dt||!r.code)return;const id=[flat(r.code),r.dt,r.alb||'',r.u==null?'':r.u,r.lp==null?'':r.lp].join('|');if(S[id]&&!S[id].del)return;
-    S[id]={code:String(r.code).toUpperCase(),n:r.num||null,c:r.mcode||null,d:r.dt,q:r.u==null?null:+r.u,p:r.lp==null?0:+r.lp,alb:r.alb||'',at};n++});return n}
+/* cada línea del PDF es una venta real (aunque se repita igual en el mismo albarán); al volver a importar el mismo
+   documento (fecha + albarán) se sustituyen sus líneas en vez de sumarlas otra vez */
+function saveSales(cid,rows){const S=K.sales[cid]=K.sales[cid]||{},at=Date.now();let n=0;const occ=new Map(),docs=new Map();
+  rows.forEach(r=>{if(!r||!r.dt||!r.code)return;const pv=r.pv!=null?+r.pv:(r.lp==null?0:+r.lp),q=r.u==null?null:+r.u;
+    const base=[flat(r.code),r.dt,r.alb||'',q==null?'':q,pv].join('|');const k=occ.get(base)||0;occ.set(base,k+1);const id=base+'#'+k;
+    const dk=r.dt+'|'+(r.alb||'');(docs.get(dk)||docs.set(dk,new Set()).get(dk)).add(id);
+    const o=S[id];if(o&&!o.del&&o.q===q&&o.p===pv&&(o.n||null)===(r.num||null))return;
+    S[id]={code:String(r.code).toUpperCase(),n:r.num||null,c:r.mcode||null,d:r.dt,q,p:pv,t:r.t!=null?+r.t:null,alb:r.alb||'',fee:r.fee?1:0,at};n++});
+  Object.entries(S).forEach(([id,e])=>{if(!e||e.del)return;const D=docs.get(e.d+'|'+(e.alb||''));if(D&&!D.has(id))S[id]={...e,del:1,at}});
+  return n}
 let IMPO=[];
 function buildImp(){IMPO=[];CMAP.forEach(v=>{v.imp=null;const SL=(K.sales||{})[v.id];if(!SL)return;const od=new Map();
-  v.sales.forEach(o=>o.lines.forEach(l=>{const k=String(l.n);(od.get(k)||od.set(k,[]).get(k)).push(o.updated||o.created||0)}));
+  v.sales.forEach(o=>o.lines.forEach(l=>{const k=String(l.n);(od.get(k)||od.set(k,[]).get(k)).push({t:o.updated||o.created||0,q:+l.q||0})}));
   const G=new Map();Object.entries(SL).forEach(([id,e])=>{if(!e||e.del)return;const ts=dts(e.d);if(!ts)return;
-    if(e.n&&(od.get(String(e.n))||[]).some(t=>Math.abs(t-ts)<=10*DAY))return; // ya está en un pedido de la app: no se cuenta dos veces
+    if(e.n&&(od.get(String(e.n))||[]).some(x=>x.q===(+e.q||0)&&Math.abs(x.t-ts)<=10*DAY))return; // es la misma venta que un pedido de la app (mismo artículo y cantidad, ±10 días): no se cuenta dos veces
     const gk=ts+'|'+(e.alb||'');let g=G.get(gk);if(!g){g={id:'imp:'+v.id+':'+gk,imp:1,status:'Importado',num:'Albarán '+(e.alb||''),cust:{id:v.id,name:v.name},updated:ts,created:ts,lines:[]};G.set(gk,g)}
     g.lines.push({n:e.n||null,code:e.c||e.code,q:+e.q||0,pr:e.p!=null?+e.p:0})});
   const L=[...G.values()].sort((a,b)=>b.updated-a.updated);if(!L.length)return;IMPO.push(...L);
@@ -748,7 +755,7 @@ function vClientes(M){
   <input class="in" id="cq" placeholder="Buscar por nombre, código, población o teléfono" value="${esc(CQ)}" style="margin-bottom:14px;min-height:52px;font-size:17px">
   <div class="card list" id="cl"></div>`;
   const draw=()=>{const t=flat(CQ);const L=CLI.filter(v=>!t||[v.name,v.c.code,v.c.pob,v.c.tel,v.c.cif].some(x=>flat(x).includes(t)));
-    $('cl').innerHTML=L.slice(0,400).map(v=>`<div class="it click" data-id="${esc(v.id)}"><div class="m"><div class="t1">${esc(v.name)}</div><div class="t2">${esc([v.c.code&&'Cód. '+v.c.code,v.c.pob].filter(Boolean).join(' · '))}${v.sales.length?`${v.c.code||v.c.pob?' · ':''}última compra ${fdate(v.last)}`:(v.c.code||v.c.pob?' · ':'')+'Sin compras'}</div></div><div class="r"><b>${eur(v.total)}</b><div class="small muted">${v.sales.length} pedidos</div></div><button class="btn sm" data-vis="${esc(v.id)}">Visita</button></div>`).join('')||'<div class="empty"><b>Sin clientes</b>Crea uno con «Cliente nuevo».</div>';
+    $('cl').innerHTML=L.slice(0,400).map(v=>`<div class="it click" data-id="${esc(v.id)}"><div class="m"><div class="t1">${esc(v.name)}</div><div class="t2">${esc([v.c.code&&'Cód. '+v.c.code,v.c.pob].filter(Boolean).join(' · '))}${v.sales.length?`${v.c.code||v.c.pob?' · ':''}última compra ${fdate(v.last)}`:(v.c.code||v.c.pob?' · ':'')+'Sin compras'}</div></div><div class="r"><b>${eur(v.total+(v.imp?v.imp.tot:0))}</b><div class="small muted">${v.sales.length} pedidos${v.imp?' + '+v.imp.n+' albaranes':''}</div></div><button class="btn sm" data-vis="${esc(v.id)}">Visita</button></div>`).join('')||'<div class="empty"><b>Sin clientes</b>Crea uno con «Cliente nuevo».</div>';
     qsa('[data-id]',$('cl')).forEach(e=>e.onclick=ev=>{if(ev.target.closest('[data-vis]'))return;location.hash='#/cliente/'+encodeURIComponent(e.dataset.id)});
     qsa('[data-vis]',$('cl')).forEach(b=>b.onclick=()=>location.hash='#/visita/'+encodeURIComponent(b.dataset.vis))};
   $('cq').oninput=e=>{CQ=e.target.value;draw()};draw();
@@ -1440,6 +1447,7 @@ function nearCode(code,desc){idx();const raw=String(code||'').toUpperCase().repl
       if(k===n)x=.5;else if(k.startsWith(n)||n.startsWith(k))x=Math.abs(k.length-n.length);
       else if(k.endsWith(n)&&k.length-n.length<=3&&/^[A-Z]+$/.test(k.slice(0,k.length-n.length))){x=1.5;nd=2}
       else if(n.length>=6){const l=LEV(n,k,2);if(l===1)x=1;else if(l===2&&n.length>=8){x=2;nd=2}}
+      if(x>2&&n!==n0){for(const kk of [k.slice(2),k.slice(3)])if(/^[A-Z]{2,3}/.test(k)&&kk.length>=5&&(kk.startsWith(n)||n.startsWith(kk))&&Math.abs(kk.length-n.length)<=1){x=1.5;nd=2;break}}/* otro prefijo de marca: PI-CR1220T ↔ TO-CR1220 */
       if(x>2&&dg.length>=4&&n.length>=5&&k.includes(n)){x=2;nd=1}/* trozo de código (el PDF partió el texto: «XI-HL»+«K4041»+«GL») */
       if(x>2)continue;if(n!==n0||(pre&&!k.startsWith(pre)))nd=Math.max(nd,1);if(x<d){d=x;need=nd}}
     if(d>2)continue;const o=GB.get(v[0]);const prev=C.get(v[0]);if(!prev||d<prev.d)C.set(v[0],{o,alias:v[1],d,need})}
@@ -1447,9 +1455,17 @@ function nearCode(code,desc){idx();const raw=String(code||'').toUpperCase().repl
   const L=[...C.values()].map(c=>({...c,sc:hasD?descScore(desc,c.o):0})).filter(c=>hasD?c.sc>=Math.max(1,c.need)&&!brandClash(desc,c.o):!c.need&&c.d<=1).sort((a,b)=>b.sc-a.sc||a.d-b.d);
   if(!L.length)return null;if(L.length>1&&L[0].sc===L[1].sc&&L[0].d===L[1].d)return null;if(!hasD&&L.length>1)return null;
   const c=L[0],isVar=(c.o.p.var||[]).some(x=>x[0]===c.alias);return isVar?{...c.o,code:c.alias,price:priceOf(c.o.p,c.alias)}:c.o}
-function matchItem(codes,ref,desc){codes=(codes||[]).filter(Boolean);
+function priceMatch(code,desc,lp){idx();lp=+lp;if(!(lp>0)||!wordsOf(desc).length)return null;const raw=String(code||'').toUpperCase();const n0=N(raw);const dg=n0.replace(/\D/g,'');if(!dg)return null;
+  const core=N(raw.replace(/^[A-Z]{1,4}-/,''));brandsIdx();const W=String(desc).toUpperCase().split(/[^A-Z0-9-]+/);const B=W.find(w=>BRS.has(w));const C=new Map();
+  for(const [k,v] of IDX){if(k.replace(/\D/g,'')!==dg)continue;const o=GB.get(v[0]);if(!o||C.has(v[0])||brandClash(desc,o))continue;const pr=+(priceOf(o.p,v[1])??o.p.price);if(!(pr>0))continue;const dif=Math.abs(pr-lp)/pr;const sc=descScore(desc,o);
+    const sameB=B&&(String(o.brand||'')+' '+o.desc).toUpperCase().includes(B);
+    const ok=(sameB&&sc>=3&&dif<=.08)||(sc>=2&&dif<=.005&&Math.min(LEV(core,k,3),LEV(core,k.replace(/^[A-Z]{2,3}(?=[A-Z0-9]{5})/,''),3))<=3);
+    if(ok)C.set(v[0],{o,sc,dif})}
+  const L=[...C.values()].sort((a,b)=>b.sc-a.sc||a.dif-b.dif);if(!L.length||(L.length>1&&L[0].sc===L[1].sc))return null;return L[0].o}
+function matchItem(codes,ref,desc,lp){codes=(codes||[]).filter(Boolean);
   for(const c of codes){const o=findCode(c);if(o)return{o,how:'code'}}
   for(const c of codes){const o=nearCode(c,desc);if(o)return{o,how:'near'}}
+  if(lp!=null)for(const c of codes){const o=priceMatch(c,desc,lp);if(o)return{o,how:'near'}}
   const r=String(ref||'').replace(/\D/g,'');
   for(const c of codes){const o=approxCode(c);if(!o)continue;if(r.length>=7&&String(o.ref||'').replace(/\D/g,'')===r)return{o,how:'ref'};
     const suf=sufOf(c);if(/[A-Z]/.test(suf)&&/\d/.test(suf)&&suf.length>=4&&descShare(desc,o)===true)return{o,how:'equiv'};
@@ -1503,15 +1519,18 @@ function parseListing(lines){
     const head=L.slice(0,dm.index);const im=head.match(/^\s*(\d{6})\s+(.*)$/);
     const toks=(im?im[2]:head).trim().split(/\s+/).filter(Boolean);if(!toks.length)continue;
     let hit=-1;for(let i=im?1:0;i<toks.length;i++){if(findCode(toks[i])){hit=i;break}}
-    const tail=L.slice(dm.index+dm[0].length).trim().split(/\s+/);const num_=x=>{const v=parseFloat(String(x||'').replace(/,(?=\d{3}\b)/g,'').replace(',','.'));return isNaN(v)?null:v};const lp=num_(tail[1]);const lastP=lp==null||lp<=0?null:lp;const dt=dm[1];const u=num_(tail[2]);
-    if(hit>=0){if(im&&hit>0){const nm=toks.slice(0,hit).join(' ');names.set(nm,(names.get(nm)||0)+1)}out.push({code:toks[hit],desc:toks.slice(hit+1).join(' '),lp:lastP,dt,u,alb:tail[0]});continue}
+    const tail=L.slice(dm.index+dm[0].length).trim().split(/\s+/);const num_=x=>{const v=parseFloat(String(x||'').replace(/,(?=\d{3}\b)/g,'').replace(',','.'));return isNaN(v)?null:v};const lp=num_(tail[1]);const lastP=lp==null||lp<=0?null:lp;const dt=dm[1];const u=num_(tail[2]);const xt={pv:lp,t:num_(tail[3]),h:im?im[2]:''};
+    if(hit>=0){if(im&&hit>0){const nm=toks.slice(0,hit).join(' ');names.set(nm,(names.get(nm)||0)+1)}out.push({code:toks[hit],desc:toks.slice(hit+1).join(' '),lp:lastP,dt,u,alb:tail[0],...xt});continue}
     if(!im)continue;
     const fx=L.match(/^\s*\d{6}\s(.{23})\s(\S+)\s+(.*?)\s+\d\d\/\d\d\/\d{2,4}/);
-    if(fx){out.push({code:fx[2],desc:fx[3].trim(),lp:lastP,dt,u,alb:tail[0]});continue}
+    if(fx){out.push({code:fx[2],desc:fx[3].trim(),lp:lastP,dt,u,alb:tail[0],...xt});continue}
     const nm=[...names.keys()].find(n=>im[2].startsWith(n));
-    if(nm){const rest=im[2].slice(nm.length).trim().split(/\s+/);out.push({code:rest[0],desc:rest.slice(1).join(' '),lp:lastP,dt,u,alb:tail[0]})}}
+    if(nm){const rest=im[2].slice(nm.length).trim().split(/\s+/);out.push({code:rest[0],desc:rest.slice(1).join(' '),lp:lastP,dt,u,alb:tail[0],...xt})}}
   const client=[...names.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
-  return{items:out.filter(x=>x.code&&!/-$/.test(x.code)&&N(x.code).length>=3&&!FEE.test(x.code)&&!FEED.test(x.desc)),client}}
+  // el código es siempre la palabra que va justo después del nombre del cliente (no una palabra de la descripción como «15W» o «CR1616»)
+  if(client)out.forEach(x=>{if(x.h&&x.h.startsWith(client+' ')){const rest=x.h.slice(client.length).trim().split(/\s+/);if(rest[0]&&rest[0]!==x.code){x.code=rest[0];x.desc=rest.slice(1).join(' ')}}});
+  out.forEach(x=>delete x.h);
+  return{all:out,items:out.filter(x=>x.code&&!/-$/.test(x.code)&&N(x.code).length>=3&&!FEE.test(x.code)&&!FEED.test(x.desc)),client}}
 async function pdfPagesToCanvases(pdf,max=12){const out=[];for(let p=1;p<=Math.min(pdf.numPages,max);p++){const pg=await pdf.getPage(p);const vp=pg.getViewport({scale:2});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;out.push(c)}return out}
 async function ocrImages(srcs,onp){const w=await ocrWorker();const lines=[];
   for(let i=0;i<srcs.length;i++){onp&&onp(i/srcs.length,`Leyendo foto ${i+1} de ${srcs.length}…`);const {data}=await w.recognize(srcs[i]);lines.push(...data.text.split('\n'))}
@@ -1577,7 +1596,7 @@ function prevRowToItem(r){const m0=matchItem(r.codes||[r.code],r.ref,r.desc);con
   if(m){it=fromMaster(m.o);it.codes=r.codes;if(m.how!=='code')it.was=r.code;if(m.how==='equiv')it.equiv=1;if(r.photo)it.photoPrev={c:r.photo}}
   else it={num:null,code:r.code,codes:r.codes,desc:r.desc,brand:r.brand||'',ref:r.ref,caja:r.caja,price:null,photo:r.photo?{c:r.photo}:null,logo:r.logo?{c:r.logo}:null,inMaster:false,sugg:m0?m0.o.num:null};
   return it}
-function curRowToItem(r){const m0=matchItem([r.code],'',r.desc);const m=m0&&m0.how!=='approx'?m0:null;let it;
+function curRowToItem(r){const m0=matchItem([r.code],'',r.desc,r.pv!=null?r.pv:r.lp);const m=m0&&m0.how!=='approx'?m0:null;let it;
   if(m){it=fromMaster(m.o);if(m.how!=='code')it.was=r.code;if(m.how==='equiv')it.equiv=1}
   else it={num:null,code:String(r.code).toUpperCase(),desc:r.desc,brand:'',ref:'',caja:'',price:null,photo:null,logo:null,inMaster:false,doubt:r.doubt,sugg:m0?m0.o.num:null};
   if(r.lp!=null){it.lp=r.lp;it.dt=r.dt}return it}
@@ -1682,7 +1701,7 @@ async function run(){
     if(G.curFiles.length){
       const pdfs=G.curFiles.filter(f=>/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)),xls=G.curFiles.filter(f=>/\.(xlsx|xls|csv|ods)$/i.test(f.name)),imgs=G.curFiles.filter(f=>!pdfs.includes(f)&&!xls.includes(f));
       G.sales=[];for(const f of pdfs){prog('Leyendo el listado de compras…',0,f.name);const {lines,pdf}=await pdfLines(f,(x,i)=>prog(i?`Leyendo el listado · página ${i.page} de ${i.pages}`:null,x*.4));let r=parseListing(lines);
-        if(r.items.length&&r.items.some(x=>x.dt))r.items.forEach(x=>{const it=curRowToItem(x);G.sales.push({...x,num:it.inMaster?it.num:null,mcode:it.inMaster?it.code:null})});
+        if(r.items.length&&r.items.some(x=>x.dt)){const art=new Set(r.items);(r.all||r.items).forEach(x=>{if(!x.dt||!x.code)return;if(!art.has(x)){G.sales.push({...x,num:null,mcode:null,fee:1});return}const it=curRowToItem(x);G.sales.push({...x,num:it.inMaster?it.num:null,mcode:it.inMaster?it.code:null})})}
         if(!r.items.length){const t=lines.join('\n');const mt=matchText(t);if(mt.length&&t.trim())r={items:mt.map(x=>({code:x.code,desc:''})),client:''};
           else{prog('El PDF es una imagen: leyendo las páginas…',.2);const cs=await pdfPagesToCanvases(pdf);r=await ocrImages(cs,(x,tt)=>prog(tt,.2+x*.3));cs.forEach(c=>c.width=c.height=0)}}
         cur.push(...r.items);client=client||r.client}
@@ -1874,7 +1893,7 @@ async function importOld(onp){idx();const o=await oldClients();if(!o||!o.L.lengt
   d.close();saveK();rebuild();recordVersions();return{nc,np}}
 
 async function readListing(f,onp){idx();const {lines,pdf}=await pdfLines(f,onp);try{pdf.destroy()}catch(e){}const r=parseListing(lines);if(!r.items.length)return null;
-  const items=[],rows=[],nf=[];const seen=new Map();for(const x of r.items){const it=curRowToItem(x);rows.push({...x,num:it.inMaster?it.num:null,mcode:it.inMaster?it.code:null,was:it.was||null});if(it.inMaster&&BY.get(it.num)){const k=itemKey(it);if(!seen.has(k)){seen.set(k,1);items.push(it)}}else if(!nf.includes(String(x.code).toUpperCase()))nf.push(String(x.code).toUpperCase())}
+  const items=[],rows=[],nf=[];const seen=new Map();const art=new Set(r.items);for(const x of r.all){if(!art.has(x)){if(x.dt&&x.code)rows.push({...x,num:null,mcode:null,was:null,fee:1});continue}const it=curRowToItem(x);rows.push({...x,num:it.inMaster?it.num:null,mcode:it.inMaster?it.code:null,was:it.was||null});if(it.inMaster&&BY.get(it.num)){const k=itemKey(it);if(!seen.has(k)){seen.set(k,1);items.push(it)}}else if(!nf.includes(String(x.code).toUpperCase()))nf.push(String(x.code).toUpperCase())}
   return{items,rows,client:r.client,notFound:nf}}
 return{view,reset,readHistPdf,readListing,nearCode:(c,d)=>nearCode(c,d),itemsFromFound,writeHist,oldClients,importOld,previewPdf,idx,find:c=>{idx();return findCode(c)},matchX:e=>{idx();const m=matchItem([e.code,...(e.codes||[])],e.ref,e.desc);return m&&m.how!=='approx'?m.o:null}};
 })();
@@ -2103,8 +2122,8 @@ function joinCands(v){const f=flat(v.name),nl=((K.cli||{})[v.id]||{}).nolink||[]
 function histAfterOrder(oid){readLocal();readK();rebuild();snapOrders();
   const v=CLI.find(c=>c.orders.some(o=>o.id===oid));if(!v)return null;const o=v.orders.find(o=>o.id===oid);if(!o||!isSale(o))return null;
   const list=(K.hver||{})[v.id]||[];let added,removed=0;const after=histOf(v);
-  if(list.length){const d=histDiff(v,verKeys(list,list.length-1));added=d.added;removed=d.removed}
-  else{const S=new Set();v.sales.forEach(x=>{if(x.id!==oid)x.lines.forEach(l=>{const R0=resolveItem(l.n,l.code);if(R0)S.add(R0.p.num+'|'+R0.code)})});Object.entries((K.hist||{})[v.id]||{}).forEach(([k,e])=>{if(e&&!e.del){const R0=e.x?resolveX(e):resolveItem(e.n,e.code);if(R0)S.add(R0.p.num+'|'+R0.code)}});added=after.filter(h=>!S.has(h.key)).length}
+  if(list.length){removed=histDiff(v,verKeys(list,list.length-1)).removed}
+  {const S=new Set();((o.versions||[]).at(-1)?.lines||[]).forEach(l=>{const R0=resolveItem(l.n,l.code);if(R0)S.add(R0.p.num+'|'+R0.code)});/* al editar un pedido ya confirmado, lo que tenía antes no es nuevo */v.sales.forEach(x=>{if(x.id!==oid)x.lines.forEach(l=>{const R0=resolveItem(l.n,l.code);if(R0)S.add(R0.p.num+'|'+R0.code)})});Object.entries((K.hist||{})[v.id]||{}).forEach(([k,e])=>{if(e&&!e.del){const R0=e.x?resolveX(e):resolveItem(e.n,e.code);if(R0)S.add(R0.p.num+'|'+R0.code)}});added=after.filter(h=>!S.has(h.key)).length}
   const created=after.length>0&&!list.length&&added===after.length;
   if(added||removed){HWHY[v.id]=created?`Histórico creado con el pedido ${o.num} (${after.length} artículos)`:`Pedido ${o.num}: ${added} modelo${added===1?'':'s'} nuevo${added===1?'':'s'}${removed?' · −'+removed+' fuera de catálogo':''}`}
   recordVersions();

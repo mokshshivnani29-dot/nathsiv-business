@@ -324,7 +324,7 @@ tr.click{cursor:pointer}.tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
    Lee los pedidos y clientes de la app Pedidos de esta misma plataforma (pedidos.html),
    los completa con los del repositorio privado y guarda sus propios datos (fichas ampliadas, faltas).
    ===================================================================== */
-const BM_VER='2.7.1';
+const BM_VER='2.7.2';
 const PKEY='nbm_pedidos_v1',SKEY='nbm_sync_v1',KKEY='nbm_panel_v1';
 const $=id=>document.getElementById(id);
 const qsa=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -366,7 +366,7 @@ let CAT=null,BY=new Map(),BYCODE=new Map();
 async function loadCat(){
   if(CAT)return CAT;
   const r=await fetch('data/catalogo.json',{cache:'no-cache'});CAT=await r.json();
-  CAT.P.forEach(p=>{BY.set(p.num,p);[p.code,...(p.codes||[])].forEach(c=>BYCODE.set(flat(c),p))});
+  CAT.P.forEach(p=>{BY.set(p.num,p);[p.code,...(p.codes||[])].forEach(c=>BYCODE.set(flat(c),p))});(CAT.X||[]).forEach(p=>{if(!BY.has(p.num))BY.set(p.num,p);[p.code,...(p.codes||[])].forEach(c=>{if(!BYCODE.has(flat(c)))BYCODE.set(flat(c),p)})});
   CAT.P.forEach(p=>(p.al||[]).forEach(c=>{const f=flat(c);if(f.length>=5&&!BYCODE.has(f))BYCODE.set(f,p)}));
   return CAT;
 }
